@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Anton, DM_Sans, DM_Mono, Tiro_Devanagari_Hindi } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import Interactions from "@/components/motion/Interactions";
+import WakeServer from "@/components/WakeServer";
 import "./globals.css";
 
 // Headlines: Anton, a condensed poster face, always uppercase.
@@ -43,6 +44,7 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col">
         {children}
         <Interactions />
+        <WakeServer />
         <Analytics />
       </body>
     </html>

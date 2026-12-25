@@ -28,7 +28,7 @@ class Provider:
 
 
 PROVIDERS: dict[str, Provider] = {
-    "bharatcode": Provider("bharatcode", "BharatCode", "openai", default_model="qwen-3.8-27b",
+    "bharatcode": Provider("bharatcode", "BharatCode", "openai", default_model="qwen4-35b-a3b",
                            server_key_env="BHARATCODE_API_KEY", no_think=True),
     "openai": Provider("openai", "OpenAI", "openai", default_model="gpt-6-luna",
                        base_url="https://api.openai.com/v1", sampling=False, token_param="max_completion_tokens"),

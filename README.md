@@ -282,7 +282,7 @@ BharatCode is the default, listed first in the picker, and runs the live demo. F
 
 | Provider | Default model | Key | How Parakh calls it |
 |---|---|---|---|
-| **BharatCode** (default) | `qwen-3.8-27b` | optional: the server's shared key, or your own | OpenAI SDK at `https://bharatcode.ai/api/model/v1` |
+| **BharatCode** (default) | `qwen4-35b-a3b` | optional: the server's shared key, or your own | OpenAI SDK at `https://bharatcode.ai/api/model/v1` |
 | OpenAI | `gpt-6-luna` | your own | OpenAI SDK, `max_completion_tokens`, no sampling params |
 | Claude | `claude-sonnet-5-5` | your own | `anthropic` SDK with prompt caching on the shared prefix |
 | Gemini | `gemini-2.5-flash` | your own | Gemini's OpenAI-compatible endpoint |
@@ -300,7 +300,7 @@ BharatCode is the default, listed first in the picker, and runs the live demo. F
 <summary><b>BharatCode details</b></summary>
 
 - All model access goes through one file, [`agents/llm_router.py`](agents/llm_router.py), using the official `openai` Python SDK.
-- Base URL `https://bharatcode.ai/api/model/v1`, model `qwen-3.8-27b`. Set `PARAKH_MODEL` to change it.
+- Base URL `https://bharatcode.ai/api/model/v1`, model `qwen4-35b-a3b`. Set `PARAKH_MODEL` to change it.
 - `PARAKH_CRITIC_MODEL` gives the Critic its own model, so it doesn't grade output from the model that wrote it. `PARAKH_VISION_MODEL` sets a separate model for reading deck images.
 - Thinking is switched off per request (`chat_template_kwargs.enable_thinking = false`). If a reply still comes back empty, Parakh retries once with a bigger budget and Qwen's `/no_think` switch. Any `<think>` block is stripped.
 - Busy-server and rate-limit answers are retried with backoff (up to 5 attempts, honouring `Retry-After`).
@@ -340,7 +340,7 @@ Full per-idea tables are in [`scripts/eval/results/`](scripts/eval/results). You
 |---|---|
 | Agents | Python, [LangGraph](https://github.com/langchain-ai/langgraph) state machine, Pydantic v2 schemas for every slice |
 | API | FastAPI, background jobs, Server-Sent Events for the live run |
-| Models | BharatCode `qwen-3.8-27b` by default through the `openai` SDK; OpenAI, Claude (`anthropic` SDK), Gemini and OpenRouter with your own key |
+| Models | BharatCode `qwen4-35b-a3b` by default through the `openai` SDK; OpenAI, Claude (`anthropic` SDK), Gemini and OpenRouter with your own key |
 | Data and auth | Supabase: Postgres with row-level security, Supabase Auth (JWT checked on every request) |
 | Frontend | Next.js 16, React 19, Tailwind CSS v4, TypeScript |
 | Design | "Tapri poster": Anton, DM Sans, DM Mono and Tiro Devanagari Hindi, cream and marigold with hard ink shadows |
@@ -427,7 +427,7 @@ Asks for an idea and a few answers, then runs the full pipeline and saves the pl
 | `SUPABASE_URL` | yes | | Your Supabase project URL |
 | `SUPABASE_KEY` | yes | | Supabase service role key (server only, never in the frontend) |
 | `ALLOWED_ORIGINS` | yes | `http://localhost:3000` | Comma-separated frontend URLs allowed by CORS |
-| `PARAKH_MODEL` | | `qwen-3.8-27b` | BharatCode model for every agent |
+| `PARAKH_MODEL` | | `qwen4-35b-a3b` | BharatCode model for every agent |
 | `PARAKH_CRITIC_MODEL` | | same as `PARAKH_MODEL` | A different model for the Critic |
 | `PARAKH_VISION_MODEL` | | same as `PARAKH_MODEL` | Model that reads deck images |
 | `BHARATCODE_BASE_URL` | | `https://bharatcode.ai/api/model/v1` | BharatCode endpoint |
@@ -627,7 +627,7 @@ parakh/
 
 - **Prices go stale.** Tool prices were checked on 2 Nov 2026 and model prices on the same day. Run the price check and update the catalog regularly. Unverified prices are always labelled.
 - **Cost estimates are estimates.** They depend on the published price table and on how each provider counts tokens.
-- **Models differ.** The pipeline was tuned and measured on BharatCode `qwen-3.8-27b`. Other providers should work, but their plan quality and token use haven't been measured on the eval set yet.
+- **Models differ.** The pipeline was tuned and measured on BharatCode `qwen-3.8-27b`. BharatCode has since replaced that model with `qwen4-35b-a3b`, which has not been measured on the eval set yet. Other providers should work, but their plan quality and token use haven't been measured on the eval set yet.
 - **Vision depends on the model.** If the model on your key can't read images, paste the deck's numbers instead.
 - **Shared quota.** On busy days the server's BharatCode quota can run out. Your own key avoids that.
 - **A plan is a starting point.** Parakh checks arithmetic and catches common mistakes. It doesn't replace talking to real customers.
@@ -636,7 +636,7 @@ parakh/
 
 ## Built for the BharatCode Build League
 
-Parakh was built for the **BharatCode Build League 2026**. BharatCode is the default provider and powers the live demo: the four plan agents, the Critic, the clarifying questions, the agent chat, the evaluation suite and the deck check, including reading slide images with `qwen-3.8-27b`. [`BharatCode.txt`](BharatCode.txt) describes exactly how.
+Parakh was built for the **BharatCode Build League 2026**. BharatCode is the default provider and powers the live demo: the four plan agents, the Critic, the clarifying questions, the agent chat, the evaluation suite and the deck check, including reading slide images with `qwen4-35b-a3b`. [`BharatCode.txt`](BharatCode.txt) describes exactly how.
 
 If Parakh helped you, a ⭐ on GitHub and a vote on the BharatCode site help a lot.
 

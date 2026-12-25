@@ -118,7 +118,7 @@
    "for": [
     "software"
    ],
-   "use_for": "Indian LLM API (Qwen 3.8 27B). Verified students: free up to 10M tokens a day.",
+   "use_for": "Indian LLM API (Qwen 4 35B). Verified students: free up to 10M tokens a day.",
    "plans": [
     {
      "plan": "Student (verified college email)",

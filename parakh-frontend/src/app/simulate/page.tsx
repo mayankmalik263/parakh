@@ -4,7 +4,7 @@ import { useState, useEffect, useCallback, useRef } from 'react';
 import Link from 'next/link';
 import type { CSSProperties } from 'react';
 import Navigation from '@/components/landing/Navigation';
-import { startSimulation, getSimulationStatus, streamSimulation } from '@/lib/api';
+import { startSimulation, getSimulationStatus, streamSimulation, JobNotFoundError } from '@/lib/api';
 import type {
   SimulateRequest,
   SimulationJob,
@@ -31,6 +31,9 @@ const EXAMPLES = [
   'A WhatsApp bot that reminds dental patients about appointments',
   'Handmade candles sold on Instagram, made in my hostel room',
 ];
+
+// One status check runs every 3 seconds. This many failures in a row (about a minute) means the server is gone.
+const MAX_MISSED_POLLS = 20;
 
 /* ─── Phase enum ───────────────────────────────────── */
 type Phase = 'form' | 'clarify' | 'running' | 'done' | 'error';
@@ -104,7 +107,9 @@ export default function SimulatePage() {
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [answers, setAnswers] = useState<Record<number, string>>({});
   const [isClarifying, setIsClarifying] = useState(false);
+  const [slowStart, setSlowStart] = useState(false);
 
+  const missedPolls = useRef(0);
   const cleanupRef = useRef<(() => void) | null>(null);
   const [sessionChecked, setSessionChecked] = useState(false);
   const router = useRouter();
@@ -183,6 +188,7 @@ export default function SimulatePage() {
   const poll = useCallback(async (id: string) => {
     try {
       const job = await getSimulationStatus(id);
+      missedPolls.current = 0;
 
       if (job.status === 'done') {
         setResult(job);
@@ -196,7 +202,10 @@ export default function SimulatePage() {
       }
       return false;
     } catch (err) {
-      setErrorMsg(err instanceof Error ? err.message : 'Connection lost');
+      // One missed check is normal on a phone or a weak connection: the plan still runs on the server.
+      if (!(err instanceof JobNotFoundError) && ++missedPolls.current < MAX_MISSED_POLLS) return false;
+      setErrorMsg(err instanceof JobNotFoundError ? err.message
+        : 'The connection to the server was lost. Your plan may still finish: look at your dashboard in a few minutes.');
       setPhase('error');
       return true;
     }
@@ -240,6 +249,7 @@ export default function SimulatePage() {
 
     setIsClarifying(true);
     setErrorMsg('');
+    const slow = setTimeout(() => setSlowStart(true), 6000);
 
     try {
       const { clarifyIdea } = await import('@/lib/api');
@@ -252,6 +262,8 @@ export default function SimulatePage() {
       setErrorMsg(err instanceof Error ? err.message : 'Failed to clarify idea');
       setPhase('error');
     } finally {
+      clearTimeout(slow);
+      setSlowStart(false);
       setIsClarifying(false);
     }
   };
@@ -281,6 +293,7 @@ export default function SimulatePage() {
       setCurrentRound(1);
       setElapsed(0);
       setErrorMsg('');
+      missedPolls.current = 0;
 
       try {
         const job = await startSimulation(finalForm);
@@ -382,6 +395,11 @@ export default function SimulatePage() {
                   )}
                 </button>
               </div>
+              {slowStart && (
+                <p role="status" className="m-0 px-3 pb-3 text-sm font-semibold">
+                  The server is waking up. This can take about a minute the first time. Keep this page open.
+                </p>
+              )}
             </div>
 
             <div className="flex flex-wrap items-center gap-2">

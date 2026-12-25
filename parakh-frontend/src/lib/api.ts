@@ -5,6 +5,14 @@ const API_URL = (process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000').rep
 import { supabase } from './supabase';
 import { aiHeaders } from './aiProvider';
 
+/** Starts the server if it is asleep. The answer doesn't matter. */
+export function wakeServer(): void {
+  fetch(`${API_URL}/`, { cache: 'no-store' }).catch(() => {});
+}
+
+/** The server doesn't know this run (any more). Asking again won't help. */
+export class JobNotFoundError extends Error {}
+
 async function getAuthHeaders() {
   const { data: { session } } = await supabase.auth.getSession();
   return {
@@ -61,7 +69,7 @@ export async function getSimulationStatus(jobId: string): Promise<SimulationJob>
 
   if (!res.ok) {
     if (res.status === 404) {
-      throw new Error('Simulation job not found');
+      throw new JobNotFoundError('The server restarted while it worked on your plan. If the plan is not on your dashboard, run it again.');
     }
     const err = await res.text();
     throw new Error(`Failed to fetch status: ${err}`);

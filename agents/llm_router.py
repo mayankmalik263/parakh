@@ -5,7 +5,7 @@ BharatCode (https://bharatcode.ai) serves an OpenAI-compatible API, so this uses
 openai SDK pointed at BharatCode's base URL. Nothing outside this file knows which provider runs.
 
 Models per role:
-  - PARAKH_MODEL (default qwen-3.8-27b) runs every role. The student tier serves this one model.
+  - PARAKH_MODEL (default qwen4-35b-a3b) runs every role.
   - PARAKH_CRITIC_MODEL, if set, gives the Critic a different model so it isn't grading output from
     its own model. If that model fails or is out of quota, the Critic falls back to PARAKH_MODEL.
 """
@@ -37,11 +37,21 @@ load_dotenv(override=True)
 logger = logging.getLogger(__name__)
 
 BASE_URL = os.getenv("BHARATCODE_BASE_URL", "https://bharatcode.ai/api/model/v1").rstrip("/")
-MODEL = os.getenv("PARAKH_MODEL", "qwen-3.8-27b")
-CRITIC_MODEL = os.getenv("PARAKH_CRITIC_MODEL") or MODEL
+
+# Models BharatCode has taken off its list, and what replaced them. An old name can still sit in the
+# host's settings or in a visitor's browser, where it would make every call fail.
+RETIRED_MODELS = {"qwen-3.8-27b": "qwen4-35b-a3b", "glm-5.3-flash": "qwen4-35b-a3b"}
+
+
+def _live_model(name: str) -> str:
+    return RETIRED_MODELS.get(name, name)
+
+
+MODEL = _live_model(os.getenv("PARAKH_MODEL") or "qwen4-35b-a3b")
+CRITIC_MODEL = _live_model(os.getenv("PARAKH_CRITIC_MODEL") or MODEL)
 
 # Reads pitch-deck images. Set PARAKH_VISION_MODEL if your tier serves a separate vision model.
-VISION_MODEL = os.getenv("PARAKH_VISION_MODEL") or MODEL
+VISION_MODEL = _live_model(os.getenv("PARAKH_VISION_MODEL") or MODEL)
 
 ROLE_MODELS = {role: MODEL for role in ("strategist", "builder", "economics", "growth", "chat", "clarify", "utility")}
 ROLE_MODELS["critic"] = CRITIC_MODEL
@@ -164,7 +174,7 @@ def model_for(role: str) -> str:
     provider = current_provider()
     if provider.id == "bharatcode":
         sel = _selection.get()
-        return (sel and sel["model"]) or ROLE_MODELS.get(role, MODEL)
+        return _live_model((sel and sel["model"]) or ROLE_MODELS.get(role, MODEL))
     model = ((_selection.get() or {}).get("model")) or provider.default_model
     if not model:
         raise ProviderKeyError(f"Choose a model for {provider.label} (for example from its model list) and try again.")
@@ -441,6 +451,8 @@ def _complete_with_fallback(role: str, messages: list[dict], json_mode: bool, ma
                     f"{whose} can't use {model} yet. Students get it free after verifying their college email at "
                     "https://bharatcode.ai/account. Otherwise it needs a BharatCode Lite or Pro plan."
                 ) from e
+            if status == 404:
+                raise RuntimeError(f"BharatCode doesn't have the model '{model}' any more. Parakh needs an update.") from e
             if status == 429:
                 whose = "Your BharatCode key's" if _own_key() else "Today's shared"
                 raise RuntimeError(f"{whose} AI quota is used up. Try again later, or add your own BharatCode API key.") from e

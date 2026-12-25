@@ -274,3 +274,21 @@ def test_an_expired_token_is_checked_again(monkeypatch):
     auth.get_current_user(creds)
     auth.get_current_user(creds)
     assert len(calls) == 2
+
+
+def test_clarify_sends_the_fixed_questions_when_the_model_is_slow(monkeypatch):
+    import time
+    monkeypatch.setattr(api, "CLARIFY_WAIT_S", 0.1)
+    monkeypatch.setattr(api, "call_llm_json", lambda *a, **k: time.sleep(1))
+    started = time.monotonic()
+    data = client.post("/clarify", json={"idea": "A CRM for pet sitters"}).json()
+    assert time.monotonic() - started < 0.9
+    assert data["questions"][:len(api.CLARIFY_FIXED)] == api.CLARIFY_FIXED
+
+
+def test_clarify_uses_the_visitors_key_in_its_thread(monkeypatch):
+    from agents import llm_router
+    seen = []
+    monkeypatch.setattr(api, "call_llm_json", lambda *a, **k: seen.append(llm_router._own_key()))
+    client.post("/clarify", json={"idea": "A CRM for pet sitters"}, headers={"X-Parakh-Provider": "openai", "X-Parakh-Key": "test-key"})
+    assert seen == ["test-key"]

@@ -180,3 +180,12 @@ def test_clarify_says_at_once_when_the_visitors_key_is_bad(monkeypatch):
     assert r.status_code == 400
     assert "OpenAI API key was rejected" in r.json()["detail"]
     assert "sk-wrong" not in r.text  # the key itself never comes back
+
+
+def test_a_retired_bharatcode_model_becomes_its_replacement():
+    from agents import llm_router as r
+    assert r.MODEL not in r.RETIRED_MODELS
+    with r.use_provider("bharatcode", None, "qwen-3.8-27b"):  # still saved in a visitor's browser
+        assert r.model_for("strategist") == "qwen4-35b-a3b"
+    with r.use_provider("openrouter", "key", "qwen-3.8-27b"):  # another provider's own model names stay as they are
+        assert r.model_for("strategist") == "qwen-3.8-27b"

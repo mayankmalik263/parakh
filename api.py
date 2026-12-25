@@ -1,7 +1,9 @@
 import asyncio
+import contextvars
 import json
 import os
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from dotenv import load_dotenv
 
 load_dotenv(override=True)
@@ -109,6 +111,11 @@ HINGLISH_RULE = """
 Reply in Hinglish: everyday Hindi and English mixed, written in Roman script, the way Indian college friends text each other.
 Keep numbers, tool names and the plan's terms (MRR, CAC, runway) in English.
 Do this even if earlier replies were in plain English."""
+
+
+# The two idea-specific questions are nice to have. If the model is slow, the fixed ones go out alone.
+CLARIFY_WAIT_S = float(os.getenv("PARAKH_CLARIFY_WAIT_S", "20"))
+_clarify_pool = ThreadPoolExecutor(max_workers=8)
 
 
 class ClarifyQuestion(BaseModel):
@@ -220,7 +227,9 @@ specific to THIS idea, each with 3-4 short, distinct options, in plain words a f
 1. who exactly pays, 2. how they pay (one-time, monthly, per use, commission).
 Options should be concrete for the Indian market where that fits."""
     try:
-        extra = call_llm_json(prompt, ClarifyResponse, role="clarify").questions[:2]
+        # The copied context carries the visitor's provider and key into the thread.
+        ask = _clarify_pool.submit(contextvars.copy_context().run, lambda: call_llm_json(prompt, ClarifyResponse, role="clarify"))
+        extra = ask.result(timeout=CLARIFY_WAIT_S).questions[:2]
         return {"questions": CLARIFY_FIXED + [q.model_dump() for q in extra]}
     except BharatCodeAccessError as e:
         # No point asking questions for a run that can't call the model. Say so before the run starts.
@@ -229,7 +238,7 @@ Options should be concrete for the Indian market where that fits."""
         # The visitor's own key or model doesn't work: tell them now, not after the questions.
         raise HTTPException(status_code=400, detail=str(e))
     except Exception as e:
-        print(f"Error in /clarify: {e}")
+        print(f"Error in /clarify: {type(e).__name__}: {e}")
         # Fallback questions if the LLM fails: the fixed ones plus a revenue model question.
         return {"questions": CLARIFY_FIXED + [{
             "question": "How will customers pay you?",

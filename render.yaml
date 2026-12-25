@@ -15,7 +15,7 @@ services:
       - key: BHARATCODE_API_KEY
         sync: false
       - key: PARAKH_MODEL
-        value: qwen-3.8-27b
+        value: qwen4-35b-a3b
       - key: SUPABASE_URL
         sync: false
       - key: SUPABASE_KEY

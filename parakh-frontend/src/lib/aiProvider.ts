@@ -17,7 +17,7 @@ export interface ProviderInfo {
 }
 
 export const PROVIDERS: ProviderInfo[] = [
-  { id: 'bharatcode', company: 'BharatCode', label: 'BharatCode', defaultModel: 'qwen-3.8-27b', needsKey: false,
+  { id: 'bharatcode', company: 'BharatCode', label: 'BharatCode', defaultModel: 'qwen4-35b-a3b', needsKey: false,
     keyHint: 'Optional. Without a key, plans run on the shared free quota.' },
   { id: 'openai', company: 'OpenAI', label: 'OpenAI', defaultModel: 'gpt-6-luna', needsKey: true,
     keyHint: 'An OpenAI API key (starts with sk-).' },

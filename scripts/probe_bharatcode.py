@@ -19,7 +19,7 @@ key = (os.environ.get("BHARATCODE_API_KEY") or "").strip().strip('"').strip("'")
 if not key:
     sys.exit("BHARATCODE_API_KEY is not set in .env")
 base_url = os.getenv("BHARATCODE_BASE_URL", "https://bharatcode.ai/api/model/v1").rstrip("/")
-model = os.getenv("PARAKH_MODEL", "qwen-3.8-27b")
+model = os.getenv("PARAKH_MODEL", "qwen4-35b-a3b")
 client = OpenAI(api_key=key, base_url=base_url, max_retries=0, timeout=180)
 
 PROMPT = (

@@ -39,11 +39,11 @@ const STEPS = [
 ];
 
 const AGENTS = [
-  { name: 'Strategist', model: 'Qwen 3.8 27B', text: 'Keeps the business you named. A social media agency stays a social media agency. Competitors must exist; for a service business they can be agencies, freelancers or an in-house hire.' },
-  { name: 'Builder', model: 'Qwen 3.8 27B', text: 'Writes for the type of business: software gets a stack and tools, a service gets pilots and a contract, a physical product gets a store and fulfilment setup.' },
-  { name: 'Economics', model: 'Qwen 3.8 27B', text: 'Sets the price and what delivering to one customer costs, then burn, runway and break-even from the margin.' },
-  { name: 'Growth', model: 'Qwen 3.8 27B', text: 'Picks one or two channels sized to the Day 30 target, never more than 1.5× it. No invented track record in the cold message.' },
-  { name: 'Critic', model: 'Qwen 3.8 27B', text: "Judges only what code can't check, because the math is already recomputed. Scores how well the plan matches what you asked and names the biggest risk. Self-hosters can give it a separate model with PARAKH_CRITIC_MODEL." },
+  { name: 'Strategist', model: 'Qwen 4 35B', text: 'Keeps the business you named. A social media agency stays a social media agency. Competitors must exist; for a service business they can be agencies, freelancers or an in-house hire.' },
+  { name: 'Builder', model: 'Qwen 4 35B', text: 'Writes for the type of business: software gets a stack and tools, a service gets pilots and a contract, a physical product gets a store and fulfilment setup.' },
+  { name: 'Economics', model: 'Qwen 4 35B', text: 'Sets the price and what delivering to one customer costs, then burn, runway and break-even from the margin.' },
+  { name: 'Growth', model: 'Qwen 4 35B', text: 'Picks one or two channels sized to the Day 30 target, never more than 1.5× it. No invented track record in the cold message.' },
+  { name: 'Critic', model: 'Qwen 4 35B', text: "Judges only what code can't check, because the math is already recomputed. Scores how well the plan matches what you asked and names the biggest risk. Self-hosters can give it a separate model with PARAKH_CRITIC_MODEL." },
 ];
 
 const ENDPOINTS: { method: string; path: string; text: string; body?: string }[] = [
