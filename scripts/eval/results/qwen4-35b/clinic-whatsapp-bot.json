@@ -1,0 +1,469 @@
+{
+ "id": "clinic-whatsapp-bot",
+ "kind": "software",
+ "idea": "A WhatsApp bot that reminds dental clinic patients about appointments and collects deposits",
+ "model": "qwen4-35b-a3b",
+ "ok": true,
+ "scores": {
+  "revisions": 2,
+  "issues_raised": 12,
+  "math_warnings": 0,
+  "tools_costed": 9,
+  "tools_in_catalog": 9,
+  "paid_prices_right": 3,
+  "paid_prices": 3,
+  "hidden_costs": [],
+  "invented_stats": [
+   {
+    "where": "strategist.problem",
+    "claim": "30%"
+   }
+  ],
+  "plan_chars": 13138
+ },
+ "slices": {
+  "strategist": {
+   "business_type": "software",
+   "problem": "Receptionists at solo dental clinics in Jaipur call patients the day before to confirm appointments; roughly 20-30% no-show, and the clinic loses both the chair slot and the deposit that would have locked the booking.",
+   "target_customer": "Solo or 2-3-doctor dental clinics in Jaipur (1 dentist, 1 receptionist, 15-40 patient visits/day) whose owner has personally complained about no-shows or manually chased patients for advance payments via UPI.",
+   "mission": "Cut dental clinic no-shows by 50% with WhatsApp reminders and deposit collection that a receptionist sets up in under 10 minutes with zero training.",
+   "competitors": [
+    {
+     "name": "Practo",
+     "differentiator": "Practo is a patient-facing discovery and booking platform charging clinics per listing; we are a clinic-facing automation tool that works on the WhatsApp number the clinic already owns, with no patient-acquisition angle."
+    },
+    {
+     "name": "Generic WhatsApp Business API resellers in India (e.g., AiSensy, Wati, Interakt)",
+     "differentiator": "These are horizontal chatbots requiring technical setup, template approval knowledge, and per-conversation pricing; we ship a dental-specific flow (appointment confirm → deposit link → no-show reschedule) pre-built, priced as a flat monthly subscription."
+    },
+    {
+     "name": "Manual reminders via phone calls or SMS gateways",
+     "differentiator": "Calls consume receptionist time and have no deposit-collection step; SMS has ~5% read rates on Indian smartphones versus WhatsApp's near-instant open, and SMS cannot embed a payment link."
+    }
+   ],
+   "scope_cuts": [
+    "No patient-side app or web portal — everything runs inside WhatsApp, which the patient already uses daily.",
+    "No integration with dental practice management software (charts, prescriptions, billing) — we only touch the appointment-confirmation-and-deposit slice.",
+    "No multi-clinic or multi-location dashboard in MVP — onboard one clinic at a time, manually, to learn the exact flow before abstracting."
+   ]
+  },
+  "builder": {
+   "stack": [
+    {
+     "name": "Next.js",
+     "why": "App Router handles the receptionist dashboard and Razorpay webhook route in one deployable codebase."
+    },
+    {
+     "name": "Supabase",
+     "why": "Free Postgres stores clinics, patients, appointment slots and deposit status; Edge Functions with scheduled cron replace n8n for the 24-hour reminder trigger at no extra cost."
+    },
+    {
+     "name": "WhatsApp Cloud API",
+     "why": "Direct Meta API at ₹0.115 per utility message avoids reseller markups and gives full template control; fallback via AiSensy free tier if Meta approval is delayed."
+    },
+    {
+     "name": "Razorpay",
+     "why": "UPI payment links embedded in WhatsApp messages; 2% + GST with no monthly fee or setup cost."
+    },
+    {
+     "name": "Cloudflare Pages",
+     "why": "Workers Free hosts the Next.js app and webhook endpoints at zero monthly cost."
+    }
+   ],
+   "ai_tools": [
+    {
+     "name": "Claude",
+     "why": "Generates WhatsApp message templates, Razorpay integration code and Supabase schema via Claude Code."
+    },
+    {
+     "name": "Cursor",
+     "why": "AI code editor for iterating on the Next.js dashboard and webhook handler with real-time suggestions."
+    },
+    {
+     "name": "Canva",
+     "why": "Designs a one-page Hindi landing screenshot the founder pastes into WhatsApp pitches to clinic owners."
+    }
+   ],
+   "mvp_features": [
+    "Receptionist enters patient name, phone and appointment time; bot sends a WhatsApp confirmation message 24 hours before with a Razorpay UPI payment link for the deposit.",
+    "Patient taps the link, pays via UPI, and the clinic dashboard updates the deposit status to confirmed in real time.",
+    "If the patient does not confirm within 6 hours, the bot sends one follow-up utility message; if still unconfirmed, the receptionist sees a red flag on the dashboard."
+   ],
+   "tool_costs": [
+    {
+     "tool": "Next.js",
+     "plan": "Open source",
+     "monthly_cost": 0.0,
+     "verified": true,
+     "price_note": "Price checked 2026-11-02 on https://github.com/vercel/next.js"
+    },
+    {
+     "tool": "Supabase",
+     "plan": "Free",
+     "monthly_cost": 0.0,
+     "verified": true,
+     "price_note": "Price checked 2026-11-02 on https://supabase.com/pricing"
+    },
+    {
+     "tool": "WhatsApp Cloud API",
+     "plan": "Pay-per-message (utility)",
+     "monthly_cost": 0.0,
+     "verified": true,
+     "price_note": "India: about Rs 0.86 per marketing message, Rs 0.115 per utility message (third-party copies of Meta's rate card). Price checked 2026-11-02 on https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing"
+    },
+    {
+     "tool": "Razorpay",
+     "plan": "Standard (2% + GST)",
+     "monthly_cost": 0.0,
+     "verified": true,
+     "price_note": "2% + GST per payment, no setup fee or AMC. Price checked 2026-11-02 on https://razorpay.com/pricing/"
+    },
+    {
+     "tool": "Cloudflare Pages",
+     "plan": "Workers Free",
+     "monthly_cost": 0.0,
+     "verified": true,
+     "price_note": "Price checked 2026-11-02 on https://www.cloudflare.com/plans/developer-platform/"
+    },
+    {
+     "tool": "Claude",
+     "plan": "Pro",
+     "monthly_cost": 1900.0,
+     "verified": true,
+     "price_note": "Price checked 2026-11-02 on https://claude.com/pricing ($20/month, converted to rupees)"
+    },
+    {
+     "tool": "Cursor",
+     "plan": "Plus",
+     "monthly_cost": 760.0,
+     "verified": true,
+     "price_note": "Price checked 2026-11-02 on https://www.cursor.com/pricing ($8/month, converted to rupees)"
+    },
+    {
+     "tool": "Canva",
+     "plan": "Free",
+     "monthly_cost": 0.0,
+     "verified": true,
+     "price_note": "Price checked 2026-11-02 on https://www.canva.com/en_in/pricing/"
+    },
+    {
+     "tool": "Domain (.in)",
+     "plan": "Standard",
+     "monthly_cost": 75.0,
+     "verified": true,
+     "price_note": "Price checked 2026-11-02 on https://www.godaddy.com/en-in/tlds/in-domain"
+    }
+   ],
+   "mvp_build_cost": 4000.0,
+   "first_10_steps": [
+    "Week 0 — Day 1: Register on Meta Business Manager (business.facebook.com), complete business verification by uploading GST registration certificate or shop & establishment license, and add the clinic's phone number as a WhatsApp Business number; this gates everything else and can take 3–7 business days.",
+    "Week 0 — Day 1 (parallel): Submit the 'appointment_reminder' utility message template in Meta Business Manager for approval; include Hindi and English variants with a Razorpay payment link variable; if not approved within 5 business days, sign up for AiSensy's free tier (which has pre-approved dental templates) as a fallback to start coding against a working API.",
+    "Register a .in domain (e.g., dentalbot.in) on any registrar and point DNS to Cloudflare Pages.",
+    "Run `npx create-next-app@latest dentalbot --typescript --tailwind --app` and push the repo to GitHub.",
+    "Create a Supabase project with tables: clinics, patients, appointments, deposits; enable Row Level Security per clinic_id.",
+    "Build the receptionist dashboard page in Next.js: a form to add patient name, phone, appointment datetime, and deposit amount.",
+    "Integrate Razorpay Payment Links API: on form submit, generate a UPI payment link and store it against the appointment row.",
+    "Build a Cloudflare Worker webhook that listens for Razorpay payment success and updates the Supabase deposits table.",
+    "Set up a Supabase Edge Function with a scheduled cron trigger (pg_cron or Supabase Cron) that queries the appointments table 24 hours out and fires the WhatsApp Cloud API message (or AiSensy API if using fallback).",
+    "Deploy the Next.js app to Cloudflare Pages with `wrangler pages deploy`, verify the webhook URL responds, then walk into 3 dental clinics in Jaipur, offer a free 30-day trial, onboard them manually, and collect feedback on the confirmation flow."
+   ]
+  },
+  "economics": {
+   "pricing": [
+    {
+     "name": "Starter",
+     "monthly_price": 2499.0,
+     "billing": "monthly",
+     "features": [
+      "WhatsApp appointment reminders up to 300 messages per month",
+      "Razorpay UPI deposit link on every reminder",
+      "Receptionist dashboard with deposit confirmation and no-show flags",
+      "One clinic, one WhatsApp number"
+     ]
+    },
+    {
+     "name": "Growth",
+     "monthly_price": 3999.0,
+     "billing": "monthly",
+     "features": [
+      "WhatsApp appointment reminders up to 900 messages per month",
+      "Razorpay UPI deposit link on every reminder",
+      "Auto follow-up message if patient has not confirmed in 6 hours",
+      "Reschedule link for no-show patients",
+      "Two WhatsApp numbers (two clinic branches)"
+     ]
+    }
+   ],
+   "avg_revenue_per_customer": 2999.0,
+   "delivery_cost_per_customer": 2800.0,
+   "burn_line_items": [
+    {
+     "item": "Claude Pro (AI code and template generation)",
+     "monthly_cost": 1900.0
+    },
+    {
+     "item": "Cursor Plus (AI code editor)",
+     "monthly_cost": 760.0
+    },
+    {
+     "item": "Domain .in (dentalbot.in)",
+     "monthly_cost": 75.0
+    },
+    {
+     "item": "Next.js (open source, self-hosted)",
+     "monthly_cost": 0.0
+    },
+    {
+     "item": "Supabase (Free tier)",
+     "monthly_cost": 0.0
+    },
+    {
+     "item": "WhatsApp Cloud API (pay per message, usage billed to customers)",
+     "monthly_cost": 0.0
+    },
+    {
+     "item": "Razorpay (2% + GST per transaction, usage billed to customers)",
+     "monthly_cost": 0.0
+    },
+    {
+     "item": "Cloudflare Pages (Workers Free)",
+     "monthly_cost": 0.0
+    },
+    {
+     "item": "Canva (Free)",
+     "monthly_cost": 0.0
+    },
+    {
+     "item": "Marketing budget (flyer print, clinic visit transport, WhatsApp pitch)",
+     "monthly_cost": 3000.0
+    }
+   ],
+   "monthly_burn": 5735.0,
+   "marketing_budget": 3000.0,
+   "starting_capital": 50000.0,
+   "external_funding": 0.0,
+   "runway_months": 8.7,
+   "break_even_customers": 29,
+   "revenue_targets": [
+    {
+     "day": 30,
+     "paying_customers": 5,
+     "mrr": 14995.0,
+     "notes": "3 free-trial clinics converted to paid plus 2 walk-in referrals; all onboarded manually by the founder."
+    },
+    {
+     "day": 60,
+     "paying_customers": 10,
+     "mrr": 29990.0,
+     "notes": "5 new clinics from the first 10's referrals; 2 clinics upgraded to Growth tier."
+    },
+    {
+     "day": 90,
+     "paying_customers": 15,
+     "mrr": 44985.0,
+     "notes": "5 new clinics; churn at 1 per month from month 2; capped at 15 active customers to match founder capacity."
+    }
+   ],
+   "key_assumptions": [
+    "Solo Jaipur dental clinics will pay ₹2,499–₹3,999 per month; this assumes the owner values recovering 2–3 no-show chair slots per week at typical Jaipur dental fees above the subscription cost.",
+    "Average deposit collected per appointment is ₹500; the clinic earns back the monthly fee from 1 recovered appointment.",
+    "WhatsApp utility message cost of ₹0.115 per message and Razorpay 2% + GST are passed through to the customer inside the subscription price, not absorbed as burn.",
+    "Founder personally visits each clinic for onboarding and spends 2–4 hours per customer per month on check-ins and support; self-serve onboarding via a recorded video walkthrough must replace in-person visits by month 3 to scale beyond 15 customers."
+   ]
+  },
+  "growth": {
+   "channels": [
+    {
+     "name": "Direct clinic visits in Jaipur",
+     "tactic": "Walk into 12 dental clinics per day across Malviya Nagar, Vaishali Nagar, and Mansarovar; ask for the owner, show a 30-second WhatsApp demo on the founder's phone, and offer a free 30-day pilot.",
+     "monthly_spend": 2000.0,
+     "new_customers_per_month": 4,
+     "cac": 500.0
+    },
+    {
+     "name": "Referral loop from paying clinics",
+     "tactic": "On day 25 of every paid subscription, ask the clinic owner to introduce 2 other dental clinic owners in their circle via a WhatsApp group forward; offer the referring clinic a free month if the referral converts.",
+     "monthly_spend": 1000.0,
+     "new_customers_per_month": 2,
+     "cac": 500.0
+    }
+   ],
+   "first_10_customers": [
+    "Print 100 flyers (A5, bilingual Hindi/English) with a QR code linking to a 30-second demo video; budget ₹1,500 from a local Jaipur print shop.",
+    "Map 60 solo dental clinics on Google Maps across Malviya Nagar, Vaishali Nagar, Mansarovar, and Jhotwara; note each clinic's name, address, and open hours.",
+    "Walk in with the flyer and a live WhatsApp demo on the founder's phone showing a reminder message and UPI deposit link arriving in real time.",
+    "Offer every prospect a free 30-day pilot with zero commitment; onboard them in 10 minutes on the spot using the founder's laptop.",
+    "During the pilot, personally check in on day 7 and day 21 to collect feedback and show the no-show reduction numbers on their own dashboard.",
+    "On day 28 of the pilot, present the dashboard results and convert to a paid ₹2,499/month subscription; collect first payment via UPI on the spot."
+   ],
+   "cold_message": "Namaste doctor, I'm a local developer building a WhatsApp bot that sends your patients an appointment reminder with a UPI deposit link 24 hours before — no app for them to install, it works on the number your clinic already uses.\nI'm looking for 3 Jaipur clinics to run a free 30-day pilot; if it doesn't cut your no-shows, you pay nothing and I delete everything.\nCan I show you a 30-second demo on your own WhatsApp right now?",
+   "objections": [
+    {
+     "objection": "We already confirm appointments by phone calls — our receptionist handles it fine.",
+     "response": "Phone confirmations work, but they don't lock in a deposit. A patient who pays ₹500 via UPI is far less likely to skip than one who just says 'haan, aaunga.' The bot does both — reminds and collects — so your receptionist stops chasing. Try it free for 30 days and compare your no-show count yourself."
+    },
+    {
+     "objection": "₹2,499 per month is too expensive for a small clinic.",
+     "response": "At ₹500 average deposit per appointment, the bot pays for itself if it recovers just 5 no-shows in a month — that's barely one chair slot per week. Start with the free pilot; if it doesn't recover at least 5 appointments in 30 days, don't pay a single rupee."
+    }
+   ]
+  }
+ },
+ "critic": {
+  "verdict": "The plan is coherent, tightly scoped, and respects every hard rule — the founder can realistically start building and visiting clinics within days. The core product-market logic (no-show reduction via WhatsApp deposits) is sound for Indian solo dental clinics. The main weakness is that WhatsApp Cloud API business verification and template approval are treated as a parallel-track risk but are actually the single hardest gate, and the delivery cost per customer appears to understate the founder's real monthly time investment.",
+  "biggest_risk": "Meta Business Manager verification for Indian sole proprietors without a GST registration is notoriously slow and often rejected; if the founder's first clinics don't have GST numbers (common for solo practitioners), the WhatsApp Cloud API path stalls for weeks, and the AiSensy fallback — which the builder acknowledges but doesn't cost or plan for — becomes the actual MVP, invalidating the stack, tool costs, and timeline.",
+  "adherence_score": 0.82
+ },
+ "seconds": 70.3,
+ "calls": [
+  {
+   "role": "strategist",
+   "provider": "bharatcode",
+   "model": "qwen4-35b-a3b",
+   "in": 1084,
+   "out": 489,
+   "thinking": 0,
+   "cached": 0,
+   "total": 1573,
+   "seconds": 3.5
+  },
+  {
+   "role": "builder",
+   "provider": "bharatcode",
+   "model": "qwen4-35b-a3b",
+   "in": 2982,
+   "out": 975,
+   "thinking": 0,
+   "cached": 0,
+   "total": 3957,
+   "seconds": 4.8
+  },
+  {
+   "role": "economics",
+   "provider": "bharatcode",
+   "model": "qwen4-35b-a3b",
+   "in": 2709,
+   "out": 1042,
+   "thinking": 0,
+   "cached": 0,
+   "total": 3751,
+   "seconds": 10.1
+  },
+  {
+   "role": "growth",
+   "provider": "bharatcode",
+   "model": "qwen4-35b-a3b",
+   "in": 3094,
+   "out": 777,
+   "thinking": 0,
+   "cached": 0,
+   "total": 3871,
+   "seconds": 4.2
+  },
+  {
+   "role": "critic",
+   "provider": "bharatcode",
+   "model": "qwen4-35b-a3b",
+   "in": 3724,
+   "out": 898,
+   "thinking": 0,
+   "cached": 0,
+   "total": 4622,
+   "seconds": 6.1
+  },
+  {
+   "role": "builder",
+   "provider": "bharatcode",
+   "model": "qwen4-35b-a3b",
+   "in": 5470,
+   "out": 796,
+   "thinking": 0,
+   "cached": 2176,
+   "total": 6266,
+   "seconds": 4.3
+  },
+  {
+   "role": "economics",
+   "provider": "bharatcode",
+   "model": "qwen4-35b-a3b",
+   "in": 4334,
+   "out": 734,
+   "thinking": 0,
+   "cached": 0,
+   "total": 5068,
+   "seconds": 9.8
+  },
+  {
+   "role": "growth",
+   "provider": "bharatcode",
+   "model": "qwen4-35b-a3b",
+   "in": 3811,
+   "out": 701,
+   "thinking": 0,
+   "cached": 0,
+   "total": 4512,
+   "seconds": 3.3
+  },
+  {
+   "role": "critic",
+   "provider": "bharatcode",
+   "model": "qwen4-35b-a3b",
+   "in": 3680,
+   "out": 797,
+   "thinking": 0,
+   "cached": 0,
+   "total": 4477,
+   "seconds": 8.3
+  },
+  {
+   "role": "builder",
+   "provider": "bharatcode",
+   "model": "qwen4-35b-a3b",
+   "in": 5422,
+   "out": 912,
+   "thinking": 0,
+   "cached": 2176,
+   "total": 6334,
+   "seconds": 4.3
+  },
+  {
+   "role": "economics",
+   "provider": "bharatcode",
+   "model": "qwen4-35b-a3b",
+   "in": 4431,
+   "out": 753,
+   "thinking": 0,
+   "cached": 0,
+   "total": 5184,
+   "seconds": 3.6
+  },
+  {
+   "role": "growth",
+   "provider": "bharatcode",
+   "model": "qwen4-35b-a3b",
+   "in": 3961,
+   "out": 702,
+   "thinking": 0,
+   "cached": 0,
+   "total": 4663,
+   "seconds": 2.6
+  },
+  {
+   "role": "critic",
+   "provider": "bharatcode",
+   "model": "qwen4-35b-a3b",
+   "in": 3836,
+   "out": 848,
+   "thinking": 0,
+   "cached": 0,
+   "total": 4684,
+   "seconds": 5.2
+  }
+ ],
+ "tokens": {
+  "in": 48538,
+  "out": 10424,
+  "thinking": 0,
+  "total": 58962
+ }
+}

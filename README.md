@@ -330,6 +330,20 @@ Here is the version before the token and price work (**baseline**) against the c
 | Statistics with no source | 0.8 | 0.2 | −70% |
 | All tool prices matching the checked list | 50 of 72 | 115 of 120 | 69% → 96% |
 
+**On the new model.** BharatCode replaced `qwen-3.8-27b` in November 2026. The same 12 ideas on `qwen4-35b-a3b` (25 December 2026, one run each):
+
+| Per plan | `qwen-3.8-27b` | `qwen4-35b-a3b` |
+|---|---:|---:|
+| Tokens | 24,458 | 47,023 |
+| Time | 136 s | 66 s |
+| Revision rounds | 0.75 | 1.75 |
+| Math errors left unfixed | 0 | 0 |
+| Recommended tools with no cost line | 0 | 0 |
+| Statistics with no source | 0.2 | 0.2 |
+| All tool prices matching the checked list | 115 of 120 | 108 of 108 |
+
+Plans finish in half the time and use about twice the tokens, partly because a faster run leaves time for a second revision round. These checks cover arithmetic, prices and sources, not how good the advice is. In 7 of the 12 plans the Critic still had a blocking point after the last round; Parakh shows it with the plan.
+
 Full per-idea tables are in [`scripts/eval/results/`](scripts/eval/results). Your numbers will differ with server load and model version.
 
 ---
@@ -627,7 +641,7 @@ parakh/
 
 - **Prices go stale.** Tool prices were checked on 2 Nov 2026 and model prices on the same day. Run the price check and update the catalog regularly. Unverified prices are always labelled.
 - **Cost estimates are estimates.** They depend on the published price table and on how each provider counts tokens.
-- **Models differ.** The pipeline was tuned and measured on BharatCode `qwen-3.8-27b`. BharatCode has since replaced that model with `qwen4-35b-a3b`, which has not been measured on the eval set yet. Other providers should work, but their plan quality and token use haven't been measured on the eval set yet.
+- **Models differ.** The pipeline was tuned and measured on BharatCode `qwen-3.8-27b`. BharatCode has since replaced that model with `qwen4-35b-a3b`, which has been measured on the same ideas (see Measured results). Other providers should work, but their plan quality and token use haven't been measured on the eval set yet.
 - **Vision depends on the model.** If the model on your key can't read images, paste the deck's numbers instead.
 - **Shared quota.** On busy days the server's BharatCode quota can run out. Your own key avoids that.
 - **A plan is a starting point.** Parakh checks arithmetic and catches common mistakes. It doesn't replace talking to real customers.

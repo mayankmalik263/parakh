@@ -1,0 +1,428 @@
+{
+ "id": "fest-merch",
+ "kind": "physical",
+ "idea": "Custom printed T-shirts and hoodies for college fests and clubs",
+ "model": "qwen4-35b-a3b",
+ "ok": true,
+ "scores": {
+  "revisions": 2,
+  "issues_raised": 13,
+  "math_warnings": 0,
+  "tools_costed": 7,
+  "tools_in_catalog": 7,
+  "paid_prices_right": 0,
+  "paid_prices": 0,
+  "hidden_costs": [],
+  "invented_stats": [],
+  "plan_chars": 12715
+ },
+ "slices": {
+  "strategist": {
+   "business_type": "physical",
+   "problem": "Fest coordinators and club heads need 50-300 custom-printed t-shirts in 2-3 weeks but have no vendor contact, face ₹200-500 per piece from local printers, and discover print-quality or delay problems only after paying full advance.",
+   "target_customer": "College fest coordinators, cultural-club heads, and department presidents at Indian colleges (200-5,000 students) who order 50-300 pieces of branded merchandise every semester and have ₹15,000-₹60,000 in merch budget.",
+   "mission": "Get Indian college fests and clubs custom-printed merch delivered on time at a transparent price, with zero back-and-forth for the coordinator.",
+   "competitors": [
+    {
+     "name": "Local screen-printing shops near campus",
+     "differentiator": "They offer no design support, no digital mockup before printing, and no written delivery timeline; we provide a design preview and confirmed delivery date upfront."
+    },
+    {
+     "name": "National online custom-printing platforms (e.g., Printrove, PrintOlogy)",
+     "differentiator": "They ship to individual consumers with no account manager; we handle bulk fest orders end-to-end with a single point of contact who understands college timelines and deadline pressure."
+    },
+    {
+     "name": "Other college students or alumni-run printing resellers",
+     "differentiator": "They operate informally with no portfolio, no sample policy, and no advance/refund structure; we offer a professional portfolio, a physical sample before bulk production, and a clear 50-50 payment split."
+    }
+   ],
+   "scope_cuts": [
+    "No e-commerce website or shopping cart — take orders via WhatsApp and collect payment through Razorpay payment links; a website adds build time and maintenance cost with zero orders it wouldn't get through a DM.",
+    "No own inventory or printing equipment — outsource to a verified print partner and mark up; buying a heat-press machine or DTF printer costs ₹30,000+ and locks capital into unsold blanks.",
+    "No custom design tool or mockup generator — use Canva free tier and Claude/ChatGPT to produce designs; building a design UI is a software project that distracts from fulfilling the first 10 orders."
+   ]
+  },
+  "builder": {
+   "stack": [
+    {
+     "name": "WhatsApp Business",
+     "why": "Catalogue, quick replies, and order intake — fest coordinators already message on WhatsApp daily."
+    },
+    {
+     "name": "Razorpay",
+     "why": "Generate UPI and card payment links instantly for 50% advance collection; no monthly fee."
+    },
+    {
+     "name": "Google Sheets",
+     "why": "Track orders, sizes, payment status, and delivery dates in one shared sheet with the print partner."
+    },
+    {
+     "name": "Shiprocket",
+     "why": "Book courier pickups for bulk dispatches to campus addresses without visiting a courier office."
+    },
+    {
+     "name": "Canva",
+     "why": "Design mockups, size charts, and Instagram creatives for fest merch without hiring a designer."
+    }
+   ],
+   "ai_tools": [
+    {
+     "name": "Claude",
+     "why": "Generate festival-themed T-shirt design copy, write client proposals, and draft WhatsApp reply templates."
+    },
+    {
+     "name": "ChatGPT",
+     "why": "Produce design concepts and mockup descriptions to brief the print partner or create Canva visuals."
+    }
+   ],
+   "mvp_features": [
+    "Custom printed cotton T-shirt (round neck, 180 GSM, sizes S–XL, full-colour DTF print front or back) — minimum order 50 pieces",
+    "Custom printed fleece hoodie (unisex, 280 GSM, sizes S–XL, DTF print) — minimum order 30 pieces",
+    "Combo bundle: 50 T-shirts + 20 hoodies with one design across both, single delivery date"
+   ],
+   "tool_costs": [
+    {
+     "tool": "WhatsApp Business",
+     "plan": "App Free",
+     "monthly_cost": 0.0,
+     "verified": true,
+     "price_note": "Price checked 2026-11-02 on https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing"
+    },
+    {
+     "tool": "Razorpay",
+     "plan": "Standard (2% + GST per payment)",
+     "monthly_cost": 0.0,
+     "verified": true,
+     "price_note": "2% + GST per payment, no setup fee or AMC. Price checked 2026-11-02 on https://razorpay.com/pricing/"
+    },
+    {
+     "tool": "Google Sheets",
+     "plan": "Free (personal Google account)",
+     "monthly_cost": 0.0,
+     "verified": true,
+     "price_note": "Price checked 2026-11-02 on https://workspace.google.com/intl/en_in/"
+    },
+    {
+     "tool": "Shiprocket",
+     "plan": "Lite Free",
+     "monthly_cost": 0.0,
+     "verified": true,
+     "price_note": "free plan, about Rs 45 per shipment on average. Price checked 2026-11-02 on https://www.shiprocket.in/pricing/"
+    },
+    {
+     "tool": "Canva",
+     "plan": "Free",
+     "monthly_cost": 0.0,
+     "verified": true,
+     "price_note": "Price checked 2026-11-02 on https://www.canva.com/en_in/pricing/"
+    },
+    {
+     "tool": "Claude",
+     "plan": "Free",
+     "monthly_cost": 0.0,
+     "verified": true,
+     "price_note": "Price checked 2026-11-02 on https://claude.com/pricing"
+    },
+    {
+     "tool": "ChatGPT",
+     "plan": "Free",
+     "monthly_cost": 0.0,
+     "verified": true,
+     "price_note": "Price checked 2026-11-02 on https://openai.com/chatgpt/pricing/"
+    }
+   ],
+   "mvp_build_cost": 5500.0,
+   "first_10_steps": [
+    "Search DTF and screen-print vendors on IndiaMART and TradeIndia; shortlist 3 printers within 30 km of campus and request their blank-garment price list for 50, 100, and 200 piece quantities.",
+    "Order 2 sample T-shirts and 1 sample hoodie from each shortlisted printer (budget ₹1,500 total) to check print quality, fabric GSM, and colour accuracy.",
+    "Evaluate samples against 3 criteria: print wash-fade after 2 home washes, stitching quality, and colour match to a Canva mockup; pick 1 winner printer.",
+    "Negotiate bulk rate with the chosen printer: get per-piece price for 50, 100, and 200 pieces in writing on WhatsApp; confirm 7-day turnaround for orders under 100 pieces.",
+    "Set up WhatsApp Business: add catalogue with 3 products (T-shirt, hoodie, combo), upload sample photos, write quick-reply templates for pricing inquiry, order status, and payment link.",
+    "Create a Razorpay account, verify as a business, and test a ₹1 payment link via UPI to confirm money lands in the bank account within 24 hours.",
+    "Design 5 sample T-shirt graphics in Canva using fest/club themes (tech fest, cultural fest, sports club, music club, coding club); screenshot on a mockup template for Instagram.",
+    "Post 3 Instagram reels showing the sample shirts, the printer visit, and a Canva-to-real-shirt timelapse; tag the college page and share in 5 class WhatsApp groups.",
+    "DM 3 college fest coordinators and 2 club heads from your campus with a 1-line pitch, sample photo, and a link to your WhatsApp Business catalogue; ask for a 15-min call.",
+    "Close the first pre-order: collect design brief, take 50% advance via Razorpay link, forward design file and size chart to printer, and confirm delivery date in writing."
+   ]
+  },
+  "economics": {
+   "pricing": [
+    {
+     "name": "50-Piece T-Shirt Fest Pack",
+     "monthly_price": 16500.0,
+     "billing": "one_time",
+     "features": [
+      "50 cotton round-neck T-shirts (180 GSM, sizes S-XL)",
+      "Full-colour DTF print front or back",
+      "1 digital mockup via Canva before printing",
+      "Physical sample before bulk production",
+      "50% advance via Razorpay, 50% on delivery"
+     ]
+    },
+    {
+     "name": "30-Piece Hoodie Club Pack",
+     "monthly_price": 23000.0,
+     "billing": "one_time",
+     "features": [
+      "30 unisex fleece hoodies (280 GSM, sizes S-XL)",
+      "Full-colour DTF print front or back",
+      "1 digital mockup via Canva before printing",
+      "Physical sample before bulk production",
+      "50% advance via Razorpay, 50% on delivery"
+     ]
+    },
+    {
+     "name": "Combo Fest Bundle",
+     "monthly_price": 32000.0,
+     "billing": "one_time",
+     "features": [
+      "50 T-shirts + 20 hoodies with one unified design",
+      "Single delivery date and single point of contact",
+      "Digital mockup and physical sample included",
+      "50% advance via Razorpay, 50% on delivery"
+     ]
+    }
+   ],
+   "avg_revenue_per_customer": 23833.0,
+   "delivery_cost_per_customer": 18333.0,
+   "burn_line_items": [
+    {
+     "item": "WhatsApp Business (App Free)",
+     "monthly_cost": 0.0
+    },
+    {
+     "item": "Razorpay (Standard, 2% + GST per transaction, no monthly fee)",
+     "monthly_cost": 0.0
+    },
+    {
+     "item": "Google Sheets (Free, personal Google account)",
+     "monthly_cost": 0.0
+    },
+    {
+     "item": "Shiprocket (Lite Free)",
+     "monthly_cost": 0.0
+    },
+    {
+     "item": "Canva (Free)",
+     "monthly_cost": 0.0
+    },
+    {
+     "item": "Claude (Free)",
+     "monthly_cost": 0.0
+    },
+    {
+     "item": "ChatGPT (Free)",
+     "monthly_cost": 0.0
+    },
+    {
+     "item": "Marketing budget (Instagram boosts, sample courier, WhatsApp outreach)",
+     "monthly_cost": 2000.0
+    }
+   ],
+   "monthly_burn": 2000.0,
+   "marketing_budget": 2000.0,
+   "starting_capital": 15000.0,
+   "external_funding": 0.0,
+   "runway_months": 7.5,
+   "break_even_customers": 1,
+   "revenue_targets": [
+    {
+     "day": 30,
+     "paying_customers": 1,
+     "mrr": 23833.0,
+     "notes": "First order closed: one fest coordinator or club head pays 50% advance (₹11,917) via Razorpay; balance collected on delivery."
+    },
+    {
+     "day": 60,
+     "paying_customers": 2,
+     "mrr": 47666.0,
+     "notes": "Second order from a different club or department; portfolio and sample photos from first order used as proof."
+    },
+    {
+     "day": 90,
+     "paying_customers": 3,
+     "mrr": 71499.0,
+     "notes": "Three orders across different clubs or colleges; repeat or referral from first customer."
+    }
+   ],
+   "key_assumptions": [
+    "College fest coordinators and club heads have ₹15,000-₹60,000 per-semester merch budget and are willing to pay ₹330 per T-shirt and ₹767 per hoodie for guaranteed quality, on-time delivery, and design support.",
+    "The verified print partner charges ₹180 per T-shirt blank (180 GSM) and ₹120 per DTF print at 50-piece quantities (₹300/piece all-in); hoodie blanks cost ₹260 and hoodie prints cost ₹130 per piece at 30-piece quantities (₹390/piece all-in).",
+    "Each customer places one bulk order per month (fest season may cluster orders, but clubs order monthly for events, workshops, and merchandise).",
+    "The founder can close 1 paying customer per month through WhatsApp DMs and campus WhatsApp groups without paid advertising beyond ₹2,000/month."
+   ]
+  },
+  "growth": {
+   "channels": [
+    {
+     "name": "Campus WhatsApp Groups + Direct DMs",
+     "tactic": "Join 5 class/hostel WhatsApp groups and 3 fest-committee groups on your own campus; post 1 merch-showcase message per week (sample photo + price + 'DM to order'); DM 5 fest coordinators, club heads, or department presidents per day on WhatsApp with a 3-line pitch and sample photo.",
+     "monthly_spend": 0.0,
+     "new_customers_per_month": 1,
+     "cac": 0.0
+    },
+    {
+     "name": "Instagram Reels + College Page Tags",
+     "tactic": "Post 3 Instagram reels per week showing print process, mockup-to-real-shirt timelapse, and finished orders; tag the official college Instagram page and 2 college meme pages per reel; reply to every comment and DM within 1 hour.",
+     "monthly_spend": 2000.0,
+     "new_customers_per_month": 1,
+     "cac": 2000.0
+    }
+   ],
+   "first_10_customers": [
+    "Visit 3 college clubs on campus in person (tech club, cultural club, sports club); ask to meet the convenor or head; show 2 physical sample T-shirts you ordered from your print partner and offer a free design mockup if they share their logo.",
+    "DM 10 seniors or batchmates who ran fests or clubs in previous years on WhatsApp; ask them to intro you to the current fest coordinator; offer them ₹500 cash referral if the order closes.",
+    "Walk into the college fest office or student activity centre with a printed one-page rate card and 2 sample shirts; ask for 15 minutes to present; leave your WhatsApp Business catalogue link.",
+    "Offer the first 3 customers a free physical sample T-shirt with their design printed before they commit to bulk — cost is ₹200 per sample, absorbed as marketing spend.",
+    "Ask every closed customer for a forward: 'Can you share my number with 2 other club heads who need merch?' — follow up with those contacts within 24 hours.",
+    "Post a 'behind the scenes' Instagram Story of a live order (printing, packing, dispatching) and tag 3 other college fest pages; DM each tagged page offering a collab merch deal for their next event."
+   ],
+   "cold_message": "Hi! I run a custom merch service — we print 50+ T-shirts with your fest design, deliver in 7 days, and send a physical sample before bulk production. I'd love to print 2 free sample shirts for your club so you can check quality before deciding — can I get your logo and a colour preference?",
+   "objections": [
+    {
+     "objection": "We already have a printer we've been using for years.",
+     "response": "That's great — I'm not asking you to switch permanently. Let me print 1 free sample shirt so you can compare print quality and wash-fade side by side. If ours isn't better, you've lost nothing. If it is, you have a backup vendor who delivers on time with a written guarantee."
+    },
+    {
+     "objection": "We can't pay 50% advance — the committee decides payment after the event.",
+     "response": "I understand — committees often pay post-event. Here's what I can do: I'll send a digital mockup first so you can circulate it for approval internally. Once you confirm the design and quantities, I'll send a Razorpay link for the advance. If you need a formal quote on college letterhead for your treasurer, I'll provide that too."
+    }
+   ]
+  }
+ },
+ "critic": {
+  "verdict": "This is a viable campus-first custom merch business with sound scope cuts, a lean tool stack, and a realistic founder fit. The core risk is that the economics assume a 30-37% gross margin on a ₹300/piece cost that may not hold at scale, and the growth plan underestimates how hard it is for a first-time student vendor with no track record to close committee-level deals in 30 days. The plan is coherent and actionable but needs tighter unit economics and a more patient sales timeline to survive real-world friction.",
+  "biggest_risk": "The print partner's quoted per-piece cost (₹300 for T-shirts, ₹390 for hoodies) is assumed but not validated — if actual DTF print quality at 50-piece quantities costs more, or if the printer delays or underdelivers, the founder has no backup, no buffer stock, and no margin to absorb a redo, turning the first order into a loss and a reputational hit on campus.",
+  "adherence_score": 0.82
+ },
+ "seconds": 62.2,
+ "calls": [
+  {
+   "role": "strategist",
+   "provider": "bharatcode",
+   "model": "qwen4-35b-a3b",
+   "in": 1235,
+   "out": 543,
+   "thinking": 0,
+   "cached": 0,
+   "total": 1778,
+   "seconds": 5.9
+  },
+  {
+   "role": "builder",
+   "provider": "bharatcode",
+   "model": "qwen4-35b-a3b",
+   "in": 2517,
+   "out": 1111,
+   "thinking": 0,
+   "cached": 0,
+   "total": 3628,
+   "seconds": 6.0
+  },
+  {
+   "role": "economics",
+   "provider": "bharatcode",
+   "model": "qwen4-35b-a3b",
+   "in": 2924,
+   "out": 1028,
+   "thinking": 0,
+   "cached": 0,
+   "total": 3952,
+   "seconds": 4.3
+  },
+  {
+   "role": "growth",
+   "provider": "bharatcode",
+   "model": "qwen4-35b-a3b",
+   "in": 3378,
+   "out": 771,
+   "thinking": 0,
+   "cached": 0,
+   "total": 4149,
+   "seconds": 4.4
+  },
+  {
+   "role": "critic",
+   "provider": "bharatcode",
+   "model": "qwen4-35b-a3b",
+   "in": 4038,
+   "out": 799,
+   "thinking": 0,
+   "cached": 0,
+   "total": 4837,
+   "seconds": 4.4
+  },
+  {
+   "role": "economics",
+   "provider": "bharatcode",
+   "model": "qwen4-35b-a3b",
+   "in": 4606,
+   "out": 2166,
+   "thinking": 0,
+   "cached": 2176,
+   "total": 6772,
+   "seconds": 6.1
+  },
+  {
+   "role": "growth",
+   "provider": "bharatcode",
+   "model": "qwen4-35b-a3b",
+   "in": 4183,
+   "out": 796,
+   "thinking": 0,
+   "cached": 2176,
+   "total": 4979,
+   "seconds": 10.0
+  },
+  {
+   "role": "critic",
+   "provider": "bharatcode",
+   "model": "qwen4-35b-a3b",
+   "in": 4025,
+   "out": 845,
+   "thinking": 0,
+   "cached": 2176,
+   "total": 4870,
+   "seconds": 7.8
+  },
+  {
+   "role": "economics",
+   "provider": "bharatcode",
+   "model": "qwen4-35b-a3b",
+   "in": 4680,
+   "out": 1054,
+   "thinking": 0,
+   "cached": 2176,
+   "total": 5734,
+   "seconds": 4.4
+  },
+  {
+   "role": "growth",
+   "provider": "bharatcode",
+   "model": "qwen4-35b-a3b",
+   "in": 4180,
+   "out": 717,
+   "thinking": 0,
+   "cached": 0,
+   "total": 4897,
+   "seconds": 3.3
+  },
+  {
+   "role": "critic",
+   "provider": "bharatcode",
+   "model": "qwen4-35b-a3b",
+   "in": 4055,
+   "out": 973,
+   "thinking": 0,
+   "cached": 0,
+   "total": 5028,
+   "seconds": 5.4
+  }
+ ],
+ "tokens": {
+  "in": 39821,
+  "out": 10803,
+  "thinking": 0,
+  "total": 50624
+ }
+}

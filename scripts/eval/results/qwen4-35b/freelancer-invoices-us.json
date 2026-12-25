@@ -1,0 +1,436 @@
+{
+ "id": "freelancer-invoices-us",
+ "kind": "software",
+ "idea": "Invoicing and late-payment reminders for freelance designers in the US",
+ "model": "qwen4-35b-a3b",
+ "ok": true,
+ "scores": {
+  "revisions": 1,
+  "issues_raised": 8,
+  "math_warnings": 0,
+  "tools_costed": 10,
+  "tools_in_catalog": 10,
+  "paid_prices_right": 2,
+  "paid_prices": 2,
+  "hidden_costs": [],
+  "invented_stats": [
+   {
+    "where": "growth.channel:Value-first posts in freelance design communities",
+    "claim": "3x"
+   }
+  ],
+  "plan_chars": 12693
+ },
+ "slices": {
+  "strategist": {
+   "business_type": "software",
+   "problem": "Freelance designers finish a project, send an invoice, and then sit in silence — they feel the pain on day 15 when the client hasn't paid, and they don't know whether to follow up or look unprofessional.",
+   "target_customer": "US-based freelance graphic, UI/UX, or brand designers earning $40K–$120K/year who invoice 3–10 clients monthly and have already tried Google Sheets or Wave but find chasing payments awkward and manual.",
+   "mission": "Automate polite, timely late-payment reminders for freelance designers so they get paid on time without having to write an uncomfortable email.",
+   "competitors": [
+    {
+     "name": "FreshBooks",
+     "differentiator": "Full accounting suite at $15+/month; we are purpose-built for invoicing and payment reminders only — simpler, faster to set up, priced for solo designers."
+    },
+    {
+     "name": "Beehiiv-style invoicing add-ons / HoneyBook",
+     "differentiator": "HoneyBook targets client-management-heavy businesses (event planners, photographers); we skip the CRM layer and focus purely on invoice creation and automated follow-up sequences."
+    },
+    {
+     "name": "Wave (free invoicing)",
+     "differentiator": "Wave is free but has no automated late-payment reminder sequences; designers using Wave currently chase manually, which is exactly the pain we remove."
+    }
+   ],
+   "scope_cuts": [
+    "No multi-currency or international tax handling — US-only invoicing in USD removes complexity that solo US freelancers don't need.",
+    "No built-in payment processing (Stripe Connect, ACH, etc.) in MVP — link to PayPal or Stripe payment links instead; building full payment rails is a months-long compliance project.",
+    "No client portal or project management features — designers already use email, Notion, or Figma to share files; we only own the invoice-to-payment-reminder loop."
+   ]
+  },
+  "builder": {
+   "stack": [
+    {
+     "name": "Next.js",
+     "why": "App Router with server actions handles invoice CRUD, reminder scheduling, and Stripe webhooks in one codebase."
+    },
+    {
+     "name": "Supabase",
+     "why": "Postgres with built-in auth and row-level security; stores invoices, clients, and reminder schedules without a separate auth service."
+    },
+    {
+     "name": "Stripe",
+     "why": "Standard checkout for monthly subscriptions in USD; 2.9% + 30¢ per charge covers card processing for US customers."
+    },
+    {
+     "name": "Resend",
+     "why": "Transactional email API for invoice delivery and late-payment reminder sequences; free tier covers 3,000 emails per month."
+    },
+    {
+     "name": "Cloudflare Pages",
+     "why": "Free hosting for the Next.js app with unlimited bandwidth; Workers Paid at $5/mo adds cron triggers for reminder scheduling."
+    },
+    {
+     "name": "Domain",
+     "why": "Custom .com domain for trust with US freelance designers; costs $1/mo through standard registrars."
+    }
+   ],
+   "ai_tools": [
+    {
+     "name": "Claude",
+     "why": "Free tier for writing reminder email copy, drafting onboarding flows, and generating Next.js boilerplate with Claude Code."
+    },
+    {
+     "name": "Cursor",
+     "why": "Free tier AI code editor for building the Next.js app faster with inline autocomplete and chat-driven refactoring."
+    },
+    {
+     "name": "Canva",
+     "why": "Free tier for creating a product logo, pricing-page graphics, and social proof assets without hiring a designer."
+    }
+   ],
+   "mvp_features": [
+    "Create and send a branded invoice with a payment link (PayPal or Stripe link) in under 2 minutes.",
+    "Automated 3-step late-payment reminder sequence (day 3, day 7, day 14) sent via email with editable copy.",
+    "Dashboard showing invoice status (sent, viewed, overdue) and total outstanding amount across all clients."
+   ],
+   "tool_costs": [
+    {
+     "tool": "Next.js",
+     "plan": "Open source",
+     "monthly_cost": 0.0,
+     "verified": true,
+     "price_note": "Price checked 2026-11-02 on https://github.com/vercel/next.js"
+    },
+    {
+     "tool": "Supabase",
+     "plan": "Free",
+     "monthly_cost": 0.0,
+     "verified": true,
+     "price_note": "Price checked 2026-11-02 on https://supabase.com/pricing"
+    },
+    {
+     "tool": "Stripe",
+     "plan": "Standard (pay per transaction)",
+     "monthly_cost": 0.0,
+     "verified": true,
+     "price_note": "2.9% + 30 cents per US card payment. Price checked 2026-11-02 on https://stripe.com/pricing"
+    },
+    {
+     "tool": "Resend",
+     "plan": "Free",
+     "monthly_cost": 0.0,
+     "verified": true,
+     "price_note": "Price checked 2026-11-02 on https://resend.com/pricing"
+    },
+    {
+     "tool": "Cloudflare Pages",
+     "plan": "Workers Free",
+     "monthly_cost": 0.0,
+     "verified": true,
+     "price_note": "Price checked 2026-11-02 on https://www.cloudflare.com/plans/developer-platform/"
+    },
+    {
+     "tool": "Cloudflare Pages",
+     "plan": "Workers Paid (cron triggers for reminders)",
+     "monthly_cost": 5.0,
+     "verified": true,
+     "price_note": "Price checked 2026-11-02 on https://www.cloudflare.com/plans/developer-platform/"
+    },
+    {
+     "tool": "Domain",
+     "plan": ".com domain",
+     "monthly_cost": 1.32,
+     "verified": true,
+     "price_note": "Price checked 2026-11-02 on https://www.godaddy.com/en-in/tlds/in-domain (₹1,499/year, converted to dollars)"
+    },
+    {
+     "tool": "Claude",
+     "plan": "Free",
+     "monthly_cost": 0.0,
+     "verified": true,
+     "price_note": "Price checked 2026-11-02 on https://claude.com/pricing"
+    },
+    {
+     "tool": "Cursor",
+     "plan": "Free",
+     "monthly_cost": 0.0,
+     "verified": true,
+     "price_note": "Price checked 2026-11-02 on https://www.cursor.com/pricing"
+    },
+    {
+     "tool": "Canva",
+     "plan": "Free",
+     "monthly_cost": 0.0,
+     "verified": true,
+     "price_note": "Price checked 2026-11-02 on https://www.canva.com/en_in/pricing/"
+    }
+   ],
+   "mvp_build_cost": 6.0,
+   "first_10_steps": [
+    "Register a .com domain at Cloudflare Registrar or any registrar (~$12/year, $1/mo).",
+    "Run `npx create-next-app@latest invoice-reminder --typescript --tailwind --eslint --app --src-dir` to scaffold the project.",
+    "Create a Supabase project, enable email auth, and define tables: users, clients, invoices, reminders with RLS policies.",
+    "Build the invoice creation form (client name, line items, due date) and save to Supabase via server actions.",
+    "Integrate Stripe Checkout for monthly subscription billing; gate invoice creation behind an active subscription.",
+    "Connect Resend to send the invoice email with a payment link and schedule 3 reminder emails at day 3, 7, 14 via Cloudflare cron.",
+    "Build the dashboard page showing all invoices with status badges (sent, overdue, paid) and total outstanding sum.",
+    "Deploy to Cloudflare Pages with `npx wrangler pages deploy .next` and connect the custom domain.",
+    "Set up PostHog free tier to track signup, first invoice sent, and reminder-open events from day one.",
+    "Write 3 reminder email templates in Claude, test with a real invoice to a friend, and ship the landing page on Carrd Pro Standard ($2/mo) to start collecting signups."
+   ]
+  },
+  "economics": {
+   "pricing": [
+    {
+     "name": "Solo",
+     "monthly_price": 12.0,
+     "billing": "monthly",
+     "features": [
+      "Up to 10 invoices per month",
+      "3-step automated late-payment reminder sequence (day 3, 7, 14)",
+      "Branded invoice templates",
+      "Dashboard with invoice status and outstanding total"
+     ]
+    },
+    {
+     "name": "Studio",
+     "monthly_price": 24.0,
+     "billing": "monthly",
+     "features": [
+      "Unlimited invoices per month",
+      "Custom reminder email copy and tone",
+      "Client payment history and aging report",
+      "Priority email support"
+     ]
+    }
+   ],
+   "avg_revenue_per_customer": 15.0,
+   "delivery_cost_per_customer": 1.5,
+   "burn_line_items": [
+    {
+     "item": "Next.js (open source)",
+     "monthly_cost": 0.0
+    },
+    {
+     "item": "Supabase Free tier",
+     "monthly_cost": 0.0
+    },
+    {
+     "item": "Stripe (pay per transaction, no fixed monthly)",
+     "monthly_cost": 0.0
+    },
+    {
+     "item": "Resend Free tier (3,000 emails/month, covers ~80 customers)",
+     "monthly_cost": 0.0
+    },
+    {
+     "item": "Resend Pro ($20/month, kicks in at ~80 customers)",
+     "monthly_cost": 20.0
+    },
+    {
+     "item": "Cloudflare Pages Workers Free",
+     "monthly_cost": 0.0
+    },
+    {
+     "item": "Cloudflare Workers Paid (cron triggers)",
+     "monthly_cost": 5.0
+    },
+    {
+     "item": "Domain (.com)",
+     "monthly_cost": 1.32
+    },
+    {
+     "item": "Claude Free tier",
+     "monthly_cost": 0.0
+    },
+    {
+     "item": "Cursor Free tier",
+     "monthly_cost": 0.0
+    },
+    {
+     "item": "Canva Free tier",
+     "monthly_cost": 0.0
+    },
+    {
+     "item": "Carrd Pro Standard (landing page)",
+     "monthly_cost": 2.0
+    },
+    {
+     "item": "Marketing budget",
+     "monthly_cost": 50.0
+    }
+   ],
+   "monthly_burn": 78.32,
+   "marketing_budget": 50.0,
+   "starting_capital": 2000.0,
+   "external_funding": 0.0,
+   "runway_months": 25.5,
+   "break_even_customers": 6,
+   "revenue_targets": [
+    {
+     "day": 30,
+     "paying_customers": 5,
+     "mrr": 75.0,
+     "notes": "First 5 customers from direct LinkedIn outreach and freelance design communities."
+    },
+    {
+     "day": 60,
+     "paying_customers": 15,
+     "mrr": 225.0,
+     "notes": "Growth from word-of-mouth, landing page signups, and guest posts on design blogs."
+    },
+    {
+     "day": 90,
+     "paying_customers": 30,
+     "mrr": 450.0,
+     "notes": "Approaching break-even; relies on compounding referrals and consistent community presence."
+    }
+   ],
+   "key_assumptions": [
+    "US freelance designers will pay $12–$24/month for automated payment reminders because chasing invoices manually costs them time and creates social friction they want to avoid.",
+    "At least 3–5% of landing page visitors convert to a free trial, and at least 40% of trial users convert to paying subscribers.",
+    "The blended $15 avg revenue assumes roughly 70% Solo and 30% Studio split; the mix may shift as the customer base matures.",
+    "Resend free tier (3,000 emails/month) covers up to ~80 customers at 3 reminders plus invoice-delivery emails each; beyond that, Resend Pro at $20/month is required and is included in burn_line_items."
+   ]
+  },
+  "growth": {
+   "channels": [
+    {
+     "name": "Cold DMs to US freelance designers on LinkedIn",
+     "tactic": "Search LinkedIn for 'freelance graphic designer' or 'freelance UI/UX designer' in the US, filter to 500-3,000 connections, and send 15 personalized connection requests per business day (Mon-Fri) with a short note referencing their portfolio or recent project; follow up with a 3-line cold message 2 days after acceptance.",
+     "monthly_spend": 0.0,
+     "new_customers_per_month": 4,
+     "cac": 0.0
+    },
+    {
+     "name": "Value-first posts in freelance design communities",
+     "tactic": "Join 3 specific communities: (1) r/freelance (~1M members), (2) the Dribbble community forums, (3) 2 active Slack/Discord groups for freelance designers (e.g., ADPList community, Design Buddies). Post 3x/week: share a free late-payment reminder email template pack, answer payment-chasing questions, and soft-link to a landing page in profile. Reply to every comment within 2 hours.",
+     "monthly_spend": 50.0,
+     "new_customers_per_month": 3,
+     "cac": 16.67
+    }
+   ],
+   "first_10_customers": [
+    "Build a list of 50 US freelance designers by searching LinkedIn, Dribbble profiles, and r/freelance posts where people mention invoicing pain or payment chasing; save names, handles, and one personalization note each.",
+    "DM 15 per day on LinkedIn with a 3-line message offering a free personalized late-payment reminder email sequence written just for their brand — no pitch, just value first.",
+    "Post in r/freelance and 2 other communities offering to manually review a user's current invoice follow-up process and send back 3 improved reminder emails, free, no strings — reply to every comment.",
+    "For the first 5 signups, offer a 30-day free pilot (no credit card) with a personal onboarding call where you walk them through setup live on Zoom; record the call to find friction points.",
+    "After each pilot user sends their first invoice through the tool, ask them for a 2-sentence testimonial and a screenshot of the dashboard showing a paid invoice — use these on the landing page immediately.",
+    "Ask every paying customer to forward your landing page link to 2 freelance designer friends in exchange for one free month — this referral incentive lowers revenue, not cash spend."
+   ],
+   "cold_message": "Hey [Name], I saw your recent [specific project/brand] work — love the style. Quick question: when a client ghosts after you send an invoice, do you have a system for following up without it feeling awkward? I'm building a tool that automates polite late-payment reminders specifically for freelance designers, and I'd love to send you a free sample reminder sequence tailored to your tone. Want me to put one together?",
+   "objections": [
+    {
+     "objection": "I already use Wave (or FreshBooks, or HoneyBook) and it's fine.",
+     "response": "Wave and FreshBooks handle invoicing, but neither sends you a polite follow-up email on day 3, day 7, and day 14 when a client hasn't paid — you still have to write those emails yourself. We only do that one thing: the reminder sequence. It takes 2 minutes to set up alongside whatever invoicing tool you already use."
+    },
+    {
+     "objection": "I don't want to pay $12/month just to send reminder emails.",
+     "response": "One late invoice from a typical freelance design project is $1,500-$5,000. If the tool helps you collect even one payment 2 weeks faster, it pays for a year of subscription. I'll give you a 30-day free pilot — no credit card — so you can see if it works before spending a dollar."
+    }
+   ]
+  }
+ },
+ "critic": {
+  "verdict": "This is a well-scoped, bootstrapped SaaS plan that honours the hard rules: sub-$500 build cost, ~$78/month burn, USD pricing, and a 2–4 week ship timeline. The core offering (automated late-payment reminders for freelance designers) is faithful to the startup idea, and the stack choices are lean and realistic. The biggest gap is that the plan assumes a frictionless sales motion for an unknown founder selling to a skeptical, price-sensitive audience, and the delivery cost per customer is almost certainly too low once onboarding calls and support are factored in.",
+  "biggest_risk": "The plan assumes the founder can cold-DM US freelance designers on LinkedIn and convert them within 30 days, but a first-time founder with no brand, no track record, and no existing audience will struggle to get replies from strangers on LinkedIn — the 4 new customers/month from cold DMs is optimistic by 3–5x, and the plan has no fallback channel if that motion stalls.",
+  "adherence_score": 0.82
+ },
+ "seconds": 59.3,
+ "calls": [
+  {
+   "role": "strategist",
+   "provider": "bharatcode",
+   "model": "qwen4-35b-a3b",
+   "in": 1037,
+   "out": 452,
+   "thinking": 0,
+   "cached": 0,
+   "total": 1489,
+   "seconds": 3.0
+  },
+  {
+   "role": "builder",
+   "provider": "bharatcode",
+   "model": "qwen4-35b-a3b",
+   "in": 2818,
+   "out": 1156,
+   "thinking": 0,
+   "cached": 0,
+   "total": 3974,
+   "seconds": 9.5
+  },
+  {
+   "role": "economics",
+   "provider": "bharatcode",
+   "model": "qwen4-35b-a3b",
+   "in": 2610,
+   "out": 959,
+   "thinking": 0,
+   "cached": 0,
+   "total": 3569,
+   "seconds": 7.7
+  },
+  {
+   "role": "growth",
+   "provider": "bharatcode",
+   "model": "qwen4-35b-a3b",
+   "in": 2898,
+   "out": 879,
+   "thinking": 0,
+   "cached": 0,
+   "total": 3777,
+   "seconds": 8.7
+  },
+  {
+   "role": "critic",
+   "provider": "bharatcode",
+   "model": "qwen4-35b-a3b",
+   "in": 3624,
+   "out": 765,
+   "thinking": 0,
+   "cached": 0,
+   "total": 4389,
+   "seconds": 4.2
+  },
+  {
+   "role": "economics",
+   "provider": "bharatcode",
+   "model": "qwen4-35b-a3b",
+   "in": 4213,
+   "out": 1059,
+   "thinking": 0,
+   "cached": 2176,
+   "total": 5272,
+   "seconds": 15.6
+  },
+  {
+   "role": "growth",
+   "provider": "bharatcode",
+   "model": "qwen4-35b-a3b",
+   "in": 3797,
+   "out": 918,
+   "thinking": 0,
+   "cached": 0,
+   "total": 4715,
+   "seconds": 5.8
+  },
+  {
+   "role": "critic",
+   "provider": "bharatcode",
+   "model": "qwen4-35b-a3b",
+   "in": 3672,
+   "out": 816,
+   "thinking": 0,
+   "cached": 0,
+   "total": 4488,
+   "seconds": 4.7
+  }
+ ],
+ "tokens": {
+  "in": 24669,
+  "out": 7004,
+  "thinking": 0,
+  "total": 31673
+ }
+}

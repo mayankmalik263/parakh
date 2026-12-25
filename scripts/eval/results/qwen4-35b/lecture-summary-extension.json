@@ -1,0 +1,485 @@
+{
+ "id": "lecture-summary-extension",
+ "kind": "software",
+ "idea": "A Chrome extension that turns recorded lecture videos into short notes and flashcards",
+ "model": "qwen4-35b-a3b",
+ "ok": true,
+ "scores": {
+  "revisions": 2,
+  "issues_raised": 12,
+  "math_warnings": 0,
+  "tools_costed": 10,
+  "tools_in_catalog": 10,
+  "paid_prices_right": 1,
+  "paid_prices": 1,
+  "hidden_costs": [],
+  "invented_stats": [],
+  "plan_chars": 13350
+ },
+ "slices": {
+  "strategist": {
+   "business_type": "software",
+   "problem": "Students sit through 60–90 minute recorded lectures and either take notes so slow they miss the explanation, or skip note-taking entirely and discover the night before the exam that they have no study material and no way to extract key points from hours of video.",
+   "target_customer": "University and college students aged 17–25 worldwide who record or rewatch lecture videos for review, already use Chrome for studying, and are actively searching for ways to study faster from long video content.",
+   "mission": "Turn any recorded lecture into ready-to-study notes and flashcards in one click, so students spend their time learning instead of formatting notes.",
+   "competitors": [
+    {
+     "name": "Quizlet",
+     "differentiator": "Quizlet requires students to manually type every flashcard; we auto-generate them from the lecture video itself."
+    },
+    {
+     "name": "Notion AI",
+     "differentiator": "Notion AI writes text from prompts but cannot process a video lecture; we ingest the recording directly and extract structured notes and cards."
+    },
+    {
+     "name": "Otter.ai",
+     "differentiator": "Otter transcribes meetings and lectures but outputs a wall of text; we go further by structuring it into study-ready notes and spaced-repetition flashcards."
+    }
+   ],
+   "scope_cuts": [
+    "Mobile app — students study lectures on laptops; a Chrome extension covers the device they already use, and a mobile build would triple development time.",
+    "LMS integrations (Canvas, Moodle, Blackboard) — adds weeks of API work and institutional approval; students can use the extension on any browser-based video source from day one.",
+    "Live lecture recording — recording is a separate permission and legal problem; we focus exclusively on processing already-recorded videos that students upload or have access to."
+   ]
+  },
+  "builder": {
+   "stack": [
+    {
+     "name": "Next.js",
+     "why": "App Router server actions handle the API backend that receives tab-captured or uploaded audio, transcribes it, and returns notes/flashcards as JSON."
+    },
+    {
+     "name": "Supabase",
+     "why": "Free Postgres stores user accounts, lecture metadata, generated notes and flashcard decks; built-in auth handles email and Google sign-in."
+    },
+    {
+     "name": "Cloudflare Pages",
+     "why": "Free Workers tier hosts the Next.js app and API routes with no commercial-use restriction unlike Vercel Hobby."
+    },
+    {
+     "name": "Stripe",
+     "why": "Standard plan handles global card payments for the freemium-to-paid upgrade flow with one Checkout session."
+    },
+    {
+     "name": "Resend",
+     "why": "Free tier sends transactional emails (welcome, receipt, password reset) via simple API calls from Next.js server actions."
+    }
+   ],
+   "ai_tools": [
+    {
+     "name": "Claude",
+     "why": "Free tier writes and iterates the full Chrome extension codebase (including tabCapture audio logic), Next.js API routes, and Supabase schema during the 2-week build."
+    },
+    {
+     "name": "OpenAI API",
+     "why": "gpt-4o-mini-transcribe at ~$0.003/audio-minute converts lecture audio to text; gpt-6-luna at $0.10/1M input tokens structures that text into notes and flashcards."
+    },
+    {
+     "name": "Gemini API",
+     "why": "Free tier (Gemini 2.5 Flash-Lite) handles flashcard formatting and summarization as a fallback to keep per-user AI cost near zero at low volume."
+    }
+   ],
+   "mvp_features": [
+    "One-click tab capture: the extension detects a playing video in the current browser tab (Panopto, Echo360, Kaltura, YouTube, or any HTML5 player) and captures its audio stream via Chrome's tabCapture API, or accepts a local file upload as a fallback; either path sends audio to the backend for transcription and returns timestamped text inside the Chrome popup.",
+    "Auto-generated study notes: the transcript is sent to an LLM that produces a structured summary with headings, key terms, and bullet-point takeaways the user can copy or export as Markdown.",
+    "Flashcard deck generator: the same LLM pass creates question-answer pairs from the notes; users review them in a spaced-repetition card viewer inside the extension and export to Anki-compatible CSV."
+   ],
+   "tool_costs": [
+    {
+     "tool": "Next.js",
+     "plan": "Open source",
+     "monthly_cost": 0.0,
+     "verified": true,
+     "price_note": "Price checked 2026-11-02 on https://github.com/vercel/next.js"
+    },
+    {
+     "tool": "Supabase",
+     "plan": "Free",
+     "monthly_cost": 0.0,
+     "verified": true,
+     "price_note": "Price checked 2026-11-02 on https://supabase.com/pricing"
+    },
+    {
+     "tool": "Cloudflare Pages",
+     "plan": "Workers Free",
+     "monthly_cost": 0.0,
+     "verified": true,
+     "price_note": "Price checked 2026-11-02 on https://www.cloudflare.com/plans/developer-platform/"
+    },
+    {
+     "tool": "Stripe",
+     "plan": "Standard (2.9% + 30¢ per payment)",
+     "monthly_cost": 0.0,
+     "verified": true,
+     "price_note": "2.9% + 30 cents per US card payment. Price checked 2026-11-02 on https://stripe.com/pricing"
+    },
+    {
+     "tool": "Resend",
+     "plan": "Free",
+     "monthly_cost": 0.0,
+     "verified": true,
+     "price_note": "Price checked 2026-11-02 on https://resend.com/pricing"
+    },
+    {
+     "tool": "Claude",
+     "plan": "Free",
+     "monthly_cost": 0.0,
+     "verified": true,
+     "price_note": "Price checked 2026-11-02 on https://claude.com/pricing"
+    },
+    {
+     "tool": "OpenAI API",
+     "plan": "Pay-per-use (gpt-4o-mini-transcribe ~$0.003/min, gpt-6-luna $0.10/1M input)",
+     "monthly_cost": 0.0,
+     "verified": true,
+     "price_note": "about $0.003 per audio minute. Price checked 2026-11-02 on https://developers.openai.com/api/docs/pricing"
+    },
+    {
+     "tool": "Gemini API",
+     "plan": "Free tier",
+     "monthly_cost": 0.0,
+     "verified": true,
+     "price_note": "Price checked 2026-11-02 on https://ai.google.dev/gemini-api/docs/pricing"
+    },
+    {
+     "tool": "Chrome Web Store",
+     "plan": "Developer registration (one-time)",
+     "monthly_cost": 0.0,
+     "verified": true,
+     "price_note": "one-time registration fee, not monthly (amount shown at sign-up). Price checked 2026-11-02 on https://developer.chrome.com/docs/webstore/register"
+    },
+    {
+     "tool": "Domain",
+     "plan": "com domain",
+     "monthly_cost": 1.32,
+     "verified": true,
+     "price_note": "Price checked 2026-11-02 on https://www.godaddy.com/en-in/tlds/in-domain (₹1,499/year, converted to dollars)"
+    }
+   ],
+   "mvp_build_cost": 10.0,
+   "first_10_steps": [
+    "Register a .com domain (e.g. LectureLens.com) through Cloudflare Registrar at ~$1/mo.",
+    "Create a Supabase project and run `npx supabase init` then define tables: users, lectures, notes, flashcards.",
+    "Scaffold the Next.js app with `npx create-next-app@latest lecture-lens --app --typescript --tailwind` and deploy to Cloudflare Pages free tier.",
+    "Build the Chrome extension manifest (Manifest V3) with two input paths: (a) a 'Capture Tab Audio' button that uses chrome.tabCapture to grab audio from the currently playing video in the active tab, and (b) a drag-and-drop file picker for local MP4/MP3/WAV upload as fallback.",
+    "Integrate OpenAI gpt-4o-mini-transcribe in a Next.js API route to accept uploaded audio (from either tab capture or file upload) and return a timestamped transcript string.",
+    "Send the transcript to gpt-6-luna via OpenAI API with a prompt that returns structured JSON: summary headings, key terms, and 20 question-answer flashcard pairs.",
+    "Render the notes and flashcards inside the Chrome extension popup using React; add a 'Copy as Markdown' button and a 'Download CSV' button for Anki export.",
+    "Add Supabase Auth (email + Google sign-in) so free users get 3 lectures/month; gate a 4th lecture behind a Stripe checkout redirect.",
+    "Create a Stripe product with a monthly price and a Checkout session in a Next.js API route; webhook updates Supabase user plan on success.",
+    "Review Chrome Web Store policies for tabCapture and file-upload extensions; confirm the extension does not extract YouTube media directly; package and submit to Chrome Web Store dashboard ($5 one-time developer fee) with a 30-second demo video made in CapCut free."
+   ]
+  },
+  "economics": {
+   "pricing": [
+    {
+     "name": "Free",
+     "monthly_price": 0.0,
+     "billing": "monthly",
+     "features": [
+      "3 lecture transcriptions per month",
+      "Auto-generated study notes with headings and key terms",
+      "Up to 10 flashcards per lecture",
+      "Copy as Markdown and export CSV"
+     ]
+    },
+    {
+     "name": "Pro",
+     "monthly_price": 5.0,
+     "billing": "monthly",
+     "features": [
+      "30 lecture transcriptions per month",
+      "Unlimited flashcards per lecture",
+      "Spaced-repetition review inside the extension",
+      "Anki-compatible CSV export",
+      "Priority processing queue"
+     ]
+    },
+    {
+     "name": "Semester Pass",
+     "monthly_price": 12.0,
+     "billing": "one_time",
+     "features": [
+      "Unlimited transcriptions for 4 months (one semester)",
+      "All Pro features included",
+      "Bulk upload up to 10 lectures per day"
+     ]
+    }
+   ],
+   "avg_revenue_per_customer": 7.0,
+   "delivery_cost_per_customer": 0.5,
+   "burn_line_items": [
+    {
+     "item": "Next.js",
+     "monthly_cost": 0.0
+    },
+    {
+     "item": "Supabase",
+     "monthly_cost": 0.0
+    },
+    {
+     "item": "Cloudflare Pages",
+     "monthly_cost": 0.0
+    },
+    {
+     "item": "Stripe",
+     "monthly_cost": 0.0
+    },
+    {
+     "item": "Resend",
+     "monthly_cost": 0.0
+    },
+    {
+     "item": "Claude",
+     "monthly_cost": 0.0
+    },
+    {
+     "item": "OpenAI API",
+     "monthly_cost": 0.0
+    },
+    {
+     "item": "Gemini API",
+     "monthly_cost": 0.0
+    },
+    {
+     "item": "Chrome Web Store",
+     "monthly_cost": 0.0
+    },
+    {
+     "item": "Domain",
+     "monthly_cost": 1.32
+    },
+    {
+     "item": "Marketing budget",
+     "monthly_cost": 50.0
+    }
+   ],
+   "monthly_burn": 51.32,
+   "marketing_budget": 50.0,
+   "starting_capital": 500.0,
+   "external_funding": 0.0,
+   "runway_months": 9.7,
+   "break_even_customers": 8,
+   "revenue_targets": [
+    {
+     "day": 30,
+     "paying_customers": 5,
+     "mrr": 35.0,
+     "notes": "First 5 conversions from free-tier users who hit the 3-lecture cap during exam season."
+    },
+    {
+     "day": 60,
+     "paying_customers": 15,
+     "mrr": 105.0,
+     "notes": "Growth through university subreddit posts and word-of-mouth; covers monthly burn."
+    },
+    {
+     "day": 90,
+     "paying_customers": 35,
+     "mrr": 245.0,
+     "notes": "Steady growth as extension reaches 2,000+ installs and free-to-paid conversion improves."
+    }
+   ],
+   "key_assumptions": [
+    "Students will pay $5/month for study tools when a free tier already exists; assumes perceived value of time saved during exam periods exceeds $5.",
+    "Average 60-minute lecture costs ~$0.18 in OpenAI transcription + LLM processing; blended across free and paid usage yields ~$0.50 per paying customer per month.",
+    "Chrome Web Store approval takes 3-7 days; publishing delay does not block revenue targets.",
+    "Free-to-paid conversion rate of 3-5% among active free users who exceed their monthly lecture limit."
+   ]
+  },
+  "growth": {
+   "channels": [
+    {
+     "name": "University subreddit & Discord posts",
+     "tactic": "Post 1 genuinely helpful study-tip thread per week in r/GetStudying, r/college, and 3 large study Discords (e.g. The Study Group); reply to every comment within 2 hours; drop extension link only when asked.",
+     "monthly_spend": 0.0,
+     "new_customers_per_month": 3,
+     "cac": 0.0
+    },
+    {
+     "name": "TikTok & Instagram Reels study-hack shorts",
+     "tactic": "Record 1 screen-capture Reel/TikTok per day (30-60 sec) showing the extension turning a real lecture into flashcards in one click; post to TikTok and Instagram Reels daily; use hashtags #studytok #medstudent #collegelife; reply to every comment with the link; offer first 10 commenters who DM a free 2-month Pro trial (no cash spend, lowers revenue not budget).",
+     "monthly_spend": 25.0,
+     "new_customers_per_month": 2,
+     "cac": 12.5
+    }
+   ],
+   "first_10_customers": [
+    "Join 5 Discord servers with 5,000+ members focused on studying (The Study Group, medical student servers, exam-prep servers) and introduce yourself as the founder who built a tool that auto-generates flashcards from lecture recordings.",
+    "DM 20 active members daily who have posted about struggling with notes or exam prep; offer to process one of their lecture recordings for free and send back the notes and flashcards within 1 hour.",
+    "After delivering the free sample, ask for $1 feedback call: 'Would you pay $5/month for this? What would make it a no-brainer?' Use answers to refine the pitch and onboarding.",
+    "Post a before/after screenshot (raw transcript vs. clean flashcard deck) in r/GetStudying with the caption 'I built a Chrome extension that does this automatically — link in comments' and engage every replier.",
+    "Ask each of the first 5 paying users to send one screenshot or sentence testimonial they are comfortable sharing; use these (with permission) in subreddit posts and TikTok captions starting day 20.",
+    "Offer a 'founding member' perk to the first 10 paying customers: they keep Pro features free for 2 months in exchange for a 10-minute feedback call and permission to use their testimonial."
+   ],
+   "cold_message": "Hey — I'm a student who got tired of rewatching 90-minute lectures, so I built a Chrome extension that turns any recorded lecture into clean notes and flashcards in one click.\nWant me to process one of your lecture recordings for free right now? I'll send back the notes and a flashcard deck within the hour — no sign-up needed.\nIf it saves you time before your next exam, Pro is $5/month; if it doesn't, you lost nothing.",
+   "objections": [
+    {
+     "objection": "I can just use ChatGPT or Quizlet for free.",
+     "response": "ChatGPT can't watch your lecture video or extract audio — you'd have to manually transcribe and paste. Quizlet still requires you to type every card. Our extension takes the video file or tab audio and does both steps automatically in one click."
+    },
+    {
+     "objection": "I don't trust a new tool with my lecture data.",
+     "response": "Fair concern. Your audio is processed and discarded — we store only the generated notes and flashcards, never the original recording. You can delete everything from your account at any time. Want me to walk you through the privacy flow?"
+    }
+   ]
+  }
+ },
+ "critic": {
+  "verdict": "The plan is well-structured and mostly respects the hard constraints — sub-$500 build, ~$51/mo burn, and a student-friendly campus-first growth playbook. The core offering is faithful to the startup idea, and the stack choices are sensible for a bootstrapped Chrome extension. However, the economics are fragile: the delivery cost assumption is likely too low, and the growth model leans heavily on organic channels that are slow and uncertain for a no-name founder.",
+  "biggest_risk": "The extension's tabCapture audio path may be rejected or restricted by Chrome Web Store review policies (especially for DRM-protected platforms like Panopto and Echo360), leaving only the manual file-upload fallback — which significantly weakens the 'one-click' value proposition that differentiates this from existing tools and could stall adoption entirely.",
+  "adherence_score": 0.78
+ },
+ "seconds": 83.1,
+ "calls": [
+  {
+   "role": "strategist",
+   "provider": "bharatcode",
+   "model": "qwen4-35b-a3b",
+   "in": 1035,
+   "out": 428,
+   "thinking": 0,
+   "cached": 0,
+   "total": 1463,
+   "seconds": 4.2
+  },
+  {
+   "role": "builder",
+   "provider": "bharatcode",
+   "model": "qwen4-35b-a3b",
+   "in": 2792,
+   "out": 1291,
+   "thinking": 0,
+   "cached": 0,
+   "total": 4083,
+   "seconds": 12.4
+  },
+  {
+   "role": "economics",
+   "provider": "bharatcode",
+   "model": "qwen4-35b-a3b",
+   "in": 2730,
+   "out": 900,
+   "thinking": 0,
+   "cached": 0,
+   "total": 3630,
+   "seconds": 11.8
+  },
+  {
+   "role": "growth",
+   "provider": "bharatcode",
+   "model": "qwen4-35b-a3b",
+   "in": 3002,
+   "out": 843,
+   "thinking": 0,
+   "cached": 0,
+   "total": 3845,
+   "seconds": 6.7
+  },
+  {
+   "role": "critic",
+   "provider": "bharatcode",
+   "model": "qwen4-35b-a3b",
+   "in": 3672,
+   "out": 622,
+   "thinking": 0,
+   "cached": 0,
+   "total": 4294,
+   "seconds": 4.8
+  },
+  {
+   "role": "builder",
+   "provider": "bharatcode",
+   "model": "qwen4-35b-a3b",
+   "in": 5295,
+   "out": 1045,
+   "thinking": 0,
+   "cached": 2176,
+   "total": 6340,
+   "seconds": 6.4
+  },
+  {
+   "role": "economics",
+   "provider": "bharatcode",
+   "model": "qwen4-35b-a3b",
+   "in": 4169,
+   "out": 1005,
+   "thinking": 0,
+   "cached": 0,
+   "total": 5174,
+   "seconds": 3.7
+  },
+  {
+   "role": "growth",
+   "provider": "bharatcode",
+   "model": "qwen4-35b-a3b",
+   "in": 3850,
+   "out": 713,
+   "thinking": 0,
+   "cached": 0,
+   "total": 4563,
+   "seconds": 5.1
+  },
+  {
+   "role": "critic",
+   "provider": "bharatcode",
+   "model": "qwen4-35b-a3b",
+   "in": 3712,
+   "out": 568,
+   "thinking": 0,
+   "cached": 0,
+   "total": 4280,
+   "seconds": 6.0
+  },
+  {
+   "role": "builder",
+   "provider": "bharatcode",
+   "model": "qwen4-35b-a3b",
+   "in": 5329,
+   "out": 1090,
+   "thinking": 0,
+   "cached": 2176,
+   "total": 6419,
+   "seconds": 11.0
+  },
+  {
+   "role": "economics",
+   "provider": "bharatcode",
+   "model": "qwen4-35b-a3b",
+   "in": 4242,
+   "out": 580,
+   "thinking": 0,
+   "cached": 0,
+   "total": 4822,
+   "seconds": 2.9
+  },
+  {
+   "role": "growth",
+   "provider": "bharatcode",
+   "model": "qwen4-35b-a3b",
+   "in": 3926,
+   "out": 740,
+   "thinking": 0,
+   "cached": 0,
+   "total": 4666,
+   "seconds": 3.2
+  },
+  {
+   "role": "critic",
+   "provider": "bharatcode",
+   "model": "qwen4-35b-a3b",
+   "in": 3793,
+   "out": 887,
+   "thinking": 0,
+   "cached": 0,
+   "total": 4680,
+   "seconds": 4.9
+  }
+ ],
+ "tokens": {
+  "in": 47547,
+  "out": 10712,
+  "thinking": 0,
+  "total": 58259
+ }
+}

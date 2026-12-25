@@ -1,0 +1,447 @@
+{
+ "id": "hostel-tiffin",
+ "kind": "physical / food",
+ "idea": "Home-style tiffin delivery for hostel students in Bidholi, Dehradun",
+ "model": "qwen4-35b-a3b",
+ "ok": true,
+ "scores": {
+  "revisions": 2,
+  "issues_raised": 13,
+  "math_warnings": 0,
+  "tools_costed": 7,
+  "tools_in_catalog": 7,
+  "paid_prices_right": 0,
+  "paid_prices": 0,
+  "hidden_costs": [],
+  "invented_stats": [],
+  "plan_chars": 12413
+ },
+ "slices": {
+  "strategist": {
+   "business_type": "physical",
+   "problem": "Hostel students at 6 PM after lecture realize they have no home-cooked meal — mess food is repetitive, outside tiffin services near UPES are unreliable or overpriced, and they are left choosing between junk canteen food and skipping dinner entirely.",
+   "target_customer": "First and second-year hostel students living in private hostels or PGs near Bidholi and UPES campus who pay ₹800–₹2,500/month on mess or tiffin and have complained about food quality or variety at least once.",
+   "mission": "Deliver fresh, home-style tiffin to UPES hostel students every day through a simple monthly subscription so they eat like family without cooking or depending on inconsistent mess food.",
+   "competitors": [
+    {
+     "name": "National home-tiffin brands (Homefoodadda, FitMeal, CookedIdeas)",
+     "differentiator": "They don't operate in Bidholi/UPES belt; we deliver directly to hostel doors at student-friendly prices with no minimum order."
+    },
+    {
+     "name": "Zomato/Swiggy daily-meal subscriptions",
+     "differentiator": "Restaurant food is oily, expensive per meal, and not home-style; we cook like a parent's kitchen, not a commercial cloud kitchen."
+    },
+    {
+     "name": "Local mess and PG tiffin services near Bidholi",
+     "differentiator": "Most lack variety, hygiene transparency, and flexible plans; we offer weekly menu rotation, WhatsApp-based daily confirmation, and pause-anytime subscriptions."
+    }
+   ],
+   "scope_cuts": [
+    "No mobile app — a Google Form or WhatsApp Business catalogue handles orders; building an app is a distraction before 20 paying customers.",
+    "No delivery boy or vehicle — founder picks up and delivers in batches on a personal two-wheeler to keep fixed costs at zero.",
+    "No multi-city or multi-campus expansion — one cluster of hostels near UPES Bidholi only, until 30+ subscriptions are stable."
+   ]
+  },
+  "builder": {
+   "stack": [
+    {
+     "name": "Google Workspace",
+     "why": "Google Forms collects subscription sign-ups and daily meal preferences; Google Sheets tracks orders, addresses and delivery routes."
+    },
+    {
+     "name": "WhatsApp Business",
+     "why": "Students message daily meal choices, confirm next-day orders, and get menu photos — zero cost, zero learning curve."
+    },
+    {
+     "name": "Razorpay",
+     "why": "Generates UPI payment links for monthly subscription collection; no setup fee, 2% per transaction only when revenue flows."
+    },
+    {
+     "name": "Canva",
+     "why": "Designs the weekly menu card image, Instagram food photos, and WhatsApp catalogue graphics using free templates."
+    },
+    {
+     "name": "Google Business Profile",
+     "why": "Free listing so students searching 'tiffin near UPES Bidholi' find the service on Google Maps and Search."
+    }
+   ],
+   "ai_tools": [
+    {
+     "name": "ChatGPT",
+     "why": "Generates a 7-day rotating home-style menu, calculates ingredient quantities per batch, and drafts WhatsApp broadcast messages."
+    },
+    {
+     "name": "Claude",
+     "why": "Writes the Google Form description, subscription terms, and helps troubleshoot Google Sheets formulas for order tracking."
+    }
+   ],
+   "mvp_features": [
+    "Monthly Tiffin Plan: 20 home-cooked meals (lunch or dinner) across working days Mon–Sat, ₹2,400/month at ₹120/meal, includes one Saturday special each week, pause any day via WhatsApp.",
+    "Weekly Tiffin Plan: 5 home-cooked meals (lunch or dinner) delivered Mon–Fri, ₹1,200/week at ₹120/meal, same per-meal rate as monthly, pause on any day via WhatsApp.",
+    "Single Meal Add-on: one home-style thali available as drop-in order for existing subscribers at ₹130/meal, payable via UPI on delivery day."
+   ],
+   "tool_costs": [
+    {
+     "tool": "Google Workspace",
+     "plan": "Free",
+     "monthly_cost": 0.0,
+     "verified": true,
+     "price_note": "Price checked 2026-11-02 on https://workspace.google.com/intl/en_in/"
+    },
+    {
+     "tool": "WhatsApp Business",
+     "plan": "Free app",
+     "monthly_cost": 0.0,
+     "verified": true,
+     "price_note": "Price checked 2026-11-02 on https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing"
+    },
+    {
+     "tool": "Razorpay",
+     "plan": "Standard (2% + GST per payment)",
+     "monthly_cost": 0.0,
+     "verified": true,
+     "price_note": "2% + GST per payment, no setup fee or AMC. Price checked 2026-11-02 on https://razorpay.com/pricing/"
+    },
+    {
+     "tool": "Canva",
+     "plan": "Free",
+     "monthly_cost": 0.0,
+     "verified": true,
+     "price_note": "Price checked 2026-11-02 on https://www.canva.com/en_in/pricing/"
+    },
+    {
+     "tool": "Google Business Profile",
+     "plan": "Free",
+     "monthly_cost": 0.0,
+     "verified": true,
+     "price_note": "Price checked 2026-11-02 on https://business.google.com/in/business-profile/"
+    },
+    {
+     "tool": "ChatGPT",
+     "plan": "Free",
+     "monthly_cost": 0.0,
+     "verified": true,
+     "price_note": "Price checked 2026-11-02 on https://openai.com/chatgpt/pricing/"
+    },
+    {
+     "tool": "Claude",
+     "plan": "Free",
+     "monthly_cost": 0.0,
+     "verified": true,
+     "price_note": "Price checked 2026-11-02 on https://claude.com/pricing"
+    }
+   ],
+   "mvp_build_cost": 11800.0,
+   "first_10_steps": [
+    "Visit 3 private hostels within 1 km of UPES Bidholi gate and collect 20 student phone numbers on a paper sheet with a ₹10 sign-up fee redeemable against first meal.",
+    "Use ChatGPT free tier to generate a 7-day North Indian home-style menu with ingredient list and per-meal cost breakdown targeting ₹35–40 food cost per plate.",
+    "Buy dry staples (rice, dal, atta, oil, spices) for 5 days of cooking from Bidholi local market — budget ₹2,500 for the first test batch of 25 meals.",
+    "Cook 5 test meals at home, photograph each plate with natural light, and send photos to the 20 collected numbers on WhatsApp asking 'Would you eat this daily?'",
+    "Create a Google Form with fields: name, hostel name, room number, plan preference (weekly/monthly), meal preference (lunch/dinner), start date — link it in WhatsApp Business catalogue.",
+    "Set up a free Razorpay account, generate a payment link for ₹1,200 (weekly plan) or ₹2,400 (monthly plan), and share it with students who confirmed interest after tasting.",
+    "Design a one-page menu card on Canva free showing the week's rotation, price (₹120/meal), and a WhatsApp order button — post it in 3 hostel WhatsApp groups near UPES.",
+    "Create a Google Business Profile listing 'HomeTiffin Bidholi' with address, hours, menu photos, and WhatsApp number for Google Maps visibility.",
+    "Cook and deliver 25 meals to the first confirmed pre-orders on Day 1 of the pilot week; collect feedback via a 3-question Google Form sent that evening.",
+    "Review feedback, adjust salt/spice/oil levels, finalize the weekly menu rotation, and send a 'Week 2 subscription open' message to all 20 contacts with the Razorpay payment link."
+   ]
+  },
+  "economics": {
+   "pricing": [
+    {
+     "name": "Monthly Tiffin Plan (Dinner)",
+     "monthly_price": 2400.0,
+     "billing": "monthly",
+     "features": [
+      "20 home-cooked dinners across working days Mon–Sat",
+      "One Saturday special each week",
+      "Weekly menu rotation shared every Sunday evening",
+      "Pause any day via WhatsApp — no lock-in"
+     ]
+    },
+    {
+     "name": "Weekly Tiffin Plan (Dinner)",
+     "monthly_price": 2400.0,
+     "billing": "monthly",
+     "features": [
+      "5 home-cooked dinners per week (Mon–Fri), billed weekly at ₹600",
+      "Same ₹120/meal rate as monthly plan",
+      "Weekly menu rotation shared every Sunday",
+      "Pause any day via WhatsApp"
+     ]
+    },
+    {
+     "name": "Single Meal Add-on",
+     "monthly_price": 130.0,
+     "billing": "per_use",
+     "features": [
+      "One home-style thali on delivery day",
+      "Pay via UPI on delivery",
+      "Available only to existing subscribers"
+     ]
+    }
+   ],
+   "avg_revenue_per_customer": 2400.0,
+   "delivery_cost_per_customer": 1600.0,
+   "burn_line_items": [
+    {
+     "item": "Google Workspace",
+     "monthly_cost": 0.0
+    },
+    {
+     "item": "WhatsApp Business",
+     "monthly_cost": 0.0
+    },
+    {
+     "item": "Razorpay",
+     "monthly_cost": 0.0
+    },
+    {
+     "item": "Canva Free",
+     "monthly_cost": 0.0
+    },
+    {
+     "item": "Google Business Profile",
+     "monthly_cost": 0.0
+    },
+    {
+     "item": "ChatGPT Free",
+     "monthly_cost": 0.0
+    },
+    {
+     "item": "Claude Free",
+     "monthly_cost": 0.0
+    },
+    {
+     "item": "Marketing budget (Canva ads boost, flyers, hostel group pinning)",
+     "monthly_cost": 1500.0
+    }
+   ],
+   "monthly_burn": 1500.0,
+   "marketing_budget": 1500.0,
+   "starting_capital": 15000.0,
+   "external_funding": 0.0,
+   "runway_months": 10.0,
+   "break_even_customers": 2,
+   "revenue_targets": [
+    {
+     "day": 30,
+     "paying_customers": 5,
+     "mrr": 12000.0,
+     "notes": "First 5 subscriptions from hostel WhatsApp groups and pilot tasters converted to monthly plans. Founder solo capacity: 15 meals/day, 5 subscribers × 1 dinner = 5 meals/day — well within limit."
+    },
+    {
+     "day": 60,
+     "paying_customers": 10,
+     "mrr": 24000.0,
+     "notes": "Word-of-mouth from first 5 plus 2 more hostel clusters. 10 subscribers × 1 dinner = 10 meals/day — within solo capacity of 15. Founder adds Saturday batch cooking."
+    },
+    {
+     "day": 90,
+     "paying_customers": 15,
+     "mrr": 36000.0,
+     "notes": "15 subscribers × 1 dinner = 15 meals/day — at solo capacity ceiling. Trigger for part-time helper: when waitlist exceeds 15 or founder misses 2+ delivery days in a week. Helper (batchmate) handles packing and 1 delivery batch for ₹3,000/month, added to variable costs."
+    }
+   ],
+   "key_assumptions": [
+    "Students near UPES Bidholi will pay ₹2,400/month for 20 home-cooked dinners (₹120/meal), competitive with local tiffin services near Bidholi that charge ₹80–₹130/meal; this assumes students value variety and hygiene enough to spend at the higher end of the local range.",
+    "Food cost per dinner plate is ₹55–₹65 (ingredients ₹40–₹45 + gas, packaging, condiments ₹15) buying from Bidholi local market, yielding ~₹1,100–₹1,300/month ingredient cost per customer at 20 meals.",
+    "Delivery cost per customer is ₹300–₹500/month (fuel + two-wheeler wear for batched drops to 5–10 hostels in one cluster); assumes founder delivers in 2 batches daily within a 1 km radius.",
+    "Founder can cook, pack, and deliver up to 15 meals daily within a 2-hour evening window alongside classes, using batch cooking on weekends; at 15+ subscribers a part-time helper (batchmate) is hired for ₹3,000/month to handle packing and one delivery batch, keeping the founder under 15 meals/day."
+   ]
+  },
+  "growth": {
+   "channels": [
+    {
+     "name": "Hostel WhatsApp Groups",
+     "tactic": "Join 5 hostel/PG WhatsApp groups near UPES Bidholi via batchmates; post Canva menu card every Sunday evening with 'Reply YES for a free taste tomorrow'; follow up each YES with a 1-minute call to close subscription.",
+     "monthly_spend": 500.0,
+     "new_customers_per_month": 4,
+     "cac": 125.0
+    },
+    {
+     "name": "Campus Flyer Drop + Door-to-Door",
+     "tactic": "Print 200 A5 flyers (₹1.50 each = ₹300) from Canva showing weekly menu, price, and WhatsApp number; walk to 3 private hostels near Bidholi gate, pin flyers on notice boards, knock on 15 doors per evening (5–7 PM) offering a free taste box.",
+     "monthly_spend": 300.0,
+     "new_customers_per_month": 3,
+     "cac": 100.0
+    }
+   ],
+   "first_10_customers": [
+    "Step 1: Ask 2 batchmates to add you to every hostel/PG WhatsApp group near UPES Bidholi — target 5 groups with 50+ members each.",
+    "Step 2: Post a free-taste offer in each group: 'I'm cooking home-style meals for hostel students. First 5 people who reply YES get a free dinner tonight — no commitment.'",
+    "Step 3: Cook 5 sample plates, deliver them personally to the 5 YES respondents, and ask for honest feedback while eating.",
+    "Step 4: Next morning, WhatsApp each taster a photo of tomorrow's menu and say: 'If last night's meal was good, I have a ₹2,400/month plan — 20 meals, pause anytime. Want to start tomorrow?'",
+    "Step 5: Print 200 A5 flyers (₹300) with the menu, price, and your WhatsApp number. Walk to 3 hostels within 1 km of Bidholi gate; pin flyers on notice boards and knock on 15 doors per evening between 5–7 PM.",
+    "Step 6: At each door, offer a free taste box (1 thali) to anyone who signs up on the spot via Google Form and pays ₹1,200 via Razorpay/UPI for the first week."
+   ],
+   "cold_message": "Bhai, I cook home-style meals (not mess-level repetitive stuff) and deliver to hostels near UPES Bidholi. First meal is free — taste it tonight, decide tomorrow. WhatsApp me 'FREE' and I'll drop a thali at your hostel door by 7 PM.",
+   "objections": [
+    {
+     "objection": "Mess food is already included in my hostel fee — why pay extra?",
+     "response": "You're not replacing mess — you're adding variety on the days mess food is bad. Most students I talked to use this for 2–3 dinners a week when they're tired of dal-roti again. Start with the weekly plan (₹1,200) and pause anytime."
+    },
+    {
+     "objection": "I can't commit to a monthly plan — what if I go home or travel?",
+     "response": "That's exactly why the plan has pause-anytime via WhatsApp. Just message me 'pause' the night before and I skip that day — no lock-in, no penalty. You only pay for meals you actually eat."
+    }
+   ]
+  }
+ },
+ "critic": {
+  "verdict": "This is a coherent, campus-first physical food business that respects the student-founder constraints well — no app, no office, no hires, and the tech stack is genuinely free. The pricing and unit economics are internally consistent and the growth playbook is actionable. However, the plan underestimates the daily operational grind of cooking 15+ meals every evening after class and has a thin margin buffer that leaves no room for waste, menu changes, or bad days.",
+  "biggest_risk": "The founder is the sole cook, packer, and delivery person; a single week of illness, exams, or hostel lockdown will break the delivery chain for all subscribers simultaneously, causing churn that is nearly impossible to recover from without a backup person already trained.",
+  "adherence_score": 0.82
+ },
+ "seconds": 74.8,
+ "calls": [
+  {
+   "role": "strategist",
+   "provider": "bharatcode",
+   "model": "qwen4-35b-a3b",
+   "in": 1252,
+   "out": 470,
+   "thinking": 0,
+   "cached": 0,
+   "total": 1722,
+   "seconds": 4.8
+  },
+  {
+   "role": "builder",
+   "provider": "bharatcode",
+   "model": "qwen4-35b-a3b",
+   "in": 2461,
+   "out": 1126,
+   "thinking": 0,
+   "cached": 0,
+   "total": 3587,
+   "seconds": 5.5
+  },
+  {
+   "role": "economics",
+   "provider": "bharatcode",
+   "model": "qwen4-35b-a3b",
+   "in": 2873,
+   "out": 905,
+   "thinking": 0,
+   "cached": 0,
+   "total": 3778,
+   "seconds": 3.4
+  },
+  {
+   "role": "growth",
+   "provider": "bharatcode",
+   "model": "qwen4-35b-a3b",
+   "in": 3209,
+   "out": 897,
+   "thinking": 0,
+   "cached": 0,
+   "total": 4106,
+   "seconds": 9.3
+  },
+  {
+   "role": "critic",
+   "provider": "bharatcode",
+   "model": "qwen4-35b-a3b",
+   "in": 3857,
+   "out": 1073,
+   "thinking": 0,
+   "cached": 0,
+   "total": 4930,
+   "seconds": 14.7
+  },
+  {
+   "role": "economics",
+   "provider": "bharatcode",
+   "model": "qwen4-35b-a3b",
+   "in": 4579,
+   "out": 786,
+   "thinking": 0,
+   "cached": 2176,
+   "total": 5365,
+   "seconds": 8.5
+  },
+  {
+   "role": "growth",
+   "provider": "bharatcode",
+   "model": "qwen4-35b-a3b",
+   "in": 4083,
+   "out": 710,
+   "thinking": 0,
+   "cached": 0,
+   "total": 4793,
+   "seconds": 3.2
+  },
+  {
+   "role": "critic",
+   "provider": "bharatcode",
+   "model": "qwen4-35b-a3b",
+   "in": 3973,
+   "out": 894,
+   "thinking": 0,
+   "cached": 0,
+   "total": 4867,
+   "seconds": 5.6
+  },
+  {
+   "role": "builder",
+   "provider": "bharatcode",
+   "model": "qwen4-35b-a3b",
+   "in": 5038,
+   "out": 941,
+   "thinking": 0,
+   "cached": 2176,
+   "total": 5979,
+   "seconds": 4.1
+  },
+  {
+   "role": "builder",
+   "provider": "bharatcode",
+   "model": "qwen4-35b-a3b",
+   "in": 6339,
+   "out": 911,
+   "thinking": 0,
+   "cached": 4352,
+   "total": 7250,
+   "seconds": 3.9
+  },
+  {
+   "role": "economics",
+   "provider": "bharatcode",
+   "model": "qwen4-35b-a3b",
+   "in": 4644,
+   "out": 1255,
+   "thinking": 0,
+   "cached": 0,
+   "total": 5899,
+   "seconds": 5.1
+  },
+  {
+   "role": "growth",
+   "provider": "bharatcode",
+   "model": "qwen4-35b-a3b",
+   "in": 4249,
+   "out": 710,
+   "thinking": 0,
+   "cached": 0,
+   "total": 4959,
+   "seconds": 3.2
+  },
+  {
+   "role": "critic",
+   "provider": "bharatcode",
+   "model": "qwen4-35b-a3b",
+   "in": 4123,
+   "out": 776,
+   "thinking": 0,
+   "cached": 0,
+   "total": 4899,
+   "seconds": 3.7
+  }
+ ],
+ "tokens": {
+  "in": 50680,
+  "out": 11454,
+  "thinking": 0,
+  "total": 62134
+ }
+}

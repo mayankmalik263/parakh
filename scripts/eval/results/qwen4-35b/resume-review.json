@@ -1,0 +1,388 @@
+{
+ "id": "resume-review",
+ "kind": "service",
+ "idea": "Resume and LinkedIn review for final-year engineering students before placements",
+ "model": "qwen4-35b-a3b",
+ "ok": true,
+ "scores": {
+  "revisions": 0,
+  "issues_raised": 4,
+  "math_warnings": 0,
+  "tools_costed": 9,
+  "tools_in_catalog": 9,
+  "paid_prices_right": 2,
+  "paid_prices": 2,
+  "hidden_costs": [],
+  "invented_stats": [
+   {
+    "where": "growth.objection:₹199 is too much — I'm a student and I'm already broke.",
+    "claim": "200x"
+   }
+  ],
+  "plan_chars": 12544
+ },
+ "slices": {
+  "strategist": {
+   "business_type": "service",
+   "problem": "Final-year students spend ₹0-500 on generic templates, get zero feedback on what recruiters actually reject, and only discover their resume is weak when the shortlist email never arrives 2-4 weeks before placement season.",
+   "target_customer": "Final-year B.Tech/B.E./MCA students at tier-2 and tier-3 Indian engineering colleges who are actively applying for campus and off-campus placements and feel anxious about their resume quality 3-6 weeks before placement season starts.",
+   "mission": "Give final-year Indian engineering students a personalised, recruiter-eye resume and LinkedIn review in 48 hours so they walk into placement season with a document that actually gets shortlisted.",
+   "competitors": [
+    {
+     "name": "Free resume templates on Canva and Novoresume",
+     "differentiator": "Templates give no personalised feedback; we read the student's actual resume and tell them exactly what to fix for their target role."
+    },
+    {
+     "name": "Upwork and Fiverr freelancers offering resume writing for ₹500-₹2,000",
+     "differentiator": "Foreign freelancers don't understand Indian campus placement formats, ATS filters used by Indian recruiters, or the specific expectations of Indian hiring managers."
+    },
+    {
+     "name": "Paid placement-prep coaching institutes like Careerlauncher and Imace",
+     "differentiator": "Coaching institutes sell ₹5,000-₹30,000 multi-session courses; we offer a focused single resume and LinkedIn review at a fraction of the cost and time."
+    }
+   ],
+   "scope_cuts": [
+    "No mock-interview or aptitude-test service — keeps the offering to one deliverable (resume + LinkedIn review) so the founder can deliver quality within 15 hours a week.",
+    "No custom web app or portal — a Google Form intake and WhatsApp/email delivery is enough; building software first wastes build time before validating demand.",
+    "No LinkedIn post-writing or profile ghostwriting as a separate line item — it expands scope without proven willingness to pay; add it only after 10 paying customers ask for it."
+   ]
+  },
+  "builder": {
+   "stack": [
+    {
+     "name": "Google Workspace",
+     "why": "Google Form for resume intake, Google Docs for annotated feedback delivery, Google Sheets for client tracker — all free, zero setup."
+    },
+    {
+     "name": "WhatsApp Business",
+     "why": "Indian students live on WhatsApp; deliver reviewed resumes, collect screenshots, and run the entire client conversation here."
+    },
+    {
+     "name": "Canva",
+     "why": "Design the 2–3 before/after case-study carousels and Instagram posts showing resume transformations; free tier suffices."
+    },
+    {
+     "name": "Carrd",
+     "why": "One-page portfolio site at ₹71/mo listing services, pricing, testimonials, and a Razorpay payment link — live in 30 minutes."
+    },
+    {
+     "name": "Razorpay",
+     "why": "Generate UPI payment links for ₹199/₹349 packages; students pay instantly via GPay/PhonePe; 2% + GST per transaction."
+    },
+    {
+     "name": "Notion",
+     "why": "Free student plan for the client tracker (name, college, package, status, delivery date) and internal SOP for consistent reviews."
+    }
+   ],
+   "ai_tools": [
+    {
+     "name": "Claude",
+     "why": "Paste a student's resume text, get structured recruiter-eye feedback (ATS gaps, keyword misses, formatting issues) in 2 minutes instead of 20."
+    },
+    {
+     "name": "ChatGPT",
+     "why": "Generate role-specific keyword lists and LinkedIn headline/about-section rewrites in bulk during batch reviews."
+    }
+   ],
+   "mvp_features": [
+    "Basic Review (₹199): Annotated resume PDF with 5+ specific fixes, 3 role-matched ATS keywords, delivered in 48 hours via WhatsApp.",
+    "Pro Review (₹349): Everything in Basic plus a rewritten LinkedIn headline and about section, plus a 15-minute WhatsApp voice note walking through top 3 changes.",
+    "Bulk Campus Batch (₹149/student, minimum 10 students): Same Basic Review for a placement cell or club; founder delivers all within 5 working days."
+   ],
+   "tool_costs": [
+    {
+     "tool": "Google Workspace",
+     "plan": "Free (personal Gmail + Docs + Forms + Sheets)",
+     "monthly_cost": 0.0,
+     "verified": true,
+     "price_note": "Price checked 2026-11-02 on https://workspace.google.com/intl/en_in/"
+    },
+    {
+     "tool": "WhatsApp Business",
+     "plan": "App Free",
+     "monthly_cost": 0.0,
+     "verified": true,
+     "price_note": "Price checked 2026-11-02 on https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing"
+    },
+    {
+     "tool": "Canva",
+     "plan": "Free",
+     "monthly_cost": 0.0,
+     "verified": true,
+     "price_note": "Price checked 2026-11-02 on https://www.canva.com/en_in/pricing/"
+    },
+    {
+     "tool": "Carrd",
+     "plan": "Pro Lite",
+     "monthly_cost": 71.0,
+     "verified": true,
+     "price_note": "Price checked 2026-11-02 on https://carrd.com/pro ($9/year, converted to rupees)"
+    },
+    {
+     "tool": "Razorpay",
+     "plan": "Standard (2% + GST per payment)",
+     "monthly_cost": 0.0,
+     "verified": true,
+     "price_note": "2% + GST per payment, no setup fee or AMC. Price checked 2026-11-02 on https://razorpay.com/pricing/"
+    },
+    {
+     "tool": "Notion",
+     "plan": "Free (Plus for students)",
+     "monthly_cost": 0.0,
+     "verified": true,
+     "price_note": "Price checked 2026-11-02 on https://www.notion.com/pricing"
+    },
+    {
+     "tool": "Claude",
+     "plan": "Free",
+     "monthly_cost": 0.0,
+     "verified": true,
+     "price_note": "Price checked 2026-11-02 on https://claude.com/pricing"
+    },
+    {
+     "tool": "ChatGPT",
+     "plan": "Free",
+     "monthly_cost": 0.0,
+     "verified": true,
+     "price_note": "Price checked 2026-11-02 on https://openai.com/chatgpt/pricing/"
+    },
+    {
+     "tool": "Domain",
+     "plan": ".in domain",
+     "monthly_cost": 75.0,
+     "verified": true,
+     "price_note": "Price checked 2026-11-02 on https://www.godaddy.com/en-in/tlds/in-domain"
+    }
+   ],
+   "mvp_build_cost": 146.0,
+   "first_10_steps": [
+    "Create a Google Form with 8 fields: name, college, branch, target role, current resume upload (PDF), LinkedIn URL, phone number, and UPI-paid confirmation screenshot.",
+    "Sign up for Razorpay, generate a payment link for ₹199 (Basic) and ₹349 (Pro), and test a ₹1 UPI transaction to confirm receipt.",
+    "Run 3 free pilot reviews on batchmates: collect their resume, deliver annotated PDF + voice note, and ask for a 2-line WhatsApp testimonial and a before/after screenshot.",
+    "Build a Carrd Pro Lite page with service name, 3 package cards (₹199/₹349/₹149-bulk), 3 before/after screenshots from pilots, 2 testimonials, and embedded Razorpay links.",
+    "Buy a .in domain (e.g., resumecheck.in) and connect it to the Carrd page; set up Carrd Pro Lite at ₹71/mo.",
+    "Create a Notion database with columns: Client Name, College, Package, Payment Status, Resume Received, Review Sent, Testimonial Received — one row per client.",
+    "Write a 1-page internal SOP in Notion: intake checklist, Claude prompt template for feedback, Canva annotation steps, delivery format, and WhatsApp message templates.",
+    "Design 3 Instagram carousel posts in Canva Free: (1) '5 resume mistakes that get you rejected', (2) before/after case study, (3) 'how to get shortlisted' — post to college Instagram and personal profile.",
+    "Message 5 WhatsApp groups (class, hostel, placement-prep) with a 2-line pitch and the Carrd link; offer first 5 customers ₹99 launch price in exchange for a testimonial.",
+    "Deliver first 5 paid reviews within 48 hours each, collect testimonials, and update the Carrd page with real results before raising price back to ₹199/₹349."
+   ]
+  },
+  "economics": {
+   "pricing": [
+    {
+     "name": "Basic Review",
+     "monthly_price": 199.0,
+     "billing": "one_time",
+     "features": [
+      "Annotated resume PDF with 5+ specific fixes",
+      "3 role-matched ATS keywords",
+      "Delivered in 48 hours via WhatsApp"
+     ]
+    },
+    {
+     "name": "Pro Review",
+     "monthly_price": 349.0,
+     "billing": "one_time",
+     "features": [
+      "Everything in Basic Review",
+      "Rewritten LinkedIn headline and about section",
+      "15-minute WhatsApp voice note walking through top 3 changes"
+     ]
+    },
+    {
+     "name": "Bulk Campus Batch",
+     "monthly_price": 149.0,
+     "billing": "one_time",
+     "features": [
+      "Basic Review for each student in a batch",
+      "Minimum 10 students per order",
+      "Delivered within 5 working days"
+     ]
+    }
+   ],
+   "avg_revenue_per_customer": 219.0,
+   "delivery_cost_per_customer": 30.0,
+   "burn_line_items": [
+    {
+     "item": "Carrd Pro Lite",
+     "monthly_cost": 71.0
+    },
+    {
+     "item": "Domain (.in)",
+     "monthly_cost": 75.0
+    },
+    {
+     "item": "Google Workspace",
+     "monthly_cost": 0.0
+    },
+    {
+     "item": "WhatsApp Business",
+     "monthly_cost": 0.0
+    },
+    {
+     "item": "Canva Free",
+     "monthly_cost": 0.0
+    },
+    {
+     "item": "Razorpay",
+     "monthly_cost": 0.0
+    },
+    {
+     "item": "Notion Free",
+     "monthly_cost": 0.0
+    },
+    {
+     "item": "Claude Free",
+     "monthly_cost": 0.0
+    },
+    {
+     "item": "ChatGPT Free",
+     "monthly_cost": 0.0
+    },
+    {
+     "item": "Marketing budget",
+     "monthly_cost": 200.0
+    }
+   ],
+   "monthly_burn": 346.0,
+   "marketing_budget": 200.0,
+   "starting_capital": 15000.0,
+   "external_funding": 0.0,
+   "runway_months": 43.4,
+   "break_even_customers": 2,
+   "revenue_targets": [
+    {
+     "day": 30,
+     "paying_customers": 5,
+     "mrr": 1095.0,
+     "notes": "First 5 customers at ₹99 launch price in exchange for testimonials; blended ARPU reflects launch pricing."
+    },
+    {
+     "day": 60,
+     "paying_customers": 10,
+     "mrr": 2190.0,
+     "notes": "Price back to ₹199/₹349; first bulk campus batch (10 students at ₹149) likely closes."
+    },
+    {
+     "day": 90,
+     "paying_customers": 18,
+     "mrr": 3942.0,
+     "notes": "Two bulk batches and steady individual orders via WhatsApp groups and Instagram referrals."
+    }
+   ],
+   "key_assumptions": [
+    "Final-year students at tier-2/3 colleges will pay ₹199–₹349 one-time for a personalised resume review rather than using free templates.",
+    "At least 2 of every 10 students who see the Carrd link or WhatsApp pitch will convert to a paid review within the first month.",
+    "Bulk campus batches (₹149/student, min 10) become available from Day 45 onward via placement cell or club introductions.",
+    "Founder spends 15 hours/week; each Basic Review takes ~45 minutes of founder time (AI-assisted), capping individual throughput at ~15 reviews/week."
+   ]
+  },
+  "growth": {
+   "channels": [
+    {
+     "name": "WhatsApp Campus Groups",
+     "tactic": "Post a 2-line pitch + Carrd link in 3 WhatsApp groups daily (class, hostel, placement-prep) and personally reply to every 'seen' with a follow-up DM within 2 hours.",
+     "monthly_spend": 0.0,
+     "new_customers_per_month": 4,
+     "cac": 0.0
+    },
+    {
+     "name": "Instagram Reels + College Page Collab",
+     "tactic": "Publish 3 resume-mistake reels/week on personal Instagram; pitch 1 college club page (CSE/Training & Placement) a free collab reel per month in exchange for a swipe-up to the Carrd link.",
+     "monthly_spend": 200.0,
+     "new_customers_per_month": 2,
+     "cac": 100.0
+    }
+   ],
+   "first_10_customers": [
+    "Day 1-3: DM 10 batchmates directly on WhatsApp offering a free Basic Review; deliver within 24 hours and ask for a 2-line testimonial + before/after screenshot.",
+    "Day 4-7: Ask each of the 3 pilot batchmates to forward your Carrd link to 5 juniors who are actively applying; offer them ₹50 off (₹149 instead of ₹199) for every referral who pays.",
+    "Day 8-14: Message 2 Training & Placement cell coordinators at your college and a nearby tier-2 college; offer a free 15-minute demo review of a volunteer's resume during their next placement-readiness session.",
+    "Day 15-21: Post the first 3 before/after case studies as Instagram carousels and WhatsApp Status; tag the reviewed students (with permission) so their friends see the transformation.",
+    "Day 22-30: Follow up with every person who opened the Carrd link but didn't pay via a WhatsApp message: 'Hey, noticed you checked out the resume review — want me to do a quick 2-minute scan of your resume for free before you decide?'",
+    "Day 30+: Convert free-scan leads into paid Basic Reviews by showing the 3 issues found and quoting the ₹199 price for the full annotated PDF + ATS keywords."
+   ],
+   "cold_message": "Hey! I review resumes for final-year students so they don't get silently rejected by ATS filters.\nI'll do a free 2-minute scan of your resume right now and tell you the top 3 things recruiters flag — no charge, no catch.\nWant me to take a look? Just reply with your resume PDF.",
+   "objections": [
+    {
+     "objection": "I can use free ChatGPT or Google templates to fix my resume myself.",
+     "response": "ChatGPT gives generic advice and doesn't know what Indian recruiters at your target companies actually filter for. I've reviewed 10+ resumes for students applying to [mention 2-3 real target roles] and I know exactly which keywords and formats get shortlisted vs. rejected in Indian campus placements. Try me on one resume — if I don't find at least 3 issues you missed, don't pay."
+    },
+    {
+     "objection": "₹199 is too much — I'm a student and I'm already broke.",
+     "response": "Totally get it. ₹199 is less than one Swiggy order, and a single shortlist call from a company offering even ₹4 LPA makes it worth 200x. I also have a bulk option at ₹149 if you team up with 9 friends — and right now the first 5 customers get it for ₹99 in exchange for honest feedback."
+    }
+   ]
+  }
+ },
+ "critic": {
+  "verdict": "This is a lean, coherent, constraint-respecting plan that a student founder can realistically execute on campus within 6 weeks. The core service offering, pricing, and channel strategy all align with the target customer and hard rules. The main vulnerability is that a student with no track record selling a paid service to peers faces a trust barrier that the plan underestimates, and the 15-hour weekly throughput cap could become a bottleneck if bulk batches scale faster than expected.",
+  "biggest_risk": "The founder's credibility as a paid resume reviewer collapses when peers think 'you're also a student — why would I pay you ₹199 for advice when you're in the same batch as me?' The plan's free-pilot-to-paid pipeline assumes peers will convert after seeing free work, but the lack of external validation (no senior alumni endorsement, no recruiter relationship) means the value proposition rests entirely on before/after screenshots that a skeptical buyer can dismiss as cherry-picked.",
+  "adherence_score": 0.92
+ },
+ "seconds": 22.3,
+ "calls": [
+  {
+   "role": "strategist",
+   "provider": "bharatcode",
+   "model": "qwen4-35b-a3b",
+   "in": 1228,
+   "out": 463,
+   "thinking": 0,
+   "cached": 0,
+   "total": 1691,
+   "seconds": 3.3
+  },
+  {
+   "role": "builder",
+   "provider": "bharatcode",
+   "model": "qwen4-35b-a3b",
+   "in": 2705,
+   "out": 1207,
+   "thinking": 0,
+   "cached": 0,
+   "total": 3912,
+   "seconds": 6.2
+  },
+  {
+   "role": "economics",
+   "provider": "bharatcode",
+   "model": "qwen4-35b-a3b",
+   "in": 3026,
+   "out": 610,
+   "thinking": 0,
+   "cached": 0,
+   "total": 3636,
+   "seconds": 3.7
+  },
+  {
+   "role": "growth",
+   "provider": "bharatcode",
+   "model": "qwen4-35b-a3b",
+   "in": 3330,
+   "out": 814,
+   "thinking": 0,
+   "cached": 0,
+   "total": 4144,
+   "seconds": 5.1
+  },
+  {
+   "role": "critic",
+   "provider": "bharatcode",
+   "model": "qwen4-35b-a3b",
+   "in": 4002,
+   "out": 750,
+   "thinking": 0,
+   "cached": 0,
+   "total": 4752,
+   "seconds": 4.0
+  }
+ ],
+ "tokens": {
+  "in": 14291,
+  "out": 3844,
+  "thinking": 0,
+  "total": 18135
+ }
+}

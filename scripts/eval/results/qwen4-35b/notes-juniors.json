@@ -1,0 +1,416 @@
+{
+ "id": "notes-juniors",
+ "kind": "digital product",
+ "idea": "Notes and PYQ papers for my college, sold to juniors before exams. I have about 8,000 rupees saved.",
+ "model": "qwen4-35b-a3b",
+ "ok": true,
+ "scores": {
+  "revisions": 2,
+  "issues_raised": 12,
+  "math_warnings": 0,
+  "tools_costed": 8,
+  "tools_in_catalog": 8,
+  "paid_prices_right": 0,
+  "paid_prices": 0,
+  "hidden_costs": [],
+  "invented_stats": [],
+  "plan_chars": 11887
+ },
+ "slices": {
+  "strategist": {
+   "business_type": "service",
+   "problem": "First and second-year students panic 2-3 weeks before semester exams because they cannot find subject-specific notes and previous-year question papers that match their specific university's syllabus and marking pattern, and they waste days searching scattered WhatsApp forwards and library photocopies instead of studying.",
+   "target_customer": "First and second-year undergraduate students at the founder's own college who are 2-3 weeks from semester exams, already spend ₹100-300 on photocopies, and trust notes from seniors they know personally over anonymous online sources.",
+   "mission": "Give every student at this college a complete, exam-ready notes-and-PYQ bundle per subject, curated by a senior who actually passed the paper, so they study from the right material instead of guessing.",
+   "competitors": [
+    {
+     "name": "Campus photocopy shops and xerox stalls",
+     "differentiator": "They sell raw photocopied pages with no curation, no PYQ compilation, and no guarantee the material matches the current syllabus or exam pattern."
+    },
+    {
+     "name": "Telegram and WhatsApp study-material groups",
+     "differentiator": "Files are unorganized, scattered across months of chat, often incomplete, and not organized by subject, unit, or year—students waste time digging through noise."
+    },
+    {
+     "name": "National ed-tech platforms (e.g., Physics Wallah, Unacademy notes)",
+     "differentiator": "Their content targets competitive exams (JEE/NEET), not university semester syllabi; they do not cover this college's specific papers, marking schemes, or professor-preferred topics."
+    }
+   ],
+   "scope_cuts": [
+    "No custom app or platform—sell via WhatsApp, Google Drive links, and UPI/Razorpay payment links; building software is a distraction from content quality.",
+    "No video lectures or recorded explanations—stick to written notes and PYQ compilations only; video production demands equipment and editing time a solo founder cannot sustain alongside classes.",
+    "No expansion to other colleges in the first 6 months—master one campus, one batch of subjects, and one exam cycle before attempting to replicate across institutions."
+   ]
+  },
+  "builder": {
+   "stack": [
+    {
+     "name": "Google Workspace",
+     "why": "Free Google Docs for writing notes, Drive for hosting PDF bundles, and Google Forms for order collection."
+    },
+    {
+     "name": "WhatsApp Business",
+     "why": "Primary sales channel—catalogue feature lists subject bundles, quick replies handle student queries, broadcast lists reach buyers."
+    },
+    {
+     "name": "Canva",
+     "why": "Design subject-cover pages, bundle thumbnails, and WhatsApp promo posters that look professional without a designer."
+    },
+    {
+     "name": "Razorpay",
+     "why": "Generate UPI payment links per bundle; students pay instantly via UPI, no cash handling or physical delivery needed."
+    },
+    {
+     "name": "Google Sites",
+     "why": "Free one-page catalog listing subjects, prices, and a WhatsApp order button—no domain cost needed to start."
+    },
+    {
+     "name": "Instagram",
+     "why": "Business account for reels showing sample note pages and stories with swipe-up links to the WhatsApp order chat."
+    }
+   ],
+   "ai_tools": [
+    {
+     "name": "ChatGPT",
+     "why": "Free tier to summarize long textbook chapters into concise revision notes and draft unit-wise PYQ answer outlines."
+    },
+    {
+     "name": "Gemini",
+     "why": "Free tier integrates with Google Docs and Sheets to format notes, generate subject indexes, and cross-check syllabus coverage."
+    }
+   ],
+   "mvp_features": [
+    "Single-subject bundle: 3-5 unit-wise handwritten or typed notes (PDF) + last 3 years' PYQ papers with topic-tagged answers, delivered as a Google Drive link within 24 hours of payment.",
+    "Two-subject combo bundle: two single-subject bundles at a combined price, sold as a cross-sell to students taking paired subjects.",
+    "Exam-cram pack: one-page per-unit formula/definition sheets + 5-year PYQ compilation with repeated-question highlights, delivered as a single PDF within 12 hours."
+   ],
+   "tool_costs": [
+    {
+     "tool": "Google Workspace",
+     "plan": "Free",
+     "monthly_cost": 0.0,
+     "verified": true,
+     "price_note": "Price checked 2026-11-02 on https://workspace.google.com/intl/en_in/"
+    },
+    {
+     "tool": "WhatsApp Business",
+     "plan": "App Free",
+     "monthly_cost": 0.0,
+     "verified": true,
+     "price_note": "Price checked 2026-11-02 on https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing"
+    },
+    {
+     "tool": "Canva",
+     "plan": "Free",
+     "monthly_cost": 0.0,
+     "verified": true,
+     "price_note": "Price checked 2026-11-02 on https://www.canva.com/en_in/pricing/"
+    },
+    {
+     "tool": "Razorpay",
+     "plan": "Standard (2% + GST per payment)",
+     "monthly_cost": 0.0,
+     "verified": true,
+     "price_note": "2% + GST per payment, no setup fee or AMC. Price checked 2026-11-02 on https://razorpay.com/pricing/"
+    },
+    {
+     "tool": "Google Sites",
+     "plan": "Free",
+     "monthly_cost": 0.0,
+     "verified": true,
+     "price_note": "Price checked 2026-11-02 on https://support.google.com/sites/answer/98081?hl=en"
+    },
+    {
+     "tool": "Instagram",
+     "plan": "Business account Free",
+     "monthly_cost": 0.0,
+     "verified": true,
+     "price_note": "Price checked 2026-11-02 on https://help.instagram.com/502981923235522"
+    },
+    {
+     "tool": "ChatGPT",
+     "plan": "Free",
+     "monthly_cost": 0.0,
+     "verified": true,
+     "price_note": "Price checked 2026-11-02 on https://openai.com/chatgpt/pricing/"
+    },
+    {
+     "tool": "Gemini",
+     "plan": "Free",
+     "monthly_cost": 0.0,
+     "verified": true,
+     "price_note": "Price checked 2026-11-02 on https://ai.google.dev/gemini-api/docs/pricing"
+    }
+   ],
+   "mvp_build_cost": 500.0,
+   "first_10_steps": [
+    "List every subject offered at your college this semester with course codes and the exact university syllabus units.",
+    "Collect last 3 years' PYQ papers from seniors, library, and college WhatsApp groups; organize them by year and subject in a Google Drive folder.",
+    "Write unit-wise notes for 2 subjects you scored highest in, using ChatGPT to summarize and Gemini to format into clean Google Docs, then export as PDF.",
+    "Create a Google Sites page listing each subject bundle with a one-line description, sample page screenshot, price, and a WhatsApp order button.",
+    "Set up a Razorpay account, verify KYC with your student ID and bank details, and generate a UPI payment link for each bundle.",
+    "Design 5 Canva posters (subject name, price, 'DM to order') and post them in 3 class WhatsApp groups and 2 hostel groups.",
+    "Set up WhatsApp Business with a catalogue showing each subject bundle, set away messages with delivery timeline, and create a quick-reply for pricing questions.",
+    "Offer 2 discounted pilot bundles (50% off) to classmates in exchange for a WhatsApp testimonial screenshot and a 3-line review you can post.",
+    "Post 3 Instagram reels: flip through sample notes, show the PYQ compilation table of contents, and share a student testimonial—link to WhatsApp in bio.",
+    "Track orders in a Google Sheet (name, subject, payment status, Drive link sent, date) and follow up with each buyer 3 days before exam to ask if they need the second bundle."
+   ]
+  },
+  "economics": {
+   "pricing": [
+    {
+     "name": "Single-Subject Bundle",
+     "monthly_price": 150.0,
+     "billing": "one_time",
+     "features": [
+      "3-5 unit-wise curated notes (PDF)",
+      "Last 3 years PYQ papers with topic-tagged answers",
+      "Google Drive link delivered within 24 hours"
+     ]
+    },
+    {
+     "name": "Two-Subject Combo Bundle",
+     "monthly_price": 250.0,
+     "billing": "one_time",
+     "features": [
+      "Two single-subject bundles at a combined price",
+      "Saves ₹50 vs buying separately",
+      "Cross-sold to students taking paired subjects"
+     ]
+    },
+    {
+     "name": "Exam-Cram Pack",
+     "monthly_price": 100.0,
+     "billing": "one_time",
+     "features": [
+      "One-page per-unit formula and definition sheets",
+      "5-year PYQ compilation with repeated-question highlights",
+      "Single PDF delivered within 12 hours"
+     ]
+    }
+   ],
+   "avg_revenue_per_customer": 160.0,
+   "delivery_cost_per_customer": 20.0,
+   "burn_line_items": [
+    {
+     "item": "Google Workspace",
+     "monthly_cost": 0.0
+    },
+    {
+     "item": "WhatsApp Business",
+     "monthly_cost": 0.0
+    },
+    {
+     "item": "Canva",
+     "monthly_cost": 0.0
+    },
+    {
+     "item": "Razorpay",
+     "monthly_cost": 0.0
+    },
+    {
+     "item": "Google Sites",
+     "monthly_cost": 0.0
+    },
+    {
+     "item": "Instagram",
+     "monthly_cost": 0.0
+    },
+    {
+     "item": "ChatGPT",
+     "monthly_cost": 0.0
+    },
+    {
+     "item": "Gemini",
+     "monthly_cost": 0.0
+    },
+    {
+     "item": "Marketing budget",
+     "monthly_cost": 1000.0
+    }
+   ],
+   "monthly_burn": 1000.0,
+   "marketing_budget": 1000.0,
+   "starting_capital": 8000.0,
+   "external_funding": 0.0,
+   "runway_months": 8.0,
+   "break_even_customers": 8,
+   "revenue_targets": [
+    {
+     "day": 30,
+     "paying_customers": 5,
+     "mrr": 800.0,
+     "notes": "Pilot bundles at 50% off (₹75 each) to 5 classmates in exchange for testimonials; full-price sales begin after testimonials are collected."
+    },
+    {
+     "day": 60,
+     "paying_customers": 12,
+     "mrr": 1920.0,
+     "notes": "Full-price sales resume; 3 class WhatsApp groups and Instagram reels drive organic orders; testimonial screenshots posted as social proof."
+    },
+    {
+     "day": 90,
+     "paying_customers": 20,
+     "mrr": 3200.0,
+     "notes": "Repeat buyers return for second subjects; referral word-of-mouth adds 3-5 customers per week without paid spend."
+    }
+   ],
+   "key_assumptions": [
+    "Students currently spend ₹100-300 on scattered photocopies before exams, so a curated ₹150 bundle is within existing willingness to pay.",
+    "A typical buyer purchases 1.07 bundles per month (mix of single, combo, and cram packs) yielding ₹160 average revenue per paying customer.",
+    "Delivery cost of ₹20 per customer covers Razorpay transaction fees (2% + GST ≈ ₹4 on ₹150) and per-customer Drive/WhatsApp overhead.",
+    "All content is created from the founder's own notes and collected PYQs using free AI tools; no paid content licensing or printing costs required."
+   ]
+  },
+  "growth": {
+   "channels": [
+    {
+     "name": "Class & Hostel WhatsApp Groups",
+     "tactic": "Post 1 Canva bundle-preview poster per day in 3 class groups and 2 hostel groups; reply to every 'bhai notes milega?' comment within 10 minutes with a Drive sample link and price.",
+     "monthly_spend": 0.0,
+     "new_customers_per_month": 4,
+     "cac": 0.0
+    },
+    {
+     "name": "Instagram Reels + Bio Link",
+     "tactic": "Post 1 reel every alternate day flipping through sample notes or showing PYQ topic-tagged TOC; bio link goes straight to WhatsApp Business chat with pre-filled order message.",
+     "monthly_spend": 0.0,
+     "new_customers_per_month": 2,
+     "cac": 0.0
+    }
+   ],
+   "first_10_customers": [
+    "Make 3 free one-page formula sheets from subjects you scored highest in; screenshot them as proof of quality.",
+    "DM 15 juniors you know personally (batchmates, hostel roommates of friends) with the cold message below; offer the first 5 a 50%-off pilot bundle in exchange for a WhatsApp testimonial screenshot.",
+    "Ask each pilot buyer to forward your poster to 2 classmates who need the same subject—offer the referrer a free cram pack if the referral buys.",
+    "Sit in the college canteen or library during exam season; show your phone screen with sample notes to anyone studying alone and offer a single-subject bundle on the spot via UPI.",
+    "Post one testimonial screenshot (with buyer's permission) in each class WhatsApp group on day 7, day 14, and day 21 to build social proof for the next wave.",
+    "Follow up every buyer 3 days before exam with: 'Need the second subject? Combo price is ₹250—want me to add it?'"
+   ],
+   "cold_message": "Bhai, maine is semester ke [Subject Name] ke notes aur last 3 saal ke PYQs compile kar liye hain—unit-wise, marking-pattern ke hisaab se.\n₹150 mein poora bundle, 24 ghante mein Drive link. Pehle 5 logon ko 50% off—sample page bhej doon dekhne ke liye?",
+   "objections": [
+    {
+     "objection": "Yaar photocopy shop se ₹50-60 mein mil jaata hai, yeh ₹150 kyun?",
+     "response": "Photocopy mein raw pages hain, koi PYQ nahi, koi topic-tagging nahi. Mera bundle mein 3 saal ke papers hain with repeated questions highlighted—tu exactly wahi padhega jo exam mein aayega. Time waste mat kar, seedha mark pehchano."
+    },
+    {
+     "objection": "Pehle dekhna chahunga, quality samajh aaye tabhi doonga paisa.",
+     "response": "Bilkul—theek hai. Main tujhe 1 free sample page abhi bhej deta hoon WhatsApp pe. Agar quality pasand aayi toh full bundle le lena, warna koi tension nahi."
+    }
+   ]
+  }
+ },
+ "critic": {
+  "verdict": "This is a viable, tightly-scoped campus micro-business that fits the founder's constraints well—zero tool costs, WhatsApp-first distribution, and a product that costs almost nothing to replicate. The plan is coherent across all sections and the founder could start executing most steps within hours. The main vulnerability is that the plan treats content creation time as free when it is actually the founder's scarcest resource, and the economics don't account for it honestly.",
+  "biggest_risk": "Content creation bottleneck: the founder must write or curate unit-wise notes and PYQ compilations for every subject sold, but the plan allocates zero hours to content production within the 15-hour weekly constraint—realistically, one subject bundle takes 6-10 hours to compile, meaning the founder can only produce 1-2 new bundles per month while also handling sales, delivery, and classes, capping revenue growth far below the day-90 target of 20 customers needing 15+ distinct subject bundles.",
+  "adherence_score": 0.88
+ },
+ "seconds": 40.7,
+ "calls": [
+  {
+   "role": "strategist",
+   "provider": "bharatcode",
+   "model": "qwen4-35b-a3b",
+   "in": 1256,
+   "out": 495,
+   "thinking": 0,
+   "cached": 0,
+   "total": 1751,
+   "seconds": 5.2
+  },
+  {
+   "role": "builder",
+   "provider": "bharatcode",
+   "model": "qwen4-35b-a3b",
+   "in": 2736,
+   "out": 1122,
+   "thinking": 0,
+   "cached": 0,
+   "total": 3858,
+   "seconds": 5.8
+  },
+  {
+   "role": "economics",
+   "provider": "bharatcode",
+   "model": "qwen4-35b-a3b",
+   "in": 2874,
+   "out": 619,
+   "thinking": 0,
+   "cached": 0,
+   "total": 3493,
+   "seconds": 3.9
+  },
+  {
+   "role": "growth",
+   "provider": "bharatcode",
+   "model": "qwen4-35b-a3b",
+   "in": 3185,
+   "out": 729,
+   "thinking": 0,
+   "cached": 0,
+   "total": 3914,
+   "seconds": 4.4
+  },
+  {
+   "role": "critic",
+   "provider": "bharatcode",
+   "model": "qwen4-35b-a3b",
+   "in": 3779,
+   "out": 671,
+   "thinking": 0,
+   "cached": 0,
+   "total": 4450,
+   "seconds": 5.6
+  },
+  {
+   "role": "growth",
+   "provider": "bharatcode",
+   "model": "qwen4-35b-a3b",
+   "in": 3917,
+   "out": 765,
+   "thinking": 0,
+   "cached": 2176,
+   "total": 4682,
+   "seconds": 3.0
+  },
+  {
+   "role": "critic",
+   "provider": "bharatcode",
+   "model": "qwen4-35b-a3b",
+   "in": 3789,
+   "out": 676,
+   "thinking": 0,
+   "cached": 2176,
+   "total": 4465,
+   "seconds": 4.3
+  },
+  {
+   "role": "growth",
+   "provider": "bharatcode",
+   "model": "qwen4-35b-a3b",
+   "in": 3919,
+   "out": 747,
+   "thinking": 0,
+   "cached": 2176,
+   "total": 4666,
+   "seconds": 3.9
+  },
+  {
+   "role": "critic",
+   "provider": "bharatcode",
+   "model": "qwen4-35b-a3b",
+   "in": 3754,
+   "out": 816,
+   "thinking": 0,
+   "cached": 2176,
+   "total": 4570,
+   "seconds": 4.4
+  }
+ ],
+ "tokens": {
+  "in": 29209,
+  "out": 6640,
+  "thinking": 0,
+  "total": 35849
+ }
+}

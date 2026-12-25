@@ -11,8 +11,9 @@
 
 ## Open items
 
-- The plan quality of `qwen4-35b-a3b` is not measured on the eval set (`scripts/eval`). The results in the README are from the old model.
+- **Contradictions in the text of a plan:** code checks only the number fields. Seen on 25 Dec 2026: a weekly tiffin plan at 1,200 rupees in one section and 600 in another; "approaching break-even" at 30 customers when break-even is 6. Not fixed.
 
 ## Change log
 
+- **2026-12-25 (quality test):** all 12 ideas on `qwen4-35b-a3b`, in `scripts/eval/results/qwen4-35b`; table in the README. Half the time, twice the tokens, no unfixed math errors.
 - **2026-12-25 (plans failed):** BharatCode had replaced `qwen-3.8-27b` in November. New model name and `RETIRED_MODELS`; clear message for a missing model; `/clarify` waits 20 s at most, then sends the fixed questions; the plan page survives missed status checks; the server wakes early and the page says so.

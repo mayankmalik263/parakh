@@ -1,0 +1,430 @@
+{
+ "id": "candles-insta",
+ "kind": "physical",
+ "idea": "Handmade scented candles sold on Instagram, made in my hostel room",
+ "model": "qwen4-35b-a3b",
+ "ok": true,
+ "scores": {
+  "revisions": 2,
+  "issues_raised": 12,
+  "math_warnings": 0,
+  "tools_costed": 8,
+  "tools_in_catalog": 8,
+  "paid_prices_right": 0,
+  "paid_prices": 0,
+  "hidden_costs": [],
+  "invented_stats": [],
+  "plan_chars": 12250
+ },
+ "slices": {
+  "strategist": {
+   "business_type": "physical",
+   "problem": "College students and young professionals want to gift something personal and aesthetic but find branded candles too expensive (₹500+) and cheap market options uninspiring; they feel this pain when scrolling Instagram late at night looking for a thoughtful, affordable gift under ₹400.",
+   "target_customer": "Indian college students (18-24) and young working women (24-30) in metros and tier-1 cities who buy aesthetic home decor and gifts on Instagram, spend ₹200-600 per purchase, and discover products through reels and influencer tags.",
+   "mission": "Hand-pour small-batch scented candles that feel like a boutique brand but cost less than a pizza, sold directly to Instagram-scrolling gift buyers across India.",
+   "competitors": [
+    {
+     "name": "Boutique Indian D2C candle brands on Instagram (10K-100K follower pages)",
+     "differentiator": "We win on personal hostel-made story, lower prices from zero overhead, and direct DM-based customisation."
+    },
+    {
+     "name": "Etsy India sellers and homegrown marketplace candle stores",
+     "differentiator": "We win on Instagram-native discovery, direct UPI checkout without platform fees, and a relatable Indian student brand."
+    },
+    {
+     "name": "Local home-decor shops and weekend flea markets",
+     "differentiator": "We win on doorstep delivery, consistent availability, and curated scent options shipped pan-India."
+    }
+   ],
+   "scope_cuts": [
+    "No custom moulds or bespoke shapes in the first 3 months—stick to standard glass jars and tins to avoid ₹2,000-₹5,000 silicone mould investment and long curing waits.",
+    "No subscription boxes or recurring revenue model—focus on one-time purchases with shipping to validate demand before adding complexity.",
+    "No fragrance-oil imports from abroad—source from Indian suppliers on IndiaMART to avoid customs delays and high minimum order quantities."
+   ]
+  },
+  "builder": {
+   "stack": [
+    {
+     "name": "Instagram",
+     "why": "Primary storefront and discovery channel; DM-to-order flow with Business account catalogue and reels for reach."
+    },
+    {
+     "name": "WhatsApp Business",
+     "why": "Free order management, catalogue display, quick replies, and broadcast lists for hostel and class groups."
+    },
+    {
+     "name": "Razorpay",
+     "why": "UPI and card payment links shareable via Instagram DM and WhatsApp; 2% + GST per transaction, no monthly fee."
+    },
+    {
+     "name": "Shiprocket",
+     "why": "Lite free plan aggregates Delhivery, Blue Dart and others; ~₹45/shipment pan-India with no monthly commitment."
+    },
+    {
+     "name": "Notion",
+     "why": "Free plan for inventory tracker, batch logs, supplier contacts, and order fulfilment checklist."
+    }
+   ],
+   "ai_tools": [
+    {
+     "name": "Canva",
+     "why": "Free tier for product photos backgrounds, Instagram reel templates, price cards, and packaging label design."
+    },
+    {
+     "name": "Claude",
+     "why": "Free tier to write Instagram captions, product descriptions, DM reply templates, and supplier comparison notes."
+    },
+    {
+     "name": "VN Video Editor",
+     "why": "Free mobile editor with no watermark for candle-pouring reels, aesthetic product clips, and Instagram Stories."
+    }
+   ],
+   "mvp_features": [
+    "Single-scent soy wax candle in 100ml amber glass jar with wooden wick, 30+ hour burn time, 3 scent options (Vanilla, Lavender, Oud).",
+    "Gift box bundle: 2 × 100ml candles in a kraft box with handwritten note card, positioned as birthday or festival gift.",
+    "Custom-label option: buyer sends name/message via DM, founder prints sticker label via Canva and applies before shipping."
+   ],
+   "tool_costs": [
+    {
+     "tool": "Instagram",
+     "plan": "Business Account",
+     "monthly_cost": 0.0,
+     "verified": true,
+     "price_note": "Price checked 2026-11-02 on https://help.instagram.com/502981923235522"
+    },
+    {
+     "tool": "WhatsApp Business",
+     "plan": "App Free",
+     "monthly_cost": 0.0,
+     "verified": true,
+     "price_note": "Price checked 2026-11-02 on https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing"
+    },
+    {
+     "tool": "Razorpay",
+     "plan": "Standard (2% + GST per payment)",
+     "monthly_cost": 0.0,
+     "verified": true,
+     "price_note": "2% + GST per payment, no setup fee or AMC. Price checked 2026-11-02 on https://razorpay.com/pricing/"
+    },
+    {
+     "tool": "Shiprocket",
+     "plan": "Lite (free plan)",
+     "monthly_cost": 0.0,
+     "verified": true,
+     "price_note": "free plan, about Rs 45 per shipment on average. Price checked 2026-11-02 on https://www.shiprocket.in/pricing/"
+    },
+    {
+     "tool": "Notion",
+     "plan": "Free",
+     "monthly_cost": 0.0,
+     "verified": true,
+     "price_note": "Price checked 2026-11-02 on https://www.notion.com/pricing"
+    },
+    {
+     "tool": "Canva",
+     "plan": "Free",
+     "monthly_cost": 0.0,
+     "verified": true,
+     "price_note": "Price checked 2026-11-02 on https://www.canva.com/en_in/pricing/"
+    },
+    {
+     "tool": "Claude",
+     "plan": "Free",
+     "monthly_cost": 0.0,
+     "verified": true,
+     "price_note": "Price checked 2026-11-02 on https://claude.com/pricing"
+    },
+    {
+     "tool": "VN Video Editor",
+     "plan": "Free",
+     "monthly_cost": 0.0,
+     "verified": true,
+     "price_note": "Price checked 2026-11-02 on https://www.vlognow.me/"
+    }
+   ],
+   "mvp_build_cost": 12500.0,
+   "first_10_steps": [
+    "Search IndiaMART for soy wax flake suppliers and fragrance oil vendors; shortlist 3 with MOQ under 50 units and order 3 sample fragrance oils (₹200-400 each).",
+    "Order 20 × 100ml amber glass jars with lids and 20 wooden wicks from a local glass supplier or IndiaMART (target under ₹80/jar, ₹15/wick).",
+    "Pour 6 test candles across 3 scents; burn-test each for scent throw, even melt pool, and wick smoke over 5 evenings.",
+    "Set up Instagram Business account, switch to creator mode, and write bio with 'DM to order' and UPI payment mention.",
+    "Install WhatsApp Business, create a catalogue with 3 products, set away messages and quick replies for pricing and delivery queries.",
+    "Create a Razorpay account, generate a payment link for ₹299, and test a ₹1 UPI transaction end-to-end.",
+    "Register on Shiprocket Lite, add sender address (hostel), and run a rate test for a 200g parcel to Delhi and Mumbai.",
+    "Design 3 Instagram post templates in Canva Free (product photo, price card, customer review placeholder) and save as brand kit.",
+    "Shoot a 15-second candle-pouring reel with VN Video Editor, post it, and share to 3 class WhatsApp groups with a soft-launch caption.",
+    "Collect 10 pre-orders via DM + Razorpay link before buying bulk wax; use collected funds to purchase 50 jars of wax and 30 fragrance oil refills."
+   ]
+  },
+  "economics": {
+   "pricing": [
+    {
+     "name": "Single Candle (100ml Amber Glass Jar)",
+     "monthly_price": 399.0,
+     "billing": "one_time",
+     "features": [
+      "100ml soy wax candle with wooden wick",
+      "3 scent options: Vanilla, Lavender, Oud",
+      "30+ hour burn time",
+      "Buyer's name sticker label on request"
+     ]
+    },
+    {
+     "name": "Gift Box Bundle (2 Candles)",
+     "monthly_price": 749.0,
+     "billing": "one_time",
+     "features": [
+      "2 × 100ml candles in kraft gift box",
+      "Handwritten note card included",
+      "Custom name/message label",
+      "Birthday and festival gift positioning"
+     ]
+    }
+   ],
+   "avg_revenue_per_customer": 479.0,
+   "delivery_cost_per_customer": 33.0,
+   "burn_line_items": [
+    {
+     "item": "Instagram Business Account",
+     "monthly_cost": 0.0
+    },
+    {
+     "item": "WhatsApp Business App",
+     "monthly_cost": 0.0
+    },
+    {
+     "item": "Razorpay (2% + GST per transaction, no monthly fee)",
+     "monthly_cost": 0.0
+    },
+    {
+     "item": "Shiprocket Lite (free plan, pay per shipment)",
+     "monthly_cost": 0.0
+    },
+    {
+     "item": "Notion Free Plan",
+     "monthly_cost": 0.0
+    },
+    {
+     "item": "Canva Free Tier",
+     "monthly_cost": 0.0
+    },
+    {
+     "item": "Claude Free Tier",
+     "monthly_cost": 0.0
+    },
+    {
+     "item": "VN Video Editor (free)",
+     "monthly_cost": 0.0
+    },
+    {
+     "item": "Marketing budget (Instagram boosted posts and influencer barter gifting)",
+     "monthly_cost": 2000.0
+    }
+   ],
+   "monthly_burn": 2000.0,
+   "marketing_budget": 2000.0,
+   "starting_capital": 15000.0,
+   "external_funding": 0.0,
+   "runway_months": 7.5,
+   "break_even_customers": 5,
+   "revenue_targets": [
+    {
+     "day": 30,
+     "paying_customers": 5,
+     "mrr": 2395.0,
+     "notes": "First month includes test batches and soft launch; 5 paying customers via Instagram DMs and hostel WhatsApp groups at ₹399 single-candle price."
+    },
+    {
+     "day": 60,
+     "paying_customers": 12,
+     "mrr": 5748.0,
+     "notes": "Repeat orders from early buyers, 2-3 influencer tags, and presence at one campus fest or flea market."
+    },
+    {
+     "day": 90,
+     "paying_customers": 22,
+     "mrr": 10538.0,
+     "notes": "Steady Instagram DM flow, 3 repeat customers per month, and 1-2 corporate/bulk gifting inquiries fulfilled."
+    }
+   ],
+   "key_assumptions": [
+    "Average order value of ₹479 assumes roughly 60% single-candle buyers (₹399) and 40% gift-box buyers (₹749); actual mix may shift this by ±₹60.",
+    "COGS of ₹165 per candle assumes small-batch IndiaMART pricing: amber jar ₹80, wooden wick ₹15, soy wax ₹30, fragrance oil ₹25, label and packaging ₹15; buying 50+ units may reduce jar cost to ₹60-70, improving margin by ₹10-20/unit.",
+    "Delivery cost of ₹33 per customer assumes 50% campus pickup (₹0 shipping) and 50% shipped orders (₹45 Shiprocket + ₹10 bubble wrap/kraft box + ₹10 Razorpay fee at 2% + GST on ₹479); blended shipping cost is ₹32.5, rounded to ₹33.",
+    "Founder can fulfil 20-25 orders per month alongside classes within 15 hours/week; beyond that, a part-time helper at ₹30-40/hour may be needed."
+   ]
+  },
+  "growth": {
+   "channels": [
+    {
+     "name": "Instagram Reels + DM-to-Order",
+     "tactic": "Post 1 candle-pouring or aesthetic reel daily using VN Video Editor; reply to every comment within 2 hours; DM 10 accounts/day who commented on competitor candle reels or posted gift-finding stories; boost 2 best-performing reels per month at ₹1,000/boost using Instagram's native boost button targeting 18-28, India, interests: home decor, gifting.",
+     "monthly_spend": 2000.0,
+     "new_customers_per_month": 4,
+     "cac": 500.0
+    },
+    {
+     "name": "Campus WhatsApp & Fest Pop-ups",
+     "tactic": "Share product photo + price card in 5 class/hostel WhatsApp groups every Monday and Thursday; set up a 2-hour pop-up table at 1 campus fest or society event per month (₹0 stall cost if founder volunteers or barter with free candles for fest organizers); collect orders on the spot via Razorpay link.",
+     "monthly_spend": 0.0,
+     "new_customers_per_month": 3,
+     "cac": 0.0
+    }
+   ],
+   "first_10_customers": [
+    "Make 3 test candles (1 per scent), burn them for 3 evenings, then offer 1 free candle each to 3 hostel-room friends and ask them to show it to their roommates and tag you on Instagram if interested.",
+    "Post the first pouring reel on Instagram, then personally DM 20 followers (friends-of-friends, mutuals) with a 3-line message offering a ₹199 launch price for their first order—validates demand before bulk buying.",
+    "Walk to 2 nearby cafes or co-working spaces near campus; offer to leave a display card with a QR code linking to your Instagram; in exchange, buy them 1 candle at cost price (₹299).",
+    "Ask 3 female batchmates or seniors to be 'beta testers'—they get a candle free in exchange for posting an unboxing story and tagging your page; screenshot their story as social proof for your grid.",
+    "Create a WhatsApp broadcast list of everyone who reacted to your reel or saved your post; send a voice note (not text) introducing yourself as a hostel-based candle maker and offering a ₹50 off first order for the next 48 hours only.",
+    "Attend 1 campus club event or fest; carry 5 candles; sell at ₹249 (slight discount for face-to-face); collect UPI payment on the spot via Razorpay link or UPI ID; follow up with each buyer on WhatsApp 3 days later asking for a review photo."
+   ],
+   "cold_message": "Hey! I'm a hostel student who hand-pours small-batch soy wax candles (₹299 for 100ml, 30+ hours burn) right here on campus.\nI'd love to send you a free sample candle—no strings—just tell me what you think of the scent and I'll send a ₹50-off link for your first order.\nWant me to drop one in your next parcel? Just reply with your pin code.",
+   "objections": [
+    {
+     "objection": "Why should I buy from a hostel instead of a known brand?",
+     "response": "You're paying ₹299 instead of ₹500+ because I have no shop rent or middlemen—just wax, a jar, and effort. I'll send you a free sample so you can judge the scent yourself before spending a rupee; if you don't like it, you owe me nothing."
+    },
+    {
+     "objection": "Will it survive shipping without melting or breaking?",
+     "response": "I pack every candle in a kraft box with bubble wrap and a_fragile_this_side_up sticker; Shiprocket handles 200g parcels pan-India. If it arrives damaged, I ship a replacement free—just send me a photo within 24 hours of delivery."
+    }
+   ]
+  }
+ },
+ "critic": {
+  "verdict": "This is a coherent, constraint-compliant plan for a bootstrapped student selling handmade candles on Instagram. The sourcing steps, campus-first channels, and tool stack are well-matched to a physical product business with ₹15,000 starting capital. However, the economics section has a critical gap — COGS is detailed in assumptions but never appears as a line item, making the break-even claim of 5 customers misleading — and the growth plan's DM outreach volume is unrealistic for a student with 15 hours a week.",
+  "biggest_risk": "The founder underestimates how long candle-making actually takes per unit (wax melting, pouring, wick setting, curing, labeling, packaging) and discovers that fulfilling 20+ orders per month alongside classes is physically impossible from a hostel room, stalling growth at 5-8 orders and burning through savings without reaching meaningful revenue.",
+  "adherence_score": 0.82
+ },
+ "seconds": 90.8,
+ "calls": [
+  {
+   "role": "strategist",
+   "provider": "bharatcode",
+   "model": "qwen4-35b-a3b",
+   "in": 1235,
+   "out": 519,
+   "thinking": 0,
+   "cached": 0,
+   "total": 1754,
+   "seconds": 15.1
+  },
+  {
+   "role": "strategist",
+   "provider": "bharatcode",
+   "model": "qwen4-35b-a3b",
+   "in": 1862,
+   "out": 466,
+   "thinking": 0,
+   "cached": 0,
+   "total": 2328,
+   "seconds": 3.5
+  },
+  {
+   "role": "builder",
+   "provider": "bharatcode",
+   "model": "qwen4-35b-a3b",
+   "in": 2440,
+   "out": 1132,
+   "thinking": 0,
+   "cached": 0,
+   "total": 3572,
+   "seconds": 5.1
+  },
+  {
+   "role": "economics",
+   "provider": "bharatcode",
+   "model": "qwen4-35b-a3b",
+   "in": 2834,
+   "out": 911,
+   "thinking": 0,
+   "cached": 0,
+   "total": 3745,
+   "seconds": 4.3
+  },
+  {
+   "role": "growth",
+   "provider": "bharatcode",
+   "model": "qwen4-35b-a3b",
+   "in": 3199,
+   "out": 886,
+   "thinking": 0,
+   "cached": 0,
+   "total": 4085,
+   "seconds": 8.5
+  },
+  {
+   "role": "critic",
+   "provider": "bharatcode",
+   "model": "qwen4-35b-a3b",
+   "in": 3930,
+   "out": 845,
+   "thinking": 0,
+   "cached": 0,
+   "total": 4775,
+   "seconds": 14.9
+  },
+  {
+   "role": "economics",
+   "provider": "bharatcode",
+   "model": "qwen4-35b-a3b",
+   "in": 4604,
+   "out": 1109,
+   "thinking": 0,
+   "cached": 2176,
+   "total": 5713,
+   "seconds": 15.9
+  },
+  {
+   "role": "growth",
+   "provider": "bharatcode",
+   "model": "qwen4-35b-a3b",
+   "in": 4127,
+   "out": 807,
+   "thinking": 0,
+   "cached": 0,
+   "total": 4934,
+   "seconds": 5.0
+  },
+  {
+   "role": "critic",
+   "provider": "bharatcode",
+   "model": "qwen4-35b-a3b",
+   "in": 4000,
+   "out": 926,
+   "thinking": 0,
+   "cached": 0,
+   "total": 4926,
+   "seconds": 5.7
+  },
+  {
+   "role": "economics",
+   "provider": "bharatcode",
+   "model": "qwen4-35b-a3b",
+   "in": 4597,
+   "out": 787,
+   "thinking": 0,
+   "cached": 2176,
+   "total": 5384,
+   "seconds": 4.3
+  },
+  {
+   "role": "critic",
+   "provider": "bharatcode",
+   "model": "qwen4-35b-a3b",
+   "in": 4002,
+   "out": 845,
+   "thinking": 0,
+   "cached": 0,
+   "total": 4847,
+   "seconds": 8.6
+  }
+ ],
+ "tokens": {
+  "in": 36830,
+  "out": 9233,
+  "thinking": 0,
+  "total": 46063
+ }
+}

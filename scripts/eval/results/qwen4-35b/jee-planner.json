@@ -1,0 +1,493 @@
+{
+ "id": "jee-planner",
+ "kind": "software",
+ "idea": "An AI study planner app for JEE aspirants that adjusts the timetable after every mock test",
+ "model": "qwen4-35b-a3b",
+ "ok": true,
+ "scores": {
+  "revisions": 2,
+  "issues_raised": 13,
+  "math_warnings": 0,
+  "tools_costed": 12,
+  "tools_in_catalog": 12,
+  "paid_prices_right": 1,
+  "paid_prices": 1,
+  "hidden_costs": [],
+  "invented_stats": [],
+  "plan_chars": 14568
+ },
+ "slices": {
+  "strategist": {
+   "business_type": "software",
+   "problem": "After every mock test, JEE aspirants stare at a static timetable that still says 'Chapter 15: Rotational Motion' while their weak areas are Electrochemistry and Vectors; they feel it the moment they see the result chart and realise they wasted the next 7 days on topics they already knew.",
+   "target_customer": "Indian parents of Class 11 and 12 students preparing for JEE Main and Advanced, household income ₹40,000–₹1,50,000/month, who already pay ₹2,000–₹8,000/month for coaching or online test series and want visible proof their child is studying the right things.",
+   "mission": "Turn every mock-test result into tomorrow's study plan automatically, so JEE aspirants stop wasting days on chapters they already know.",
+   "competitors": [
+    {
+     "name": "Allen / FIITJEE / Resonance integrated study material and timetable",
+     "differentiator": "Coaching timetables are fixed for the entire batch and never change after a mock; we rebuild the plan per student per week from actual test data."
+    },
+    {
+     "name": "Generic planners and study-gram templates on Instagram and Pinterest",
+     "differentiator": "Templates are blank grids the student fills manually; our app reads the mock scorecard and assigns topics, hours and revision slots automatically."
+    },
+    {
+     "name": "Offline human tutors and doubt-solving apps (e.g., Doubtnut, Physics Wallah doubt features)",
+     "differentiator": "They solve individual doubts reactively; we plan proactively at the timetable level, telling the student what to study before the doubt even arises."
+    }
+   ],
+   "scope_cuts": [
+    "No video lectures or content library — we plan what to study, we do not teach it; building content is a separate business.",
+    "No live doubt-solving chat or tutor marketplace — requires staffing and shifts the model from software to service.",
+    "No NEET, Olympiad or board-exam support in MVP — every extra exam pattern doubles the topic-mapping work; JEE only first."
+   ]
+  },
+  "builder": {
+   "stack": [
+    {
+     "name": "Next.js",
+     "why": "App Router with server actions handles mock-scorecard parsing and timetable generation in one codebase; no separate backend needed."
+    },
+    {
+     "name": "Supabase",
+     "why": "Free tier gives Postgres, auth (phone OTP for Indian parents), and storage for mock-test CSV uploads — all in one service."
+    },
+    {
+     "name": "Netlify",
+     "why": "Free tier hosts the Next.js app with continuous deployment; no commercial-use restriction unlike Vercel Hobby."
+    },
+    {
+     "name": "Razorpay",
+     "why": "UPI payment links work on WhatsApp — parents tap a link and pay ₹199/month without creating an account."
+    },
+    {
+     "name": "Gemini API",
+     "why": "Free tier (15 RPM, 1M tokens/day) is enough for 50–100 students' weekly plan generation; Gemini 2.5 Flash-Lite at ₹0.10/1M input tokens covers overflow cheaply."
+    }
+   ],
+   "ai_tools": [
+    {
+     "name": "Claude",
+     "why": "Free tier writes the entire Next.js + Supabase codebase via Claude Code; no paid plan needed until the app ships."
+    },
+    {
+     "name": "ChatGPT",
+     "why": "Free tier generates the JEE topic-mapping database (chapters → subtopics → difficulty tags) that the planner matches against mock-test weak areas."
+    },
+    {
+     "name": "Canva",
+     "why": "Free tier designs the Instagram carousel posts and WhatsApp flyer that show the timetable-before-vs-after mock result."
+    }
+   ],
+   "mvp_features": [
+    "Auto-regenerate next 7-day study plan from mock-test marks: student selects chapters they got wrong (grouped by subject, pulled from a pre-built JEE chapter list) or types section-wise scores; app identifies weakest 3 chapters and rebuilds daily slots with hours, topics, and revision blocks.",
+    "Weekly parent summary via email with PDF attachment every Sunday: parent receives a one-page PDF showing what chapters the student studied this week and what is scheduled next; WhatsApp delivery is a v2 upgrade once WhatsApp Business API templates are approved.",
+    "Progress tracker across 5+ mock tests: line chart showing topic-wise accuracy improving (or stagnating) over time, visible to both student and parent."
+   ],
+   "tool_costs": [
+    {
+     "tool": "Next.js",
+     "plan": "Open source",
+     "monthly_cost": 0.0,
+     "verified": true,
+     "price_note": "Price checked 2026-11-02 on https://github.com/vercel/next.js"
+    },
+    {
+     "tool": "Supabase",
+     "plan": "Free",
+     "monthly_cost": 0.0,
+     "verified": true,
+     "price_note": "Price checked 2026-11-02 on https://supabase.com/pricing"
+    },
+    {
+     "tool": "Netlify",
+     "plan": "Free",
+     "monthly_cost": 0.0,
+     "verified": true,
+     "price_note": "Price checked 2026-11-02 on https://www.netlify.com/pricing/"
+    },
+    {
+     "tool": "Gemini API",
+     "plan": "Free tier (Gemini 2.5 Flash-Lite pay-per-token beyond free allowance)",
+     "monthly_cost": 0.0,
+     "verified": true,
+     "price_note": "$0.10 per 1M input tokens, $0.40 per 1M output. Price checked 2026-11-02 on https://ai.google.dev/gemini-api/docs/pricing"
+    },
+    {
+     "tool": "Razorpay",
+     "plan": "Standard (2% + GST per payment, no monthly fee)",
+     "monthly_cost": 0.0,
+     "verified": true,
+     "price_note": "2% + GST per payment, no setup fee or AMC. Price checked 2026-11-02 on https://razorpay.com/pricing/"
+    },
+    {
+     "tool": "Resend",
+     "plan": "Free (3,000 emails/month)",
+     "monthly_cost": 0.0,
+     "verified": true,
+     "price_note": "Price checked 2026-11-02 on https://resend.com/pricing"
+    },
+    {
+     "tool": "Domain",
+     "plan": ".in domain",
+     "monthly_cost": 75.0,
+     "verified": true,
+     "price_note": "Price checked 2026-11-02 on https://www.godaddy.com/en-in/tlds/in-domain"
+    },
+    {
+     "tool": "Claude",
+     "plan": "Free",
+     "monthly_cost": 0.0,
+     "verified": true,
+     "price_note": "Price checked 2026-11-02 on https://claude.com/pricing"
+    },
+    {
+     "tool": "ChatGPT",
+     "plan": "Free",
+     "monthly_cost": 0.0,
+     "verified": true,
+     "price_note": "Price checked 2026-11-02 on https://openai.com/chatgpt/pricing/"
+    },
+    {
+     "tool": "Canva",
+     "plan": "Free",
+     "monthly_cost": 0.0,
+     "verified": true,
+     "price_note": "Price checked 2026-11-02 on https://www.canva.com/en_in/pricing/"
+    },
+    {
+     "tool": "GitHub Copilot",
+     "plan": "Student (free with verified student email)",
+     "monthly_cost": 0.0,
+     "verified": true,
+     "price_note": "Price checked 2026-11-02 on https://github.com/features/copilot/plans"
+    },
+    {
+     "tool": "PostHog",
+     "plan": "Free tier",
+     "monthly_cost": 0.0,
+     "verified": true,
+     "price_note": "Price checked 2026-11-02 on https://posthog.com/pricing"
+    }
+   ],
+   "mvp_build_cost": 75.0,
+   "first_10_steps": [
+    "Register a .in domain (e.g., jeeplan.in) on Namecheap or GoDaddy — costs ₹75/month, amortised to ~₹900/year.",
+    "Build the chapter-to-mock-test mapping: use ChatGPT free tier to generate a CSV of 90+ JEE Main chapters grouped by subject (Physics, Chemistry, Maths) with difficulty tags; then ask 5 batchmates to open their last 2 coaching mock-test result sheets and tag which chapters each wrong question belonged to — merge their tags into a `question_to_chapter` lookup table in Supabase; if a coaching mock reports only section-wise scores (no question-level detail), the app falls back to a manual-chapter-selection screen where the student taps chapters they got wrong.",
+    "Run `npx create-next-app@latest jee-planner --typescript --tailwind --app --src-dir` to scaffold the Next.js project with TypeScript and Tailwind.",
+    "Create a Supabase project, enable Phone auth (OTP), and define tables: `students`, `mock_tests` (subject-wise scores and chapter-wise wrong-answer flags), `topics` (JEE chapter map), `question_to_chapter` (maps mock-test question numbers to chapters), `study_plans` (daily slots).",
+    "Use Claude Code to build the core flow: a form where student either (a) selects chapters they got wrong from a subject-grouped checklist or (b) enters section-wise scores; Gemini API call then maps the selected weak chapters to subtopics, cross-references the `question_to_chapter` table for section-score fallback, and generates a next 7-day plan with topic, hours, and revision blocks.",
+    "Seed the `topics` table with the 90+ JEE Main chapters from the CSV built in step 2, plus the `question_to_chapter` mapping validated by batchmates — insert both via Supabase dashboard CSV import.",
+    "Build the parent weekly-summary feature: a Supabase Edge Function that runs every Sunday 6 PM IST, generates a plan summary as a PDF (using react-pdf), and sends it via Resend free tier (transactional email with PDF attachment).",
+    "Set up Razorpay payment link for ₹199/month subscription; gate the app behind a `subscription_status` column — show paywall after first free mock-test plan.",
+    "Deploy to Netlify: connect the GitHub repo, set environment variables (SUPABASE_URL, GEMINI_API_KEY, RESEND_API_KEY), and enable automatic deploys on push to main.",
+    "Install PostHog free tier in the Next.js app to track: mock-test uploads, plan regenerations, and paywall views — so you know which feature drives conversion."
+   ]
+  },
+  "economics": {
+   "pricing": [
+    {
+     "name": "Free",
+     "monthly_price": 0.0,
+     "billing": "monthly",
+     "features": [
+      "1 mock-test upload and auto-generated 7-day study plan",
+      "No parent weekly summary",
+      "No progress tracker across multiple mock tests"
+     ]
+    },
+    {
+     "name": "Student Pro",
+     "monthly_price": 199.0,
+     "billing": "monthly",
+     "features": [
+      "Unlimited mock-test uploads with auto-regenerated 7-day plans",
+      "Weekly parent summary via email every Sunday",
+      "Progress tracker across 5+ mock tests with topic-wise accuracy chart"
+     ]
+    },
+    {
+     "name": "Family Plan",
+     "monthly_price": 299.0,
+     "billing": "monthly",
+     "features": [
+      "Everything in Student Pro for up to 2 students",
+      "Separate dashboards for each student",
+      "Combined parent summary view"
+     ]
+    }
+   ],
+   "avg_revenue_per_customer": 199.0,
+   "delivery_cost_per_customer": 15.0,
+   "burn_line_items": [
+    {
+     "item": "Next.js",
+     "monthly_cost": 0.0
+    },
+    {
+     "item": "Supabase",
+     "monthly_cost": 0.0
+    },
+    {
+     "item": "Netlify",
+     "monthly_cost": 0.0
+    },
+    {
+     "item": "Gemini API",
+     "monthly_cost": 0.0
+    },
+    {
+     "item": "Razorpay",
+     "monthly_cost": 0.0
+    },
+    {
+     "item": "Resend",
+     "monthly_cost": 0.0
+    },
+    {
+     "item": "Domain (.in)",
+     "monthly_cost": 75.0
+    },
+    {
+     "item": "Claude",
+     "monthly_cost": 0.0
+    },
+    {
+     "item": "ChatGPT",
+     "monthly_cost": 0.0
+    },
+    {
+     "item": "Canva",
+     "monthly_cost": 0.0
+    },
+    {
+     "item": "GitHub Copilot",
+     "monthly_cost": 0.0
+    },
+    {
+     "item": "PostHog",
+     "monthly_cost": 0.0
+    },
+    {
+     "item": "Marketing budget",
+     "monthly_cost": 500.0
+    }
+   ],
+   "monthly_burn": 575.0,
+   "marketing_budget": 500.0,
+   "starting_capital": 10000.0,
+   "external_funding": 0.0,
+   "runway_months": 17.4,
+   "break_even_customers": 4,
+   "revenue_targets": [
+    {
+     "day": 30,
+     "paying_customers": 5,
+     "mrr": 995.0,
+     "notes": "5 paying customers from batchmates, hostel WhatsApp groups, and 2-3 parent referrals; all on Student Pro at ₹199/month."
+    },
+    {
+     "day": 60,
+     "paying_customers": 15,
+     "mrr": 2985.0,
+     "notes": "15 paying customers via Instagram carousels showing before/after timetables, senior referrals, and 1-2 coaching-centre tie-ups; mix of Student Pro and Family Plan."
+    },
+    {
+     "day": 90,
+     "paying_customers": 30,
+     "mrr": 5970.0,
+     "notes": "30 paying customers through word-of-mouth from early users' parent groups, JEE Telegram/Discord communities, and repeat subscriptions after 2+ billing months."
+    }
+   ],
+   "key_assumptions": [
+    "Parents of Class 11/12 JEE aspirants will pay ₹199/month for a tool that shows them exactly what their child is studying each week, comparable to the ₹2,000–₹8,000/month they already pay for coaching.",
+    "Gemini API free tier (15 RPM, 1M tokens/day) covers plan generation for up to 50 paying students; beyond that, Gemini 2.5 Flash-Lite at ₹0.10/1M input tokens adds negligible cost.",
+    "At least 60% of free-tier users convert to paid after their first mock-test plan, driven by the paywall on parent summary and multi-mock progress tracking.",
+    "Monthly churn stays below 15% because the product ties into the recurring cycle of mock tests (every 2–4 weeks) and parents see ongoing value in weekly summaries."
+   ]
+  },
+  "growth": {
+   "channels": [
+    {
+     "name": "Hostel & Class WhatsApp Groups",
+     "tactic": "Post a before/after timetable screenshot in 3 class/hostel WhatsApp groups and 2 JEE-coaching parent groups every day; reply to every 'kaise kaam karta hai?' with a free sample plan generated on the spot.",
+     "monthly_spend": 0.0,
+     "new_customers_per_month": 3,
+     "cac": 0.0
+    },
+    {
+     "name": "Instagram Reels + Parent Referral",
+     "tactic": "Publish 4 Reels/week on @jeeplan.in showing a real mock scorecard turning into a rebuilt 7-day timetable; each paying parent who refers 2 friends gets their next month free (₹199 revenue foregone, not cash spend).",
+     "monthly_spend": 500.0,
+     "new_customers_per_month": 2,
+     "cac": 250.0
+    }
+   ],
+   "first_10_customers": [
+    "Day 1-2: Ask 5 batchmates who are writing JEE to share their last mock-test scorecard screenshot on WhatsApp; generate a free 7-day plan for each in under 10 minutes and screenshot the result.",
+    "Day 3: Send each batchmate a 60-second WhatsApp voice note walking through their generated plan line by line, asking 'kya yeh topics tumhare weak areas se match karte hain?' — fix the topic mapping if not.",
+    "Day 4-5: Ask each of the 5 batchmates to forward the plan screenshot to their own parent's WhatsApp group with one line: 'maine yeh app banaya hai, free mein test karo.' Track which parents reply.",
+    "Day 6-7: Call every parent who replied (phone number collected via OTP signup). Show them the parent weekly-summary email on screen. Offer ₹199/month for the full version — first month ₹99 for the first 5 parents who sign up this week.",
+    "Day 8-14: Visit 2 local coaching centres near campus during non-exam hours. Ask the front desk to display the A5 flyer (printed for ₹150 from the ₹500 marketing budget) at the notice board; offer the centre head one free Family Plan account.",
+    "Day 15-21: Onboard 3 more parents from the coaching-centre flyer QR code and 2 from JEE Telegram groups where you posted the before/after timetable in the 'Doubts' channel."
+   ],
+   "cold_message": "Namaste! Aapka beta JEE ki tayari kar raha hai — kya uska study timetable har mock test ke baad update hota hai?\nMaine ek app banaya hai jo mock test ke marks se automatically agle 7 din ka plan banata hai — weakest chapters pehle aate hain.\nHar Sunday aapko ek summary aayegi ki beta ne kya padha aur kya padhne wala hai. Free mein try karo — ek mock test daalo, plan dekho.",
+   "objections": [
+    {
+     "objection": "Coaching institute ka timetable already enough hai, beta usi ko follow karta hai.",
+     "response": "Coaching ka timetable poori batch ke liye hota hai — aapke beta ka weak area Electrochemistry ho sakta hai aur woh class ke saath Rotational Motion revise kar raha hoga. Yeh app sirf uske liye plan banata hai, coaching ka replace nahi karta."
+    },
+    {
+     "objection": "₹199/month mein kya guarantee hai ki yeh actually kaam karega?",
+     "response": "Pehla mock test free hai — apne beta ka scorecard daalo, 7 din ka plan dekho. Agar topics match nahi karte toh batao, main fix karunga. Paisa tabhi lagega jab plan useful lagega."
+    }
+   ]
+  }
+ },
+ "critic": {
+  "verdict": "This is a coherent, well-scoped plan that stays true to the core idea and respects most hard rules, but it has two material weaknesses: the delivery cost per customer is a placeholder with no backing logic, and the growth plan's customer acquisition numbers are optimistic for a solo student founder with no track record selling to skeptical parents. The builder section is the strongest — concrete, actionable, and within budget. The economics and growth sections need tightening to avoid the founder burning weeks chasing unrealistic targets.",
+  "biggest_risk": "Parents won't pay ₹199/month for a planning tool when their child's coaching institute already provides study material and mock tests — the founder will struggle to articulate why a separate app subscription is needed on top of ₹2,000–₹8,000/month coaching fees, and will likely stall at 2-3 paying customers by day 60 despite aggressive WhatsApp outreach.",
+  "adherence_score": 0.82
+ },
+ "seconds": 74.1,
+ "calls": [
+  {
+   "role": "strategist",
+   "provider": "bharatcode",
+   "model": "qwen4-35b-a3b",
+   "in": 1240,
+   "out": 496,
+   "thinking": 0,
+   "cached": 0,
+   "total": 1736,
+   "seconds": 3.6
+  },
+  {
+   "role": "builder",
+   "provider": "bharatcode",
+   "model": "qwen4-35b-a3b",
+   "in": 3145,
+   "out": 1415,
+   "thinking": 0,
+   "cached": 0,
+   "total": 4560,
+   "seconds": 8.7
+  },
+  {
+   "role": "economics",
+   "provider": "bharatcode",
+   "model": "qwen4-35b-a3b",
+   "in": 3109,
+   "out": 1122,
+   "thinking": 0,
+   "cached": 0,
+   "total": 4231,
+   "seconds": 4.5
+  },
+  {
+   "role": "growth",
+   "provider": "bharatcode",
+   "model": "qwen4-35b-a3b",
+   "in": 3529,
+   "out": 928,
+   "thinking": 0,
+   "cached": 2176,
+   "total": 4457,
+   "seconds": 6.2
+  },
+  {
+   "role": "critic",
+   "provider": "bharatcode",
+   "model": "qwen4-35b-a3b",
+   "in": 4271,
+   "out": 822,
+   "thinking": 0,
+   "cached": 0,
+   "total": 5093,
+   "seconds": 5.5
+  },
+  {
+   "role": "builder",
+   "provider": "bharatcode",
+   "model": "qwen4-35b-a3b",
+   "in": 6002,
+   "out": 1139,
+   "thinking": 0,
+   "cached": 2176,
+   "total": 7141,
+   "seconds": 4.4
+  },
+  {
+   "role": "economics",
+   "provider": "bharatcode",
+   "model": "qwen4-35b-a3b",
+   "in": 4761,
+   "out": 769,
+   "thinking": 0,
+   "cached": 0,
+   "total": 5530,
+   "seconds": 3.6
+  },
+  {
+   "role": "growth",
+   "provider": "bharatcode",
+   "model": "qwen4-35b-a3b",
+   "in": 4440,
+   "out": 904,
+   "thinking": 0,
+   "cached": 0,
+   "total": 5344,
+   "seconds": 5.3
+  },
+  {
+   "role": "critic",
+   "provider": "bharatcode",
+   "model": "qwen4-35b-a3b",
+   "in": 4279,
+   "out": 764,
+   "thinking": 0,
+   "cached": 0,
+   "total": 5043,
+   "seconds": 4.5
+  },
+  {
+   "role": "builder",
+   "provider": "bharatcode",
+   "model": "qwen4-35b-a3b",
+   "in": 6024,
+   "out": 1363,
+   "thinking": 0,
+   "cached": 0,
+   "total": 7387,
+   "seconds": 9.7
+  },
+  {
+   "role": "economics",
+   "provider": "bharatcode",
+   "model": "qwen4-35b-a3b",
+   "in": 4926,
+   "out": 769,
+   "thinking": 0,
+   "cached": 0,
+   "total": 5695,
+   "seconds": 3.9
+  },
+  {
+   "role": "critic",
+   "provider": "bharatcode",
+   "model": "qwen4-35b-a3b",
+   "in": 4447,
+   "out": 867,
+   "thinking": 0,
+   "cached": 0,
+   "total": 5314,
+   "seconds": 14.1
+  }
+ ],
+ "tokens": {
+  "in": 50173,
+  "out": 11358,
+  "thinking": 0,
+  "total": 61531
+ }
+}

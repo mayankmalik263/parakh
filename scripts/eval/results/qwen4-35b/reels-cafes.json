@@ -1,0 +1,471 @@
+{
+ "id": "reels-cafes",
+ "kind": "service",
+ "idea": "Instagram reels editing for cafes near campus in Dehradun",
+ "model": "qwen4-35b-a3b",
+ "ok": true,
+ "scores": {
+  "revisions": 2,
+  "issues_raised": 13,
+  "math_warnings": 0,
+  "tools_costed": 11,
+  "tools_in_catalog": 11,
+  "paid_prices_right": 1,
+  "paid_prices": 1,
+  "hidden_costs": [],
+  "invented_stats": [],
+  "plan_chars": 14090
+ },
+ "slices": {
+  "strategist": {
+   "business_type": "service",
+   "problem": "Cafe owners near campus know Reels drive footfall but have no time or editing skill — they feel it every time they scroll and see a competitor's polished Reel while their own page sits stale for weeks.",
+   "target_customer": "Independent cafe owners within 3 km of a Dehradun campus, spending ₹30,000–₹1,00,000/month on rent and staff, who already post on Instagram but inconsistently and know it underperforms.",
+   "mission": "Give every campus-adjacent cafe in Dehradun a weekly stream of scroll-stopping Reels — shot, edited, and ready to post — so they stop losing student footfall to competitors with better content.",
+   "competitors": [
+    {
+     "name": "Local Dehradun freelance videographers and editors",
+     "differentiator": "They show up once, deliver raw footage, and leave; we deliver a finished, posted-ready Reel every week with zero effort from the owner."
+    },
+    {
+     "name": "City-level social media agencies (e.g., Delhi/Noida boutique agencies serving North India remotely)",
+     "differentiator": "They treat every client the same and charge retainers that price out a single cafe; we are hyper-local, campus-aware, and built for one cafe's voice."
+    },
+    {
+     "name": "Cafe owner or staff editing Reels themselves using CapCut or InShot",
+     "differentiator": "Self-editing eats 3–4 hours per Reel with inconsistent quality; we hand over a polished Reel in 48 hours so the owner runs the cafe, not the timeline."
+    }
+   ],
+   "scope_cuts": [
+    "No paid advertising management (Meta Ads, Google Ads) — cafe owners will ask, but ad spend requires budget risk and platform expertise a student founder cannot guarantee; stick to organic Reels only.",
+    "No website, menu design, or Google Business profile optimization — tempting upsells that pull focus from the core Reel pipeline and double delivery time per client.",
+    "No full-day event coverage or long-form video — limits scope to short-form Reels that can be batch-shot in one visit and edited in under a day, keeping the founder's 15-hour week sustainable."
+   ]
+  },
+  "builder": {
+   "stack": [
+    {
+     "name": "DaVinci Resolve",
+     "why": "Free professional editor for desktop cuts; handles multi-track audio, color and text for polished Reels without any subscription."
+    },
+    {
+     "name": "Canva",
+     "why": "Free tier covers cafe logos, text overlays, thumbnail frames and Reel cover images; Pro only when a paying client needs brand-kit lock."
+    },
+    {
+     "name": "WhatsApp Business",
+     "why": "Cafe owners in India live on WhatsApp; send raw footage requests, deliver finished Reels, and get approval in one thread."
+    },
+    {
+     "name": "Google Workspace",
+     "why": "Free Gmail on custom domain builds trust; Google Drive for footage handoff, Google Sheets for client tracker and delivery calendar."
+    },
+    {
+     "name": "Carrd",
+     "why": "Free one-page portfolio site showing 3 sample Reels, pricing and a WhatsApp CTA; upgrade to Pro Lite (₹71/mo) only after first paying client."
+    },
+    {
+     "name": "Razorpay",
+     "why": "Generate UPI payment links for monthly retainers; cafe owners pay via UPI, no app or account needed on their end."
+    }
+   ],
+   "ai_tools": [
+    {
+     "name": "Claude",
+     "why": "Free tier writes Reel hooks, caption copy, content calendars and pitch DMs; Claude Code with FFmpeg and Whisper can batch-cut and auto-caption clips."
+    },
+    {
+     "name": "Whisper",
+     "why": "Free local speech-to-text generates accurate Hindi/English captions for Reels without manual typing; runs on any laptop."
+    },
+    {
+     "name": "FFmpeg",
+     "why": "Free command-line tool that Claude Code drives to trim, resize to 9:16, add burned-in captions and export Reel-ready MP4s in batch."
+    },
+    {
+     "name": "ChatGPT",
+     "why": "Free tier drafts cafe-specific content calendars and generates Instagram hashtag research per cafe niche."
+    }
+   ],
+   "mvp_features": [
+    "Starter Reel Pack: 4 Reels per month (1 per week), each 15-30 seconds, shot on founder's phone during one 90-minute cafe visit, edited with captions and trending audio, delivered via WhatsApp within 48 hours of shoot.",
+    "Growth Reel Pack: 8 Reels per month (2 per week), includes one promotional Reel tied to a cafe offer or event, plus a monthly content calendar with hook lines and hashtags pre-written by Claude.",
+    "One-time Shoot & Batch: 6 Reels shot in a single 3-hour session, edited and delivered over 2 weeks — designed as a discounted pilot offer to land the first 3 cafe clients."
+   ],
+   "tool_costs": [
+    {
+     "tool": "DaVinci Resolve",
+     "plan": "Free",
+     "monthly_cost": 0.0,
+     "verified": true,
+     "price_note": "Price checked 2026-11-02 on https://www.blackmagicdesign.com/products/davinciresolve"
+    },
+    {
+     "tool": "Canva",
+     "plan": "Free",
+     "monthly_cost": 0.0,
+     "verified": true,
+     "price_note": "Price checked 2026-11-02 on https://www.canva.com/en_in/pricing/"
+    },
+    {
+     "tool": "WhatsApp Business",
+     "plan": "App Free",
+     "monthly_cost": 0.0,
+     "verified": true,
+     "price_note": "Price checked 2026-11-02 on https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing"
+    },
+    {
+     "tool": "Google Workspace",
+     "plan": "Free",
+     "monthly_cost": 0.0,
+     "verified": true,
+     "price_note": "Price checked 2026-11-02 on https://workspace.google.com/intl/en_in/"
+    },
+    {
+     "tool": "Carrd",
+     "plan": "Free",
+     "monthly_cost": 0.0,
+     "verified": true,
+     "price_note": "Price checked 2026-11-02 on https://carrd.com/pro"
+    },
+    {
+     "tool": "Razorpay",
+     "plan": "Standard (2% + GST per payment)",
+     "monthly_cost": 0.0,
+     "verified": true,
+     "price_note": "2% + GST per payment, no setup fee or AMC. Price checked 2026-11-02 on https://razorpay.com/pricing/"
+    },
+    {
+     "tool": "Claude",
+     "plan": "Free",
+     "monthly_cost": 0.0,
+     "verified": true,
+     "price_note": "Price checked 2026-11-02 on https://claude.com/pricing"
+    },
+    {
+     "tool": "Whisper",
+     "plan": "Open source free",
+     "monthly_cost": 0.0,
+     "verified": true,
+     "price_note": "Price checked 2026-11-02 on https://github.com/openai/whisper"
+    },
+    {
+     "tool": "FFmpeg",
+     "plan": "Open source free",
+     "monthly_cost": 0.0,
+     "verified": true,
+     "price_note": "Price checked 2026-11-02 on https://ffmpeg.org/legal.html"
+    },
+    {
+     "tool": "ChatGPT",
+     "plan": "Free",
+     "monthly_cost": 0.0,
+     "verified": true,
+     "price_note": "Price checked 2026-11-02 on https://openai.com/chatgpt/pricing/"
+    },
+    {
+     "tool": "Domain (.in)",
+     "plan": "in domain",
+     "monthly_cost": 75.0,
+     "verified": true,
+     "price_note": "Price checked 2026-11-02 on https://www.godaddy.com/en-in/tlds/in-domain"
+    }
+   ],
+   "mvp_build_cost": 2500.0,
+   "first_10_steps": [
+    "Walk to 5 cafes within 3 km of campus this week, ask each owner for 15 minutes, and offer 2 free Reels in exchange for a testimonial and a before/after Instagram screenshot.",
+    "Shoot and edit 2 sample Reels for each pilot cafe using your phone and DaVinci Resolve, targeting food close-ups, ambience shots and a student-POV hook; deliver within 5 days.",
+    "Set up a free Carrd page with the 3 pilot Reels embedded, a one-line pitch, your WhatsApp Business link, and a 'Book a Shoot' button linking to a Razorpay payment link for the pilot price.",
+    "Install Claude Code with FFmpeg and Whisper on your laptop, run a test batch of 3 Reels from raw phone footage, and time the end-to-end workflow to confirm you can deliver in under 4 hours per Reel.",
+    "Create a Google Sheet tracker with columns for cafe name, contact, package type, shoot date, delivery date, payment status, and renewal date — share it with a batchmate if you want a part-time ops helper.",
+    "Draft a 1-page proposal in Canva listing the 3 packages, deliverables per package, turnaround time, and a simple agreement clause (client provides access to cafe and raw footage approval, you deliver edited Reels on schedule).",
+    "Set up a Razorpay account, generate a payment link for your pilot package price, and test a ₹1 UPI payment to confirm the flow works end-to-end.",
+    "Post the 3 pilot Reels on your own Instagram business account with a 'Reels for cafes near campus — DM to book' caption, and share the Reels in 3 class WhatsApp groups and 1 college club group.",
+    "Register a .in domain (e.g., yourname-reels.in) pointing to the Carrd page, and set up a free Gmail on that domain via Google Workspace to look professional in cold WhatsApp pitches.",
+    "After landing 2 paying cafes, buy Canva Pro (₹333/mo) for brand-kit templates and upgrade Carrd to Pro Lite (₹71/mo) for a custom domain — only after revenue covers the ₹404/mo addition."
+   ]
+  },
+  "economics": {
+   "pricing": [
+    {
+     "name": "Pilot Reel Pack",
+     "monthly_price": 3000.0,
+     "billing": "one_time",
+     "features": [
+      "6 Reels shot in one 3-hour cafe visit, edited with captions and trending audio",
+      "Delivered over 2 weeks via WhatsApp",
+      "One round of revisions per Reel"
+     ]
+    },
+    {
+     "name": "Starter Reel Pack",
+     "monthly_price": 4000.0,
+     "billing": "monthly",
+     "features": [
+      "4 Reels per month (1 per week), each 15-30 seconds",
+      "One 90-minute shoot visit per month",
+      "Captions, trending audio, and post-ready export",
+      "Delivered within 48 hours of shoot via WhatsApp"
+     ]
+    },
+    {
+     "name": "Growth Reel Pack",
+     "monthly_price": 7000.0,
+     "billing": "monthly",
+     "features": [
+      "8 Reels per month (2 per week), including one promo Reel tied to a cafe offer",
+      "Monthly content calendar with hook lines and hashtags",
+      "One 90-minute shoot visit per month",
+      "Captions, trending audio, and post-ready export",
+      "Delivered within 48 hours of shoot via WhatsApp"
+     ]
+    }
+   ],
+   "avg_revenue_per_customer": 5000.0,
+   "delivery_cost_per_customer": 150.0,
+   "burn_line_items": [
+    {
+     "item": "DaVinci Resolve",
+     "monthly_cost": 0.0
+    },
+    {
+     "item": "Canva Free",
+     "monthly_cost": 0.0
+    },
+    {
+     "item": "WhatsApp Business",
+     "monthly_cost": 0.0
+    },
+    {
+     "item": "Google Workspace Free",
+     "monthly_cost": 0.0
+    },
+    {
+     "item": "Carrd Free",
+     "monthly_cost": 0.0
+    },
+    {
+     "item": "Razorpay",
+     "monthly_cost": 0.0
+    },
+    {
+     "item": "Claude Free",
+     "monthly_cost": 0.0
+    },
+    {
+     "item": "Whisper Free",
+     "monthly_cost": 0.0
+    },
+    {
+     "item": "FFmpeg Free",
+     "monthly_cost": 0.0
+    },
+    {
+     "item": "ChatGPT Free",
+     "monthly_cost": 0.0
+    },
+    {
+     "item": "Domain (.in)",
+     "monthly_cost": 75.0
+    },
+    {
+     "item": "Marketing budget",
+     "monthly_cost": 500.0
+    }
+   ],
+   "monthly_burn": 575.0,
+   "marketing_budget": 500.0,
+   "starting_capital": 15000.0,
+   "external_funding": 0.0,
+   "runway_months": 26.1,
+   "break_even_customers": 1,
+   "revenue_targets": [
+    {
+     "day": 30,
+     "paying_customers": 2,
+     "mrr": 10000.0,
+     "notes": "1 Starter + 1 Growth; 22 founder hours/month fits within 60 hours available"
+    },
+    {
+     "day": 60,
+     "paying_customers": 3,
+     "mrr": 15000.0,
+     "notes": "2 Starter + 1 Growth; 30 founder hours/month fits within 60 hours available"
+    },
+    {
+     "day": 90,
+     "paying_customers": 4,
+     "mrr": 20000.0,
+     "notes": "2 Starter + 2 Growth; 38 founder hours/month fits within 60 hours available"
+    }
+   ],
+   "key_assumptions": [
+    "Week 1 is reserved for 1 free Reel at 1 cafe (~6 hours: 3h shoot + 3h editing), leaving 54 hours for sales and paid delivery in the first month; free pilot is capped at 1 cafe and 1 Reel to protect capacity.",
+    "Founder capacity is the binding constraint: 15 hours/week = 60 hours/month; Starter client costs 10 hours/month (1.5h shoot + 8h editing + 0.5h delivery), Growth client costs 14 hours/month (1.5h shoot + 12h editing + 0.5h delivery); maximum 4 active clients at 2 Starter + 2 Growth = 38 hours, leaving 22 hours for sales and admin.",
+    "Delivery cost per customer of ₹150 covers transport to cafe (₹100, 2 auto rides) and phone data for footage upload (₹50); founder labor is the founder's own time, not a cash outflow.",
+    "Cafe owners near campus will pay ₹4,000-₹7,000/month for consistent Reels because they already spend on other marketing and see competitor Reels driving footfall."
+   ]
+  },
+  "growth": {
+   "channels": [
+    {
+     "name": "Walk-in cafe visits within 3 km of campus",
+     "tactic": "Walk to 2 cafes per day (Mon-Sat), ask for the owner by name, show 1 sample Reel on your phone, leave a printed 1-page rate card; ₹500/month covers printing 100 flyers and rate cards at a campus print shop.",
+     "monthly_spend": 500.0,
+     "new_customers_per_month": 1,
+     "cac": 500.0
+    },
+    {
+     "name": "WhatsApp cold outreach via campus networks",
+     "tactic": "Send 10 WhatsApp messages per day to cafe owners (found via Google Maps and Instagram location tags) and share your portfolio Reel in 3 class WhatsApp groups and 1 college club group every week.",
+     "monthly_spend": 0.0,
+     "new_customers_per_month": 1,
+     "cac": 0.0
+    }
+   ],
+   "first_10_customers": [
+    "Map every cafe within 3 km of campus on Google Maps; note Instagram handle, follower count, and last post date for each of the 15-20 cafes you find.",
+    "Shoot 2 free sample Reels at 2 cafes this week in exchange for a written testimonial and a before/after Instagram screenshot you can show future prospects.",
+    "Walk into 5 cafes on your first visit day carrying your phone with the sample Reels loaded; ask for the owner directly, show the Reels, and offer the Pilot Reel Pack (6 Reels, one-time) as a low-risk first step.",
+    "Send a WhatsApp message to the remaining 10-15 cafe owners with your sample Reel link, a 1-line pitch, and a link to your Carrd portfolio page.",
+    "Post your 3 best pilot Reels on your own Instagram Reels account with the caption 'Reels for cafes near campus — DM to book a free sample shoot' and reshare in 3 class WhatsApp groups.",
+    "Follow up every cafe owner who did not respond within 48 hours with a single message: 'Hey, just checking if you saw my Reels — happy to shoot 1 free Reel for your cafe this week so you can judge the quality yourself.'"
+   ],
+   "cold_message": "Namaste! I edit Instagram Reels for cafes near [Campus Name] — I shot 2 free Reels for [Cafe Name] last week and they're ready for you to see. Can I send you the Reels on WhatsApp right now so you can judge the quality yourself? No charge, no commitment.",
+   "objections": [
+    {
+     "objection": "We already post on Instagram ourselves / my staff can do it.",
+     "response": "Totally makes sense — most owners I talk to say the same. The difference is time: editing one Reel takes 3-4 hours. I shoot and edit everything in one 90-minute visit so you never touch a timeline. Let me shoot 1 free Reel so you can see the quality before deciding anything."
+    },
+    {
+     "objection": "We can't afford ₹4,000-₹7,000 per month right now.",
+     "response": "I understand — that's why I have a Pilot Reel Pack: 6 Reels for ₹3,000 one-time, no monthly commitment. You get a full batch of content in 2 weeks and can see if it brings customers before signing up for anything recurring. Want to start with that?"
+    }
+   ]
+  }
+ },
+ "critic": {
+  "verdict": "This is a coherent, constraint-respecting plan for a student founder offering a hyper-local Reels editing service to campus-adjacent cafes. The stack is almost entirely free, the pricing is realistic for small Indian businesses, and the campus-first go-to-market is sensible. The main weakness is that the plan underestimates the sales friction of convincing cafe owners — many of whom are not on Instagram actively or are skeptical of student freelancers — and the revenue targets assume a conversion rate that is optimistic for a founder with zero track record.",
+  "biggest_risk": "Cafe owners near a Dehradun campus may not see enough immediate value in Instagram Reels to justify ₹3,000–₹7,000/month, especially if their current Instagram presence is minimal or they have been burned by cheap freelancers before; the plan's free-sample strategy mitigates this but does not eliminate the risk of a slow sales cycle that pushes the first paying customer well past week 6.",
+  "adherence_score": 0.88
+ },
+ "seconds": 82.8,
+ "calls": [
+  {
+   "role": "strategist",
+   "provider": "bharatcode",
+   "model": "qwen4-35b-a3b",
+   "in": 1243,
+   "out": 520,
+   "thinking": 0,
+   "cached": 0,
+   "total": 1763,
+   "seconds": 3.6
+  },
+  {
+   "role": "builder",
+   "provider": "bharatcode",
+   "model": "qwen4-35b-a3b",
+   "in": 2748,
+   "out": 1550,
+   "thinking": 0,
+   "cached": 0,
+   "total": 4298,
+   "seconds": 16.5
+  },
+  {
+   "role": "economics",
+   "provider": "bharatcode",
+   "model": "qwen4-35b-a3b",
+   "in": 3255,
+   "out": 1114,
+   "thinking": 0,
+   "cached": 0,
+   "total": 4369,
+   "seconds": 15.9
+  },
+  {
+   "role": "growth",
+   "provider": "bharatcode",
+   "model": "qwen4-35b-a3b",
+   "in": 3666,
+   "out": 772,
+   "thinking": 0,
+   "cached": 2176,
+   "total": 4438,
+   "seconds": 4.3
+  },
+  {
+   "role": "critic",
+   "provider": "bharatcode",
+   "model": "qwen4-35b-a3b",
+   "in": 4309,
+   "out": 837,
+   "thinking": 0,
+   "cached": 0,
+   "total": 5146,
+   "seconds": 12.3
+  },
+  {
+   "role": "economics",
+   "provider": "bharatcode",
+   "model": "qwen4-35b-a3b",
+   "in": 4924,
+   "out": 1126,
+   "thinking": 0,
+   "cached": 2176,
+   "total": 6050,
+   "seconds": 4.1
+  },
+  {
+   "role": "growth",
+   "provider": "bharatcode",
+   "model": "qwen4-35b-a3b",
+   "in": 4531,
+   "out": 817,
+   "thinking": 0,
+   "cached": 2176,
+   "total": 5348,
+   "seconds": 3.2
+  },
+  {
+   "role": "critic",
+   "provider": "bharatcode",
+   "model": "qwen4-35b-a3b",
+   "in": 4373,
+   "out": 881,
+   "thinking": 0,
+   "cached": 2176,
+   "total": 5254,
+   "seconds": 14.5
+  },
+  {
+   "role": "economics",
+   "provider": "bharatcode",
+   "model": "qwen4-35b-a3b",
+   "in": 5012,
+   "out": 834,
+   "thinking": 0,
+   "cached": 2176,
+   "total": 5846,
+   "seconds": 3.7
+  },
+  {
+   "role": "critic",
+   "provider": "bharatcode",
+   "model": "qwen4-35b-a3b",
+   "in": 4410,
+   "out": 862,
+   "thinking": 0,
+   "cached": 0,
+   "total": 5272,
+   "seconds": 4.5
+  }
+ ],
+ "tokens": {
+  "in": 38471,
+  "out": 9313,
+  "thinking": 0,
+  "total": 47784
+ }
+}

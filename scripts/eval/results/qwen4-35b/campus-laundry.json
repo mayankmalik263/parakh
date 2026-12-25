@@ -1,0 +1,451 @@
+{
+ "id": "campus-laundry",
+ "kind": "service",
+ "idea": "Laundry pickup and drop for students in my university hostels",
+ "model": "qwen4-35b-a3b",
+ "ok": true,
+ "scores": {
+  "revisions": 2,
+  "issues_raised": 11,
+  "math_warnings": 0,
+  "tools_costed": 9,
+  "tools_in_catalog": 9,
+  "paid_prices_right": 1,
+  "paid_prices": 1,
+  "hidden_costs": [],
+  "invented_stats": [],
+  "plan_chars": 11879
+ },
+ "slices": {
+  "strategist": {
+   "business_type": "service",
+   "problem": "Hostel students running out of clean clothes 2-3 days before a fest, interview, or submission deadline because laundry day means walking to an off-campus dhobi or waiting in a campus machine queue that is always full on weekends.",
+   "target_customer": "Hostel students (ages 18-24) living in campus hostels or PGs near university blocks who already spend ₹200-600/month on ad-hoc laundry and would pay a predictable amount to never carry a bag to a dhobi or queue for a machine again.",
+   "mission": "Pick up, wash, and deliver a student's laundry to their hostel room within 48 hours so they never spend a free evening on laundry again.",
+   "competitors": [
+    {
+     "name": "Off-campus dhobi / local laundry shops near campus",
+     "differentiator": "We pick up from and deliver to the hostel door; students walk 10-15 minutes to their shop and have fixed drop-off/pickup timings."
+    },
+    {
+     "name": "Campus or PG washing machines (shared or self-service)",
+     "differentiator": "We handle sorting, washing, drying, and folding; students using machines still spend 1-2 hours per load supervising and carrying clothes."
+    },
+    {
+     "name": "Urban Company (home laundry in metro cities)",
+     "differentiator": "We operate inside one campus with hostel-door delivery and student pricing; Urban Company does not cover most university hostels and charges metro-city rates."
+    }
+   ],
+   "scope_cuts": [
+    "No mobile app or tracking dashboard in MVP — a WhatsApp Business number for orders and status updates is enough to validate demand before building software.",
+    "No dry-cleaning or ironing service — start with wash-fold-deliver only to keep equipment and skill requirements low.",
+    "No expansion to day-scholar or off-campus PG customers — stay inside hostel blocks where pickup logistics are densest and word-of-mouth is fastest."
+   ]
+  },
+  "builder": {
+   "stack": [
+    {
+     "name": "WhatsApp Business",
+     "why": "Students already live on WhatsApp; catalogue, quick replies and order status updates without building any app."
+    },
+    {
+     "name": "Google Workspace",
+     "why": "Free Google Sheets to track orders, Google Forms for pickup requests, and a professional email on a custom domain."
+    },
+    {
+     "name": "Google Sites",
+     "why": "Free one-page site listing services, pricing and pickup instructions; no hosting cost during MVP."
+    },
+    {
+     "name": "Razorpay",
+     "why": "UPI and card payment links for per-bag or monthly-plan collection; no setup fee or AMC."
+    },
+    {
+     "name": "Canva",
+     "why": "Free-tier posters, WhatsApp catalogue images and Instagram story templates for laundry bags and pricing."
+    },
+    {
+     "name": "Notion",
+     "why": "Free student plan to run SOPs, pickup schedules, and a simple order tracker shared with helper friends."
+    }
+   ],
+   "ai_tools": [
+    {
+     "name": "Claude",
+     "why": "Free tier to draft WhatsApp reply templates, pricing sheets, Instagram captions and SOP docs in minutes."
+    },
+    {
+     "name": "ChatGPT",
+     "why": "Free tier to generate Instagram reel scripts and hostel-specific marketing copy without hiring a writer."
+    }
+   ],
+   "mvp_features": [
+    "Single-Bag Wash & Fold: one bag (up to 5 kg) picked up from hostel room, washed, dried, folded, and delivered back within 48 hours; ₹80 per bag.",
+    "Monthly Student Plan: 4 bags per week (up to 20 kg/week) with same 48-hour turnaround; ₹600/month billed via UPI or Razorpay link.",
+    "Express Same-Day Drop: order before 10 AM, delivered by 8 PM same day; ₹150 per bag (up to 5 kg) for urgent needs."
+   ],
+   "tool_costs": [
+    {
+     "tool": "WhatsApp Business",
+     "plan": "App Free",
+     "monthly_cost": 0.0,
+     "verified": true,
+     "price_note": "Price checked 2026-11-02 on https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing"
+    },
+    {
+     "tool": "Google Workspace",
+     "plan": "Free",
+     "monthly_cost": 0.0,
+     "verified": true,
+     "price_note": "Price checked 2026-11-02 on https://workspace.google.com/intl/en_in/"
+    },
+    {
+     "tool": "Google Sites",
+     "plan": "Free",
+     "monthly_cost": 0.0,
+     "verified": true,
+     "price_note": "Price checked 2026-11-02 on https://support.google.com/sites/answer/98081?hl=en"
+    },
+    {
+     "tool": "Razorpay",
+     "plan": "Standard (2% + GST per payment)",
+     "monthly_cost": 0.0,
+     "verified": true,
+     "price_note": "2% + GST per payment, no setup fee or AMC. Price checked 2026-11-02 on https://razorpay.com/pricing/"
+    },
+    {
+     "tool": "Canva",
+     "plan": "Free",
+     "monthly_cost": 0.0,
+     "verified": true,
+     "price_note": "Price checked 2026-11-02 on https://www.canva.com/en_in/pricing/"
+    },
+    {
+     "tool": "Notion",
+     "plan": "Plus for students Free",
+     "monthly_cost": 0.0,
+     "verified": true,
+     "price_note": "Price checked 2026-11-02 on https://www.notion.com/pricing"
+    },
+    {
+     "tool": "Claude",
+     "plan": "Free",
+     "monthly_cost": 0.0,
+     "verified": true,
+     "price_note": "Price checked 2026-11-02 on https://claude.com/pricing"
+    },
+    {
+     "tool": "ChatGPT",
+     "plan": "Free",
+     "monthly_cost": 0.0,
+     "verified": true,
+     "price_note": "Price checked 2026-11-02 on https://openai.com/chatgpt/pricing/"
+    },
+    {
+     "tool": "Domain (.in)",
+     "plan": ".in domain",
+     "monthly_cost": 75.0,
+     "verified": true,
+     "price_note": "Price checked 2026-11-02 on https://www.godaddy.com/en-in/tlds/in-domain"
+    }
+   ],
+   "mvp_build_cost": 750.0,
+   "first_10_steps": [
+    "Create a WhatsApp Business account with a dedicated number, set up catalogue with 3 service packages and auto-reply for pickup requests.",
+    "Build a Google Sheet with columns for date, student name, hostel block, room number, bag weight, status, and payment; share it with 1-2 helper friends.",
+    "Design 3 Canva posters (single-bag, monthly plan, express) and 1 Instagram story template using free Canva tier; save as PNG for WhatsApp forwarding.",
+    "Set up a Razorpay account, generate a payment link for ₹80 (single bag) and ₹600 (monthly plan), and test a ₹1 UPI transaction end-to-end.",
+    "Register a .in domain (₹75/year) and publish a free Google Sites page listing services, pricing table, pickup instructions, and a WhatsApp order button.",
+    "Write a 5-line WhatsApp order template in Claude free tier: student name, hostel, room, bag count, preferred pickup time; paste into WhatsApp Business quick replies.",
+    "Post the service poster in 3 hostel WhatsApp groups and 2 class groups; ask 5 batchmates to forward to their hostel groups for the first week.",
+    "Run 3 discounted pilot orders at ₹50 per bag (instead of ₹80) to 5 friends in adjacent hostel rooms; collect feedback on turnaround time and fold quality.",
+    "Deliver pilot orders, collect UPI payments via Razorpay link, and screenshot 2-3 payment confirmations as social proof for Instagram stories.",
+    "Create an Instagram Business account, post 3 reels (before/after fold, pickup process, student testimonial) using free phone footage and ChatGPT-generated captions."
+   ]
+  },
+  "economics": {
+   "pricing": [
+    {
+     "name": "Single-Bag Wash & Fold",
+     "monthly_price": 80.0,
+     "billing": "per_use",
+     "features": [
+      "Pickup from hostel room door",
+      "Wash, dry, fold via verified local dhobi partner",
+      "Delivery within 48 hours",
+      "Up to 5 kg per bag"
+     ]
+    },
+    {
+     "name": "Monthly Student Plan",
+     "monthly_price": 600.0,
+     "billing": "monthly",
+     "features": [
+      "4 bags per week (up to 20 kg/week)",
+      "48-hour turnaround",
+      "Priority pickup slots",
+      "UPI or Razorpay billing"
+     ]
+    },
+    {
+     "name": "Express Same-Day Drop",
+     "monthly_price": 150.0,
+     "billing": "per_use",
+     "features": [
+      "Order before 10 AM",
+      "Delivery by 8 PM same day",
+      "Up to 5 kg per bag"
+     ]
+    }
+   ],
+   "avg_revenue_per_customer": 520.0,
+   "delivery_cost_per_customer": 240.0,
+   "burn_line_items": [
+    {
+     "item": "WhatsApp Business",
+     "monthly_cost": 0.0
+    },
+    {
+     "item": "Google Workspace",
+     "monthly_cost": 0.0
+    },
+    {
+     "item": "Google Sites",
+     "monthly_cost": 0.0
+    },
+    {
+     "item": "Razorpay",
+     "monthly_cost": 0.0
+    },
+    {
+     "item": "Canva",
+     "monthly_cost": 0.0
+    },
+    {
+     "item": "Notion",
+     "monthly_cost": 0.0
+    },
+    {
+     "item": "Claude",
+     "monthly_cost": 0.0
+    },
+    {
+     "item": "ChatGPT",
+     "monthly_cost": 0.0
+    },
+    {
+     "item": "Domain (.in)",
+     "monthly_cost": 75.0
+    },
+    {
+     "item": "Marketing budget",
+     "monthly_cost": 1500.0
+    }
+   ],
+   "monthly_burn": 1575.0,
+   "marketing_budget": 1500.0,
+   "starting_capital": 10000.0,
+   "external_funding": 0.0,
+   "runway_months": 6.3,
+   "break_even_customers": 6,
+   "revenue_targets": [
+    {
+     "day": 30,
+     "paying_customers": 5,
+     "mrr": 2600.0,
+     "notes": "3 monthly plans and 2 per-use customers."
+    },
+    {
+     "day": 60,
+     "paying_customers": 10,
+     "mrr": 5200.0,
+     "notes": "Add 5 customers through hostel WhatsApp forwards."
+    },
+    {
+     "day": 90,
+     "paying_customers": 15,
+     "mrr": 7800.0,
+     "notes": "Convert 5 per-use buyers into monthly plans."
+    }
+   ],
+   "key_assumptions": [
+    "Wash sourcing must be validated before pilot: founder visits 2-3 local dhobi or laundries within 2 km of campus, negotiates a trial rate for 10 bags, and records actual per-bag cost, turnaround time, and fold quality; delivery_cost_per_customer is updated to the verified rate (initial planning estimate: ₹40/bag at 4 bags/customer/month = ₹160 wash cost + ₹80 transport/logistics = ₹240).",
+    "Hostel students already spend ₹200-600/month on ad-hoc laundry and will pay ₹600/month for predictable pickup and delivery.",
+    "A typical paying customer buys 4 single-bag orders or 1 express order plus 3 single-bag orders per month; delivery_cost_per_customer of ₹240 reflects this blended mix.",
+    "Razorpay is charged per transaction (2% + GST), not as a fixed monthly tool fee."
+   ]
+  },
+  "growth": {
+   "channels": [
+    {
+     "name": "Hostel & Class WhatsApp Groups",
+     "tactic": "Post the Canva service poster in 8 hostel WhatsApp groups and 5 class groups over 2 weeks (2 groups/day); ask 5 batchmates to forward the poster to their own hostel groups on day 1; reply to every 'who is this?' query within 10 minutes.",
+     "monthly_spend": 0.0,
+     "new_customers_per_month": 4,
+     "cac": 0.0
+    },
+    {
+     "name": "Campus Instagram Reels",
+     "tactic": "Post 3 reels per week on the campus Instagram account (before/after fold, pickup process, student testimonial); each reel uses phone footage shot during deliveries; bio links to WhatsApp order button; share each reel to 3 hostel story groups.",
+     "monthly_spend": 1500.0,
+     "new_customers_per_month": 3,
+     "cac": 500.0
+    }
+   ],
+   "first_10_customers": [
+    "Walk to 3 hostel blocks tonight, knock on 5 doors per block, and offer a free wash-and-fold of one bag to the first 3 residents who say yes — deliver next morning and ask for a ₹80 payment plus a WhatsApp forward.",
+    "Ask each batchmate who accepts a free bag to forward the Canva poster to their hostel group and tag you in the forward; follow up individually after 24 hours if they haven't posted.",
+    "DM 20 hostel seniors you don't know on Instagram with the cold message below; offer each one a free first bag in exchange for a 2-line testimonial you can screenshot.",
+    "Set up a folding table outside the nearest hostel mess hall during dinner hour (6-8 PM) for 3 evenings; hand out posters and take pickup orders on the spot via Razorpay link.",
+    "After every delivery, ask the customer: 'Know anyone in your block who'd want this?' — offer to give the referrer a free bag if their friend places an order.",
+    "Collect 3 payment screenshots and 1 verbal testimonial from pilot customers by day 10; screenshot them and pin as Instagram story highlights for social proof."
+   ],
+   "cold_message": "Hey! I run a laundry pickup service inside our hostel — I collect your dirty clothes, wash and fold them, and deliver back to your room in 48 hours for ₹80/bag. Want me to do your first bag free so you can check the quality? Just reply with your hostel and room number.",
+   "objections": [
+    {
+     "objection": "I can just use the campus washing machines for free.",
+     "response": "True, but machines mean you carry clothes down, wait for a slot, stand and watch the cycle, then carry wet clothes back — that's 1-2 hours per load. I pick up from your room door and hand back folded clothes in 48 hours; you spend zero minutes on it."
+    },
+    {
+     "objection": "I don't trust someone new with my clothes — what if they get damaged or lost?",
+     "response": "I only wash clothes I've personally picked up from your room, and I sort whites and colours separately. Try one bag free — if anything comes back damaged or missing, I'll wash and replace it at no cost. You risk nothing."
+    }
+   ]
+  }
+ },
+ "critic": {
+  "verdict": "This is a viable, well-scoped campus micro-service that fits the student-founder constraints almost perfectly — free tools, WhatsApp-first, hostel-door delivery, and a realistic 6-week path to first revenue. The biggest structural weakness is that the founder is both the delivery person and the growth engine, creating a capacity ceiling that the plan never addresses. Economics are thin but functional at small scale; the wash-partner dependency is the single point of failure that could sink quality and trust before word-of-mouth kicks in.",
+  "biggest_risk": "The wash partner (local dhobi) becomes the bottleneck or quality failure point — late deliveries, damaged clothes, or inconsistent folding — and the founder has no operational control or backup, making it nearly impossible to build the trust-based repeat business the model depends on.",
+  "adherence_score": 0.88
+ },
+ "seconds": 83.0,
+ "calls": [
+  {
+   "role": "strategist",
+   "provider": "bharatcode",
+   "model": "qwen4-35b-a3b",
+   "in": 1227,
+   "out": 462,
+   "thinking": 0,
+   "cached": 0,
+   "total": 1689,
+   "seconds": 34.2
+  },
+  {
+   "role": "builder",
+   "provider": "bharatcode",
+   "model": "qwen4-35b-a3b",
+   "in": 2674,
+   "out": 1074,
+   "thinking": 0,
+   "cached": 0,
+   "total": 3748,
+   "seconds": 5.6
+  },
+  {
+   "role": "economics",
+   "provider": "bharatcode",
+   "model": "qwen4-35b-a3b",
+   "in": 2863,
+   "out": 530,
+   "thinking": 0,
+   "cached": 0,
+   "total": 3393,
+   "seconds": 3.7
+  },
+  {
+   "role": "growth",
+   "provider": "bharatcode",
+   "model": "qwen4-35b-a3b",
+   "in": 3087,
+   "out": 719,
+   "thinking": 0,
+   "cached": 0,
+   "total": 3806,
+   "seconds": 5.0
+  },
+  {
+   "role": "critic",
+   "provider": "bharatcode",
+   "model": "qwen4-35b-a3b",
+   "in": 3666,
+   "out": 610,
+   "thinking": 0,
+   "cached": 0,
+   "total": 4276,
+   "seconds": 3.5
+  },
+  {
+   "role": "economics",
+   "provider": "bharatcode",
+   "model": "qwen4-35b-a3b",
+   "in": 4268,
+   "out": 1211,
+   "thinking": 0,
+   "cached": 2176,
+   "total": 5479,
+   "seconds": 7.7
+  },
+  {
+   "role": "growth",
+   "provider": "bharatcode",
+   "model": "qwen4-35b-a3b",
+   "in": 3841,
+   "out": 736,
+   "thinking": 0,
+   "cached": 0,
+   "total": 4577,
+   "seconds": 3.6
+  },
+  {
+   "role": "critic",
+   "provider": "bharatcode",
+   "model": "qwen4-35b-a3b",
+   "in": 3717,
+   "out": 845,
+   "thinking": 0,
+   "cached": 0,
+   "total": 4562,
+   "seconds": 4.6
+  },
+  {
+   "role": "economics",
+   "provider": "bharatcode",
+   "model": "qwen4-35b-a3b",
+   "in": 4330,
+   "out": 934,
+   "thinking": 0,
+   "cached": 2176,
+   "total": 5264,
+   "seconds": 3.7
+  },
+  {
+   "role": "growth",
+   "provider": "bharatcode",
+   "model": "qwen4-35b-a3b",
+   "in": 3905,
+   "out": 736,
+   "thinking": 0,
+   "cached": 0,
+   "total": 4641,
+   "seconds": 3.4
+  },
+  {
+   "role": "critic",
+   "provider": "bharatcode",
+   "model": "qwen4-35b-a3b",
+   "in": 3779,
+   "out": 814,
+   "thinking": 0,
+   "cached": 0,
+   "total": 4593,
+   "seconds": 7.7
+  }
+ ],
+ "tokens": {
+  "in": 37357,
+  "out": 8671,
+  "thinking": 0,
+  "total": 46028
+ }
+}
